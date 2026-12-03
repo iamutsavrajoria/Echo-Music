@@ -159,6 +159,12 @@ import echo.music.iad1tya.utils.rememberEnumPreference
 import echo.music.iad1tya.utils.rememberPreference
 import echo.music.iad1tya.viewmodels.CommunityPlaylistItem
 import echo.music.iad1tya.viewmodels.HomeViewModel
+import android.net.Uri
+import echo.music.iad1tya.ui.component.SpotifyConnectCard
+import echo.music.iad1tya.ui.component.SpotifyHomeRowContent
+import echo.music.iad1tya.viewmodels.SpotifyHomeTile
+import echo.music.iad1tya.viewmodels.SpotifyHomeRow
+import echo.music.iad1tya.viewmodels.SpotifyHomeViewModel
 import echo.music.iad1tya.viewmodels.PodcastsViewModel
 import kotlin.math.min
 import kotlin.random.Random
@@ -201,6 +207,11 @@ sealed class HomeSection(val id: String, val baseWeight: Int) {
   data class HomePageSection(val index: Int) : HomeSection("home_page_section_$index", 10)
 
   data object MoodAndGenres : HomeSection("mood_and_genres", 5)
+
+  /** A Spotify-powered row (see SpotifyHomeViewModel). */
+  data class SpotifyRow(val index: Int) : HomeSection("spotify_row_$index", 50)
+
+  data object SpotifyConnect : HomeSection("spotify_connect", 50)
 }
 
 @Composable
@@ -436,6 +447,7 @@ fun HomeScreen(
   navController: NavController,
   snackbarHostState: SnackbarHostState,
   viewModel: HomeViewModel = hiltViewModel(),
+  spotifyViewModel: SpotifyHomeViewModel = hiltViewModel(),
 ) {
   val menuState = LocalMenuState.current
   val bottomSheetPageState = LocalBottomSheetPageState.current
@@ -448,6 +460,11 @@ fun HomeScreen(
 
   val quickPicks by viewModel.quickPicks.collectAsState()
   val heroSongs by viewModel.heroSongs.collectAsState()
+  val spotifyRows by spotifyViewModel.rows.collectAsState()
+  val spotifyLoggedIn by spotifyViewModel.isLoggedIn.collectAsState()
+  val spotifyResolvingId by spotifyViewModel.resolvingId.collectAsState()
+  // With Spotify rows available, the main Home shows them instead of YouTube Music's feed.
+  val spotifyActive = spotifyRows.isNotEmpty()
   val aiRecommendedPlaylist by viewModel.aiRecommendedPlaylist.collectAsState()
   val forgottenFavorites by viewModel.forgottenFavorites.collectAsState()
   val similarRecommendations by viewModel.similarRecommendations.collectAsState()
@@ -517,7 +534,12 @@ fun HomeScreen(
       .collect { lastVisibleIndex ->
         val len = lazylistState.layoutInfo.totalItemsCount
         if (lastVisibleIndex != null && lastVisibleIndex >= len - 3) {
-          viewModel.loadMoreYouTubeItems(homePage?.continuation)
+          // Read live values: this collector starts once and would otherwise keep stale ones.
+          val spotifyShown =
+            spotifyViewModel.rows.value.isNotEmpty() && viewModel.selectedChip.value == null
+          if (!spotifyShown) {
+            viewModel.loadMoreYouTubeItems(homePage?.continuation)
+          }
         }
       }
   }
@@ -700,6 +722,8 @@ fun HomeScreen(
       aiRecommendedPlaylist,
       isPodcastPage,
       selectedChip,
+      spotifyRows,
+      spotifyLoggedIn,
     ) {
       val list = mutableListOf<HomeSection>()
 
@@ -727,23 +751,42 @@ fun HomeScreen(
           dailyDiscover?.isNotEmpty() == true || aiRecommendedPlaylist?.second?.isNotEmpty() == true
         )
           list.add(HomeSection.MadeForYou)
-        if (accountPlaylists?.isNotEmpty() == true) list.add(HomeSection.AccountPlaylists)
-        if (showCommunity && communityPlaylists?.isNotEmpty() == true)
-          list.add(HomeSection.FromTheCommunity)
-        if (forgottenFavorites?.isNotEmpty() == true) list.add(HomeSection.ForgottenFavorites)
-
-        similarRecommendations?.indices?.take(HomeSimilarSectionLimit)?.forEach { i ->
-          list.add(HomeSection.SimilarRecommendation(i))
+        // Forgotten favorites is not shown (removed by choice).
+        if (spotifyActive) {
+          spotifyRows.indices.forEach { i -> list.add(HomeSection.SpotifyRow(i)) }
+        } else {
+          // Fallback when Spotify isn't connected or failed to load: Echo's YouTube rows.
+          if (spotifyLoggedIn == false) list.add(HomeSection.SpotifyConnect)
+          if (accountPlaylists?.isNotEmpty() == true) list.add(HomeSection.AccountPlaylists)
+          if (showCommunity && communityPlaylists?.isNotEmpty() == true)
+            list.add(HomeSection.FromTheCommunity)
+          similarRecommendations?.indices?.take(HomeSimilarSectionLimit)?.forEach { i ->
+            list.add(HomeSection.SimilarRecommendation(i))
+          }
+          if (showMoodAndGenres && explorePage?.moodAndGenres != null)
+            list.add(HomeSection.MoodAndGenres)
         }
-
-        if (showMoodAndGenres && explorePage?.moodAndGenres != null)
-          list.add(HomeSection.MoodAndGenres)
       }
 
-      homePage?.sections?.indices?.forEach { i ->
-        val section = homePage?.sections?.getOrNull(i)
-        if (section != null && !section.isStationListenTogether) {
-          list.add(HomeSection.HomePageSection(i))
+      if (spotifyActive && selectedChip == null) {
+        // Keep only YouTube Music's "Quick picks" style section from its feed.
+        val sections = homePage?.sections.orEmpty()
+        val quickPickIndex =
+          sections
+            .indexOfFirst { section ->
+              val title = section.title.lowercase()
+              "quick picks" in title || "keep listening" in title
+            }
+            .takeIf { it >= 0 } ?: if (sections.isNotEmpty()) 0 else -1
+        if (quickPickIndex >= 0 && !sections[quickPickIndex].isStationListenTogether) {
+          list.add(HomeSection.HomePageSection(quickPickIndex))
+        }
+      } else {
+        homePage?.sections?.indices?.forEach { i ->
+          val section = homePage?.sections?.getOrNull(i)
+          if (section != null && !section.isStationListenTogether) {
+            list.add(HomeSection.HomePageSection(i))
+          }
         }
       }
 
@@ -771,10 +814,30 @@ fun HomeScreen(
       // As on YouTube Music, its first sections ("Listen again", "Quick picks", ...) come right
       // after the shortcuts; the personal sections follow, then the rest of YouTube Music's, which
       // keep loading as you scroll.
+      // Spotify rows interleave with Echo's own: Quick picks, Recommended, Spotify's mixes,
+      // Echo's Made for you, Top tracks, more Spotify feed, playlists, artists, releases...
+      fun spotifyWeight(index: Int): Int {
+        val row = spotifyRows.getOrNull(index) ?: return 0
+        val feedIndex =
+          spotifyRows.take(index + 1).count { it.kind == SpotifyHomeRow.Kind.FEED } - 1
+        return when (row.kind) {
+          SpotifyHomeRow.Kind.RECOMMENDED -> 9000
+          SpotifyHomeRow.Kind.TOP_TRACKS -> 8700
+          SpotifyHomeRow.Kind.PLAYLISTS -> 8500
+          SpotifyHomeRow.Kind.TOP_ARTISTS -> 8300
+          SpotifyHomeRow.Kind.NEW_RELEASES -> 8100
+          SpotifyHomeRow.Kind.FEED ->
+            if (feedIndex < 4) 8900 - 200 * feedIndex else 8000 - feedIndex
+        }
+      }
+
       list.sortedByDescending { section ->
         when (section) {
           HomeSection.HeroCarousel -> 20000
           HomeSection.Shortcuts -> 19000
+          HomeSection.SpotifyConnect -> 15000
+          is HomeSection.SpotifyRow -> spotifyWeight(section.index)
+          HomeSection.MadeForYou -> if (spotifyActive && selectedChip == null) 8800 else 1900
           is HomeSection.HomePageSection ->
             if (section.index < HomeLeadingYouTubeSections) 10000 - section.index
             else -section.index
@@ -790,7 +853,10 @@ fun HomeScreen(
   PullToRefreshBox(
     state = pullRefreshState,
     isRefreshing = isRefreshing,
-    onRefresh = viewModel::refresh,
+    onRefresh = {
+      viewModel.refresh()
+      spotifyViewModel.refresh()
+    },
     indicator = {
       PullToRefreshDefaults.LoadingIndicator(
         state = pullRefreshState,
@@ -1545,6 +1611,92 @@ fun HomeScreen(
                 }
               }
             }
+            is HomeSection.SpotifyRow -> {
+              val row = spotifyRows.getOrNull(section.index)
+              if (row != null) {
+                item(key = "spotify_title_${row.key}") {
+                  NavigationTitle(
+                    title = row.title,
+                    label = "Spotify",
+                    onPlayAllClick =
+                      if (row.tracks.isNotEmpty()) {
+                        {
+                          spotifyViewModel.playTracks(
+                            title = row.title,
+                            tracks = row.tracks,
+                            startIndex = 0,
+                            onQueueReady = { playerConnection.playQueue(it) },
+                            onError = {
+                              scope.launch {
+                                snackbarHostState.showSnackbar("Couldn't find this song")
+                              }
+                            },
+                          )
+                        }
+                      } else null,
+                    modifier = Modifier.animateItem(),
+                  )
+                }
+                item(key = "spotify_list_${row.key}") {
+                  SpotifyHomeRowContent(
+                    row = row,
+                    resolvingId = spotifyResolvingId,
+                    contentPadding =
+                      WindowInsets.systemBars.only(WindowInsetsSides.Horizontal).asPaddingValues(),
+                    onTrackClick = { index ->
+                      spotifyViewModel.playTracks(
+                        title = row.title,
+                        tracks = row.tracks,
+                        startIndex = index,
+                        onQueueReady = { playerConnection.playQueue(it) },
+                        onError = {
+                          scope.launch {
+                            snackbarHostState.showSnackbar("Couldn't find this song on YouTube Music")
+                          }
+                        },
+                      )
+                    },
+                    onTileClick = { tile ->
+                      val notFound: () -> Unit = {
+                        scope.launch {
+                          snackbarHostState.showSnackbar("Couldn't find this on YouTube Music")
+                        }
+                      }
+                      when (tile) {
+                        is SpotifyHomeTile.Playlist ->
+                          navController.navigate(
+                            "spotify_playlist/${tile.id}?title=${Uri.encode(tile.title)}" +
+                              "&cover=${Uri.encode(tile.imageUrl.orEmpty())}",
+                          )
+                        is SpotifyHomeTile.Album ->
+                          spotifyViewModel.openAlbum(
+                            tile.title,
+                            tile.artistName,
+                            onFound = { navController.navigate("album/$it") },
+                            onError = notFound,
+                          )
+                        is SpotifyHomeTile.Artist ->
+                          spotifyViewModel.openArtist(
+                            tile.title,
+                            onFound = { navController.navigate("artist/$it") },
+                            onError = notFound,
+                          )
+                        is SpotifyHomeTile.Track -> Unit
+                      }
+                    },
+                    modifier = Modifier.animateItem(),
+                  )
+                }
+              }
+            }
+            HomeSection.SpotifyConnect -> {
+              item(key = "spotify_connect") {
+                SpotifyConnectCard(
+                  onConnect = { navController.navigate("settings/spotify_login") },
+                  modifier = Modifier.animateItem(),
+                )
+              }
+            }
             HomeSection.MoodAndGenres -> {
               explorePage?.moodAndGenres?.let { moodAndGenres ->
                 item(key = "mood_and_genres_title") {
@@ -1581,7 +1733,10 @@ fun HomeScreen(
         }
 
         if (
-          isLoading || homePage?.continuation != null && homePage?.sections?.isNotEmpty() == true
+          isLoading ||
+            !(spotifyActive && selectedChip == null) &&
+              homePage?.continuation != null &&
+              homePage?.sections?.isNotEmpty() == true
         ) {
           item(key = "loading_shimmer") {
             ShimmerHost(modifier = Modifier.animateItem()) {

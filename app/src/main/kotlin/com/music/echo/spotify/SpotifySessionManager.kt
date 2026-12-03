@@ -88,6 +88,7 @@ object SpotifySessionManager {
         prefs.remove(SpotifyAccountAvatarUrlKey)
       }
       Spotify.accessToken = null
+      runCatching { echo.music.iad1tya.spotify.SpotifyProfileCache.clearAllPersisted(context) }
       runCatching { clearWebAuthSession(context) }.onFailure(::reportException)
     }
 
