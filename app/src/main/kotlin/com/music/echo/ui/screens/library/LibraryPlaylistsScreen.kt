@@ -4,6 +4,22 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
+import echo.music.iad1tya.ui.component.DeletePlaylistsDialog
+import echo.music.iad1tya.ui.component.FolderNameDialog
+import echo.music.iad1tya.ui.component.MoveToFolderDialog
+import echo.music.iad1tya.ui.component.SelectionAction
+import echo.music.iad1tya.ui.component.PlaylistSelectionBar
+import echo.music.iad1tya.ui.component.SelectablePlaylistGridItem
+import echo.music.iad1tya.ui.component.SelectablePlaylistListItem
+import echo.music.iad1tya.ui.component.FolderGridItem
+import echo.music.iad1tya.ui.component.FolderListItem
+import echo.music.iad1tya.db.entities.PlaylistFolderEntity
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.activity.compose.BackHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.Icon
 import androidx.compose.ui.semantics.semantics
@@ -108,6 +124,61 @@ fun LibraryPlaylistsScreen(
   val gridItemSize by rememberEnumPreference(GridItemsSizeKey, GridItemSize.BIG)
 
   val playlists by viewModel.allPlaylists.collectAsState()
+  val visiblePlaylists by viewModel.topLevelPlaylists.collectAsState()
+  val folders by viewModel.folders.collectAsState()
+  val folderCounts by viewModel.folderPlaylistCounts.collectAsState()
+
+  // Multi-select + folder dialogs
+  var selectionMode by remember { mutableStateOf(false) }
+  val selectedIds = remember { mutableStateListOf<String>() }
+  var showMoveDialog by remember { mutableStateOf(false) }
+  var showNewFolderDialog by remember { mutableStateOf(false) }
+  var newFolderForSelection by remember { mutableStateOf(false) }
+  var showDeleteDialog by remember { mutableStateOf(false) }
+  var folderToRename by remember { mutableStateOf<PlaylistFolderEntity?>(null) }
+  var folderToDelete by remember { mutableStateOf<PlaylistFolderEntity?>(null) }
+
+  fun exitSelection() {
+    selectionMode = false
+    selectedIds.clear()
+  }
+
+  fun toggleSelected(id: String) {
+    if (id in selectedIds) selectedIds.remove(id) else selectedIds.add(id)
+  }
+
+  BackHandler(enabled = selectionMode) { exitSelection() }
+
+  val playlistsSectionHeader =
+    @Composable {
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 16.dp, end = 8.dp, bottom = 8.dp),
+      ) {
+        androidx.compose.material3.Text(
+          text = "Playlists",
+          style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
+          fontWeight = FontWeight.Bold,
+          modifier = Modifier.weight(1f),
+        )
+        androidx.compose.material3.IconButton(
+          onClick = {
+            newFolderForSelection = false
+            showNewFolderDialog = true
+          },
+        ) {
+          Icon(painter = painterResource(R.drawable.folder), contentDescription = "New folder")
+        }
+        androidx.compose.material3.IconButton(
+          onClick = { if (selectionMode) exitSelection() else selectionMode = true },
+        ) {
+          Icon(
+            painter = painterResource(if (selectionMode) R.drawable.close else R.drawable.select_all),
+            contentDescription = "Select playlists",
+          )
+        }
+      }
+    }
 
   val topSize by viewModel.topValue.collectAsState(initial = 50)
 
@@ -362,15 +433,23 @@ fun LibraryPlaylistsScreen(
             key = "playlists_header",
             contentType = CONTENT_TYPE_HEADER,
           ) {
-            androidx.compose.material3.Text(
-              text = "Playlists",
-              style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
-              fontWeight = FontWeight.Bold,
-              modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 8.dp),
-            )
+            playlistsSectionHeader()
           }
 
-          playlists.let { playlists ->
+          if (!selectionMode) {
+            items(items = folders, key = { "folder_" + it.id }) { folder ->
+              FolderListItem(
+                folder = folder,
+                playlistCount = folderCounts[folder.id] ?: 0,
+                onClick = { navController.navigate("playlist_folder/${folder.id}") },
+                onRename = { folderToRename = folder },
+                onDelete = { folderToDelete = folder },
+                modifier = Modifier.animateItem(),
+              )
+            }
+          }
+
+          visiblePlaylists.let { playlists ->
             if (playlists.isEmpty()) {
               item(key = "empty_placeholder") {}
             }
@@ -380,13 +459,22 @@ fun LibraryPlaylistsScreen(
               key = { it.id },
               contentType = { CONTENT_TYPE_PLAYLIST },
             ) { playlist ->
-              LibraryPlaylistListItem(
-                navController = navController,
-                menuState = menuState,
-                coroutineScope = coroutineScope,
-                playlist = playlist,
-                modifier = Modifier.animateItem(),
-              )
+              if (selectionMode) {
+                SelectablePlaylistListItem(
+                  playlist = playlist,
+                  selected = playlist.id in selectedIds,
+                  onClick = { toggleSelected(playlist.id) },
+                  modifier = Modifier.animateItem(),
+                )
+              } else {
+                LibraryPlaylistListItem(
+                  navController = navController,
+                  menuState = menuState,
+                  coroutineScope = coroutineScope,
+                  playlist = playlist,
+                  modifier = Modifier.animateItem(),
+                )
+              }
             }
           }
         }
@@ -501,15 +589,23 @@ fun LibraryPlaylistsScreen(
             span = { GridItemSpan(maxLineSpan) },
             contentType = CONTENT_TYPE_HEADER,
           ) {
-            androidx.compose.material3.Text(
-              text = "Playlists",
-              style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
-              fontWeight = FontWeight.Bold,
-              modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 8.dp),
-            )
+            playlistsSectionHeader()
           }
 
-          playlists.let { playlists ->
+          if (!selectionMode) {
+            items(items = folders, key = { "folder_" + it.id }) { folder ->
+              FolderGridItem(
+                folder = folder,
+                playlistCount = folderCounts[folder.id] ?: 0,
+                onClick = { navController.navigate("playlist_folder/${folder.id}") },
+                onRename = { folderToRename = folder },
+                onDelete = { folderToDelete = folder },
+                modifier = Modifier.animateItem(),
+              )
+            }
+          }
+
+          visiblePlaylists.let { playlists ->
             if (playlists.isEmpty()) {
               item(span = { GridItemSpan(maxLineSpan) }) {}
             }
@@ -519,17 +615,134 @@ fun LibraryPlaylistsScreen(
               key = { it.id },
               contentType = { CONTENT_TYPE_PLAYLIST },
             ) { playlist ->
-              LibraryPlaylistGridItem(
-                navController = navController,
-                menuState = menuState,
-                coroutineScope = coroutineScope,
-                playlist = playlist,
-                modifier = Modifier.animateItem(),
-              )
+              if (selectionMode) {
+                SelectablePlaylistGridItem(
+                  playlist = playlist,
+                  selected = playlist.id in selectedIds,
+                  onClick = { toggleSelected(playlist.id) },
+                  modifier = Modifier.animateItem(),
+                )
+              } else {
+                LibraryPlaylistGridItem(
+                  navController = navController,
+                  menuState = menuState,
+                  coroutineScope = coroutineScope,
+                  playlist = playlist,
+                  modifier = Modifier.animateItem(),
+                )
+              }
             }
           }
         }
       }
     }
+
+    if (selectionMode) {
+      PlaylistSelectionBar(
+        selectedCount = selectedIds.size,
+        onSelectAll = {
+          val all = visiblePlaylists.map { it.id }
+          if (selectedIds.containsAll(all)) selectedIds.clear()
+          else {
+            selectedIds.clear()
+            selectedIds.addAll(all)
+          }
+        },
+        onClose = { exitSelection() },
+        actions =
+          listOf(
+            SelectionAction(R.drawable.folder, "Move to folder") { showMoveDialog = true },
+            SelectionAction(R.drawable.delete, "Delete") { showDeleteDialog = true },
+          ),
+        modifier =
+          Modifier.align(Alignment.BottomCenter)
+            .windowInsetsPadding(LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Bottom)),
+      )
+    }
+  }
+
+  if (showMoveDialog) {
+    MoveToFolderDialog(
+      folders = folders,
+      onDismiss = { showMoveDialog = false },
+      onPick = { folder ->
+        viewModel.moveToFolder(selectedIds.toList(), folder.id)
+        showMoveDialog = false
+        exitSelection()
+      },
+      onNewFolder = {
+        showMoveDialog = false
+        newFolderForSelection = true
+        showNewFolderDialog = true
+      },
+    )
+  }
+
+  if (showNewFolderDialog) {
+    FolderNameDialog(
+      title = "New folder",
+      onDismiss = { showNewFolderDialog = false },
+      onDone = { name ->
+        if (newFolderForSelection) {
+          viewModel.createFolder(name, selectedIds.toList())
+          exitSelection()
+        } else {
+          viewModel.createFolder(name)
+        }
+        showNewFolderDialog = false
+      },
+    )
+  }
+
+  if (showDeleteDialog) {
+    val toDelete = playlists.filter { it.id in selectedIds }
+    DeletePlaylistsDialog(
+      playlists = toDelete,
+      onDismiss = { showDeleteDialog = false },
+      onConfirm = {
+        viewModel.deletePlaylists(toDelete)
+        showDeleteDialog = false
+        exitSelection()
+      },
+    )
+  }
+
+  folderToRename?.let { folder ->
+    FolderNameDialog(
+      title = "Rename folder",
+      initialName = folder.name,
+      onDismiss = { folderToRename = null },
+      onDone = { name ->
+        viewModel.renameFolder(folder.id, name)
+        folderToRename = null
+      },
+    )
+  }
+
+  folderToDelete?.let { folder ->
+    androidx.compose.material3.AlertDialog(
+      onDismissRequest = { folderToDelete = null },
+      title = { androidx.compose.material3.Text("Delete \"${folder.name}\"?") },
+      text = {
+        androidx.compose.material3.Text(
+          "Only the folder is removed. The playlists inside it go back to your library.",
+        )
+      },
+      confirmButton = {
+        androidx.compose.material3.TextButton(
+          onClick = {
+            viewModel.deleteFolder(folder.id)
+            folderToDelete = null
+          },
+        ) {
+          androidx.compose.material3.Text(stringResource(R.string.delete))
+        }
+      },
+      dismissButton = {
+        androidx.compose.material3.TextButton(onClick = { folderToDelete = null }) {
+          androidx.compose.material3.Text(stringResource(android.R.string.cancel))
+        }
+      },
+    )
   }
 }

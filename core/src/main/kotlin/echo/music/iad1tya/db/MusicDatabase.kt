@@ -19,9 +19,12 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteOpenHelper
 import echo.music.iad1tya.db.daos.RecommendationExclusionDao
 import echo.music.iad1tya.db.daos.SongPlayStatsDao
+import echo.music.iad1tya.db.daos.PlaylistFolderDao
 import echo.music.iad1tya.db.daos.SpeedDialDao
 import echo.music.iad1tya.db.daos.TasteProfileDao
 import echo.music.iad1tya.db.entities.AlbumArtistMap
+import echo.music.iad1tya.db.entities.PlaylistFolderEntity
+import echo.music.iad1tya.db.entities.PlaylistFolderMap
 import echo.music.iad1tya.db.entities.AlbumEntity
 import echo.music.iad1tya.db.entities.ArtistEntity
 import echo.music.iad1tya.db.entities.BeatInfoEntity
@@ -57,6 +60,8 @@ class MusicDatabase(
 ) : DatabaseDao by delegate.dao {
   val speedDialDao: SpeedDialDao
     get() = delegate.speedDialDao
+  val playlistFolderDao: PlaylistFolderDao
+    get() = delegate.playlistFolderDao
 
   val songPlayStatsDao: SongPlayStatsDao
     get() = delegate.songPlayStatsDao
@@ -109,6 +114,8 @@ class MusicDatabase(
       SongPlayStatsEntity::class,
       RecommendationExclusionEntity::class,
       TasteProfileEntity::class,
+      PlaylistFolderEntity::class,
+      PlaylistFolderMap::class,
     ],
   views =
     [
@@ -116,7 +123,7 @@ class MusicDatabase(
       SortedSongAlbumMap::class,
       PlaylistSongMapPreview::class,
     ],
-  version = 48,
+  version = 49,
   exportSchema = true,
   autoMigrations =
     [
@@ -155,12 +162,14 @@ class MusicDatabase(
       AutoMigration(from = 41, to = 42, spec = Migration41To42::class),
       AutoMigration(from = 46, to = 47, spec = Migration46To47Spec::class),
       AutoMigration(from = 47, to = 48, spec = Migration47To48Spec::class),
+      AutoMigration(from = 48, to = 49),
     ],
 )
 @TypeConverters(Converters::class)
 abstract class InternalDatabase : RoomDatabase() {
   abstract val dao: DatabaseDao
   abstract val speedDialDao: SpeedDialDao
+  abstract val playlistFolderDao: PlaylistFolderDao
   abstract val songPlayStatsDao: SongPlayStatsDao
   abstract val recommendationExclusionDao: RecommendationExclusionDao
   abstract val tasteProfileDao: TasteProfileDao

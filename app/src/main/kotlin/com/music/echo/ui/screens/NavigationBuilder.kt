@@ -34,6 +34,7 @@ import echo.music.iad1tya.ui.screens.equalizer.EqScreen
 import echo.music.iad1tya.ui.screens.equalizer.axion.AxionEqScreen
 import echo.music.iad1tya.ui.screens.generate.GenerateScreen
 import echo.music.iad1tya.ui.screens.library.LibraryScreen
+import echo.music.iad1tya.ui.screens.library.PlaylistFolderScreen
 import echo.music.iad1tya.ui.screens.library.LocalSongScreen
 import echo.music.iad1tya.ui.screens.musicflow.MusicFlowScreen
 import echo.music.iad1tya.ui.screens.playlist.AutoPlaylistScreen
@@ -310,6 +311,14 @@ fun NavGraphBuilder.navigationBuilder(
       ),
   ) {
     YouTubeBrowseScreen(navController)
+  }
+
+  composable(
+    route = "playlist_folder/{folderId}",
+    arguments = listOf(navArgument("folderId") { type = NavType.StringType }),
+  ) { backStackEntry ->
+    val folderId = backStackEntry.arguments?.getString("folderId") ?: return@composable
+    PlaylistFolderScreen(navController, scrollBehavior, folderId)
   }
 
   composable("settings") { SettingsScreen(navController, scrollBehavior) }

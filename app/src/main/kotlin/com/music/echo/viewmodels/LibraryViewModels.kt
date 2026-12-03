@@ -42,6 +42,8 @@ import echo.music.iad1tya.constants.SongSortType
 import echo.music.iad1tya.constants.SongSortTypeKey
 import echo.music.iad1tya.constants.TopSize
 import echo.music.iad1tya.db.MusicDatabase
+import echo.music.iad1tya.db.entities.PlaylistFolderEntity
+import echo.music.iad1tya.db.entities.Playlist
 import echo.music.iad1tya.extensions.filterExplicit
 import echo.music.iad1tya.extensions.filterExplicitAlbums
 import echo.music.iad1tya.extensions.filterVideoSongs
@@ -319,7 +321,7 @@ class LibraryPlaylistsViewModel
 @Inject
 constructor(
   @ApplicationContext context: Context,
-  database: MusicDatabase,
+  private val database: MusicDatabase,
   private val syncUtils: SyncUtils,
 ) : ViewModel() {
   val allPlaylists =
@@ -352,6 +354,92 @@ constructor(
 
   fun sync() {
     viewModelScope.launch(Dispatchers.IO) { syncUtils.syncSavedPlaylists() }
+  }
+
+  // ── Folders ──────────────────────────────────────────────────────────
+
+  val folders =
+    database.playlistFolderDao
+      .folders()
+      .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+
+  private val folderMaps =
+    database.playlistFolderDao
+      .folderMaps()
+      .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+
+  /** Number of (existing) playlists in each folder, keyed by folder id. */
+  val folderPlaylistCounts =
+    combine(allPlaylists, folderMaps) { playlists, maps ->
+        val ids = playlists.mapTo(HashSet()) { it.id }
+        maps.filter { it.playlistId in ids }.groupingBy { it.folderId }.eachCount()
+      }
+      .stateIn(viewModelScope, SharingStarted.Lazily, emptyMap())
+
+  /** Playlists that are not inside any folder. */
+  val topLevelPlaylists =
+    combine(allPlaylists, folderMaps, folders) { playlists, maps, folders ->
+        val folderIds = folders.mapTo(HashSet()) { it.id }
+        val inFolder = maps.filter { it.folderId in folderIds }.mapTo(HashSet()) { it.playlistId }
+        playlists.filterNot { it.id in inFolder }
+      }
+      .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+
+  fun playlistsInFolder(folderId: String) =
+    combine(allPlaylists, folderMaps) { playlists, maps ->
+      val ids = maps.filter { it.folderId == folderId }.mapTo(HashSet()) { it.playlistId }
+      playlists.filter { it.id in ids }
+    }
+
+  fun createFolder(name: String, playlistIds: List<String> = emptyList()) {
+    viewModelScope.launch(Dispatchers.IO) {
+      val folder = PlaylistFolderEntity(name = name.trim())
+      database.playlistFolderDao.insert(folder)
+      if (playlistIds.isNotEmpty()) database.playlistFolderDao.moveToFolder(playlistIds, folder.id)
+    }
+  }
+
+  fun moveToFolder(playlistIds: List<String>, folderId: String) {
+    viewModelScope.launch(Dispatchers.IO) {
+      database.playlistFolderDao.moveToFolder(playlistIds, folderId)
+    }
+  }
+
+  fun removeFromFolder(playlistIds: List<String>) {
+    viewModelScope.launch(Dispatchers.IO) {
+      database.playlistFolderDao.removeFromFolders(playlistIds)
+    }
+  }
+
+  fun renameFolder(folderId: String, name: String) {
+    viewModelScope.launch(Dispatchers.IO) {
+      database.playlistFolderDao.rename(folderId, name.trim())
+    }
+  }
+
+  fun deleteFolder(folderId: String) {
+    viewModelScope.launch(Dispatchers.IO) { database.playlistFolderDao.deleteFolder(folderId) }
+  }
+
+  /**
+   * Deletes several playlists at once. Mirrors the single-playlist delete in PlaylistMenu,
+   * including removing it from the YouTube Music account when it is synced there.
+   */
+  fun deletePlaylists(playlists: List<Playlist>) {
+    viewModelScope.launch(Dispatchers.IO) {
+      database.transaction {
+        playlists.forEach { playlist ->
+          if (playlist.playlist.bookmarkedAt != null) update(playlist.playlist.toggleLike())
+          delete(playlist.playlist)
+        }
+      }
+      database.playlistFolderDao.removeFromFolders(playlists.map { it.id })
+      playlists.forEach { playlist ->
+        playlist.playlist.browseId?.let { browseId ->
+          runCatching { YouTube.deletePlaylist(browseId) }
+        }
+      }
+    }
   }
 
   val topValue =

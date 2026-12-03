@@ -914,6 +914,7 @@ class MainActivity : ComponentActivity() {
               currentRoute!!.startsWith("online_playlist/") ||
               currentRoute!!.startsWith("local_playlist/") ||
               currentRoute!!.startsWith("spotify_playlist/") ||
+              currentRoute!!.startsWith("playlist_folder/") ||
               currentRoute!!.startsWith("auto_playlist/") ||
               currentRoute!!.startsWith("cache_playlist/") ||
               currentRoute!!.startsWith("top_playlist/") ||
