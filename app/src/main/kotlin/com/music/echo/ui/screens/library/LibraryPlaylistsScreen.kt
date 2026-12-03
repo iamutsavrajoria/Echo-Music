@@ -4,6 +4,13 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.ui.res.painterResource
+import androidx.compose.material3.Icon
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.Role
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.asPaddingValues
@@ -216,7 +223,37 @@ fun LibraryPlaylistsScreen(
           color = MaterialTheme.colorScheme.secondary,
         )
 
-        Spacer(modifier = Modifier.width(16.dp))
+        FlowRow(
+          modifier = Modifier.padding(start = 12.dp, end = 12.dp),
+          horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+          verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+          LibraryViewType.entries.forEachIndexed { index, type ->
+            ToggleButton(
+              checked = viewType == type,
+              onCheckedChange = { viewType = type },
+              shapes =
+                when (index) {
+                  0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                  LibraryViewType.entries.lastIndex ->
+                    ButtonGroupDefaults.connectedTrailingButtonShapes()
+                  else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                },
+              modifier = Modifier.semantics { role = Role.RadioButton },
+            ) {
+              Icon(
+                painter =
+                  painterResource(
+                    when (type) {
+                      LibraryViewType.LIST -> R.drawable.list
+                      LibraryViewType.GRID -> R.drawable.grid_view
+                    },
+                  ),
+                contentDescription = null,
+              )
+            }
+          }
+        }
       }
     }
 
