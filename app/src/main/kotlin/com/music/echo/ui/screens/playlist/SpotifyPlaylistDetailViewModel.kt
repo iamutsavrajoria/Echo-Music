@@ -130,6 +130,16 @@ constructor(
     }
   }
 
+  /** Matches a Spotify track to its YouTube Music song so the full song menu can be shown. */
+  fun resolveForMenu(track: SpotifyTrack, onResult: (SongItem?) -> Unit) {
+    viewModelScope.launch {
+      _uiState.update { it.copy(resolvingTrackId = track.id) }
+      val resolved = withContext(Dispatchers.IO) { spotifyPlaybackResolver.resolveTrack(track) }
+      _uiState.update { it.copy(resolvingTrackId = null) }
+      onResult(resolved)
+    }
+  }
+
   fun playTrack(
     track: SpotifyTrack,
     tracks: List<SpotifyTrack> = _uiState.value.tracks,

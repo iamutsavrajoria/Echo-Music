@@ -97,6 +97,8 @@ import echo.music.iad1tya.spotify.SpotifyMapper
 import echo.music.iad1tya.spotify.models.SpotifyTrack
 import echo.music.iad1tya.ui.component.EmptyPlaceholder
 import echo.music.iad1tya.ui.component.ListItem
+import echo.music.iad1tya.ui.component.LocalMenuState
+import echo.music.iad1tya.ui.menu.YouTubeSongMenu
 import echo.music.iad1tya.ui.component.OnlineBlur
 import echo.music.iad1tya.ui.component.PlayingIndicator
 import echo.music.iad1tya.utils.joinByBullet
@@ -125,6 +127,7 @@ fun SpotifyPlaylistDetailScreen(
   val snackbarHostState = remember { SnackbarHostState() }
   val lazyListState = rememberLazyListState()
   val context = LocalContext.current
+  val menuState = LocalMenuState.current
 
   var isSearching by rememberSaveable { mutableStateOf(false) }
   var query by
@@ -371,14 +374,26 @@ fun SpotifyPlaylistDetailScreen(
             trailingContent = {
               IconButton(
                 onClick = {
-                  val trackUrl = "https://open.spotify.com/track/${track.id}"
-                  val intent =
-                    Intent().apply {
-                      action = Intent.ACTION_SEND
-                      type = "text/plain"
-                      putExtra(Intent.EXTRA_TEXT, "${track.name}: $trackUrl")
+                  // Open the full song menu (details, queue, download, share...)
+                  // instead of only a share sheet.
+                  viewModel.resolveForMenu(track) { song ->
+                    if (song != null) {
+                      menuState.show {
+                        YouTubeSongMenu(
+                          song = song,
+                          navController = navController,
+                          onDismiss = menuState::dismiss,
+                        )
+                      }
+                    } else {
+                      Toast.makeText(
+                          context,
+                          "Couldn't find this song on YouTube Music",
+                          Toast.LENGTH_SHORT,
+                        )
+                        .show()
                     }
-                  context.startActivity(Intent.createChooser(intent, null))
+                  }
                 },
               ) {
                 Icon(

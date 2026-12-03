@@ -363,8 +363,23 @@ fun YouTubeSongMenu(
                 onDismiss()
               },
             ),
+            NewAction(
+              icon = {
+                Icon(
+                  painter = painterResource(R.drawable.info),
+                  contentDescription = null,
+                  modifier = Modifier.size(28.dp),
+                  tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+              },
+              text = stringResource(R.string.details),
+              onClick = {
+                onDismiss()
+                bottomSheetPageState.show { ShowMediaInfo(song.id) }
+              },
+            ),
           ),
-        columns = 3,
+        columns = 4,
         modifier = Modifier.padding(horizontal = 4.dp, vertical = 16.dp),
       )
     }
