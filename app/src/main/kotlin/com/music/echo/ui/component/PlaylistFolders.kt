@@ -161,7 +161,7 @@ fun FolderGridItem(
             painter = painterResource(R.drawable.folder),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSecondaryContainer,
-            modifier = Modifier.size(maxWidth / 2.5f),
+            modifier = Modifier.fillMaxSize(0.4f),
           )
         }
       },
