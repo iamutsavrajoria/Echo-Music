@@ -144,7 +144,12 @@ android {
       keyAlias = "androiddebugkey"
       keyPassword = "android"
       storePassword = "android"
-      storeFile = file("${System.getProperty("user.home")}/.android/debug.keystore")
+      // Fork: use a committed key so every CI build has the same signature
+      // and can be installed as an update over the previous one.
+      val persistent = file("persistent-debug.keystore")
+      storeFile =
+        if (persistent.exists()) persistent
+        else file("${System.getProperty("user.home")}/.android/debug.keystore")
     }
   }
 
