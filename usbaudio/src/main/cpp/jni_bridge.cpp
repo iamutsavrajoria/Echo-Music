@@ -12,8 +12,8 @@
 // Native driver version constant — must match UsbAudioDriver.kt JVM fallback.
 static constexpr const char* NATIVE_DRIVER_VERSION = "1.0.0-usbaudio";
 
-static echo::music::usbaudio::SpscRingBuffer g_test_ring_buffer(echo::music::usbaudio::SpscRingBuffer::DEFAULT_CAPACITY);
-static echo::music::usbaudio::UsbStreamEngine g_stream_engine;
+static aria::usbaudio::SpscRingBuffer g_test_ring_buffer(aria::usbaudio::SpscRingBuffer::DEFAULT_CAPACITY);
+static aria::usbaudio::UsbStreamEngine g_stream_engine;
 
 extern "C" {
 
@@ -57,11 +57,11 @@ Java_com_aria_usbaudio_UsbAudioDriver_nativeTestRingBufferFlush(JNIEnv* /* env *
 
 JNIEXPORT jobject JNICALL
 Java_com_aria_usbaudio_UsbAudioDriver_nativeParseDescriptors(JNIEnv* env, jobject /* thiz */, jbyteArray descriptors) {
-    echo::music::usbaudio::ParsedDacCapabilities caps;
+    aria::usbaudio::ParsedDacCapabilities caps;
     jsize len = descriptors ? env->GetArrayLength(descriptors) : 0;
     if (len > 0) {
         jbyte* bytes = env->GetByteArrayElements(descriptors, nullptr);
-        caps = echo::music::usbaudio::DescriptorParser::parse(reinterpret_cast<const uint8_t*>(bytes), static_cast<size_t>(len));
+        caps = aria::usbaudio::DescriptorParser::parse(reinterpret_cast<const uint8_t*>(bytes), static_cast<size_t>(len));
         env->ReleaseByteArrayElements(descriptors, bytes, JNI_ABORT);
     }
 
@@ -149,7 +149,7 @@ Java_com_aria_usbaudio_UsbAudioDriver_nativeParseDescriptors(JNIEnv* env, jobjec
 
 JNIEXPORT jint JNICALL
 Java_com_aria_usbaudio_UsbAudioDriver_nativeCalculateNominalPacketSamples(JNIEnv* /* env */, jobject /* thiz */, jint sampleRate) {
-    return static_cast<jint>(echo::music::usbaudio::UsbStreamEngine::calculateNominalPacketSamples(static_cast<uint32_t>(sampleRate)));
+    return static_cast<jint>(aria::usbaudio::UsbStreamEngine::calculateNominalPacketSamples(static_cast<uint32_t>(sampleRate)));
 }
 
 JNIEXPORT jint JNICALL

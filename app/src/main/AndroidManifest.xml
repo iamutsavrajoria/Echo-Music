@@ -79,7 +79,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="false"
         android:largeHeap="true"
-        android:theme="@style/Theme.echomusic"
+        android:theme="@style/Theme.aria"
         tools:targetApi="tiramisu">
         <uses-library
             android:name="org.apache.http.legacy"
@@ -88,7 +88,7 @@
         <activity
             android:name=".ui.screens.CrashActivity"
             android:exported="false"
-            android:theme="@style/Theme.echomusic"
+            android:theme="@style/Theme.aria"
             android:excludeFromRecents="true"
             android:process=":crash" />
 
@@ -96,7 +96,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
-            android:theme="@style/Theme.echomusic"
+            android:theme="@style/Theme.aria"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -137,7 +137,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="echomusic" />
+                <data android:scheme="aria" />
                 <data android:host="listen" />
             </intent-filter>
 
@@ -425,7 +425,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/echo_modern_widget_info" />
+                android:resource="@xml/aria_modern_widget_info" />
         </receiver>
 
         <!-- Aria Compact Glow Widget (2x2) -->
@@ -443,7 +443,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/echo_square_widget_info" />
+                android:resource="@xml/aria_square_widget_info" />
         </receiver>
 
         <!-- Aria Showcase Card Widget (4x4) -->
@@ -461,7 +461,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/echo_showcase_widget_info" />
+                android:resource="@xml/aria_showcase_widget_info" />
         </receiver>
 
         <!-- Aria Slim Pill Strip Widget (4x1) -->
@@ -479,7 +479,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/echo_slim_widget_info" />
+                android:resource="@xml/aria_slim_widget_info" />
         </receiver>
 
         <!-- Aria Vinyl Square Turntable Widget (2x2/3x3) -->
@@ -497,7 +497,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/echo_vinyl_widget_info" />
+                android:resource="@xml/aria_vinyl_widget_info" />
         </receiver>
 
         <!-- Aria Vintage Cream Turntable Widget (4x2) -->
@@ -515,7 +515,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/echo_vintage_widget_info" />
+                android:resource="@xml/aria_vintage_widget_info" />
         </receiver>
 
         <!-- Aria Adaptive Player Widget (2-in-1 Compact / Expanded Queue) -->
@@ -536,7 +536,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/echo_adaptive_widget_info" />
+                android:resource="@xml/aria_adaptive_widget_info" />
         </receiver>
 
         <service
@@ -598,7 +598,7 @@
         <service
             android:name=".quicksettings.MusicRecognizerTileService"
             android:label="@string/qs_tile_music_recognizer"
-            android:icon="@drawable/ic_qs_echo_logo"
+            android:icon="@drawable/ic_qs_aria_logo"
             android:exported="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>

@@ -35,7 +35,7 @@
     <string name="mobile_network_warning">Le téléchargement des mises à jour via un réseau mobile ou en itinérance peut entraîner des frais supplémentaires.</string>
     <string name="update_size">Taille de la mise à jour : %1$s Mo</string>
     <string name="check_internet_connection">Vérifiez votre connexion Internet et réessayez.</string>
-    <string name="echo_music_version">Version d\'Aria %1$s</string>
+    <string name="aria_version">Version d\'Aria %1$s</string>
     <string name="last_checked">Dernière vérification : %1$s</string>
     <string name="install">Installer</string>
     <string name="check_for_update">Rechercher une mise à jour</string>
@@ -53,12 +53,12 @@
     <string name="later">Plus tard</string>
 
 
-    <string name="echo_music_title">Aria</string>
+    <string name="aria_title">Aria</string>
     <string name="developer_section">DÉVELOPPEUR</string>
     <string name="collaborator_section">COLLABORATEUR</string>
     <string name="app_info_section">INFORMATIONS SUR L\'APPLICATION</string>
     <string name="community_section">COMMUNAUTÉ</string>
-    <string name="developer_name">echoDH P ASHOKAN</string>
+    <string name="developer_name">iamutsavrajoria</string>
     <string name="app_developer">Développeur principal</string>
     <string name="website">Site web</string>
     <string name="collaborator_tboyke">T-Boyke</string>

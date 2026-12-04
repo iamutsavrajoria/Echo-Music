@@ -35,7 +35,7 @@
     <string name="mobile_network_warning">Descargar actualizaciones mediante datos móviles o en roaming puede generar cargos adicionales.</string>
     <string name="update_size">Tamaño de la actualización: %1$s MB</string>
     <string name="check_internet_connection">Comprueba tu conexión a internet e inténtalo de nuevo.</string>
-    <string name="echo_music_version">Aria versión %1$s</string>
+    <string name="aria_version">Aria versión %1$s</string>
     <string name="last_checked">Última comprobación: %1$s</string>
     <string name="install">Instalar</string>
     <string name="check_for_update">Buscar actualización</string>
@@ -52,12 +52,12 @@
     <string name="later">Más tarde</string>
 
 
-    <string name="echo_music_title">Aria</string>
+    <string name="aria_title">Aria</string>
     <string name="developer_section">DESARROLLADOR</string>
     <string name="collaborator_section">COLABORADOR</string>
     <string name="app_info_section">INFORMACIÓN DE LA APP</string>
     <string name="community_section">COMUNIDAD</string>
-    <string name="developer_name">echoDH P ASHOKAN</string>
+    <string name="developer_name">iamutsavrajoria</string>
     <string name="app_developer">Desarrollador principal</string>
     <string name="website">Sitio web</string>
     <string name="collaborator_tboyke">T-Boyke</string>
