@@ -1,7 +1,7 @@
-package echo.music.iad1tya.utils
+package com.aria.music.utils
 
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.utils.lastfm.LastFM
+import com.aria.music.models.MediaMetadata
+import com.aria.music.utils.lastfm.LastFM
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay

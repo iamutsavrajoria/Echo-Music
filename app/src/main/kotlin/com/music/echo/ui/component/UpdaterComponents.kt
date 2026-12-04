@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.component
+package com.aria.music.ui.component
 
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.tween
@@ -38,7 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import echo.music.iad1tya.ui.utils.safeOpenUri
+import com.aria.music.ui.utils.safeOpenUri
 
 @Composable
 fun AnimatedActionButton(

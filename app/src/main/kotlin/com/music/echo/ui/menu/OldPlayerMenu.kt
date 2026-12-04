@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.menu
+package com.aria.music.ui.menu
 
 import android.content.Intent
 import android.widget.Toast
@@ -58,31 +58,31 @@ import androidx.media3.exoplayer.offline.Download
 import androidx.media3.exoplayer.offline.DownloadRequest
 import androidx.media3.exoplayer.offline.DownloadService
 import androidx.navigation.NavController
-import com.music.echo.ui.component.SongDnaBottomSheet
+import com.aria.app.ui.component.SongDnaBottomSheet
 import com.music.innertube.YouTube
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalDownloadUtil
-import echo.music.iad1tya.LocalListenTogetherManager
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.EnableExportAsMp3Key
-import echo.music.iad1tya.constants.ExportDirectoryUriKey
-import echo.music.iad1tya.constants.ExportedSongIdsKey
-import echo.music.iad1tya.constants.ExportingSongIdsKey
-import echo.music.iad1tya.constants.ListItemHeight
-import echo.music.iad1tya.constants.VarispeedKey
-import echo.music.iad1tya.extensions.toggleRepeatMode
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.playback.ExoDownloadService
-import echo.music.iad1tya.ui.component.BottomSheetState
-import echo.music.iad1tya.ui.component.ListDialog
-import echo.music.iad1tya.ui.component.Material3MenuGroup
-import echo.music.iad1tya.ui.component.Material3MenuItemData
-import echo.music.iad1tya.ui.component.NewAction
-import echo.music.iad1tya.ui.component.NewActionGrid
-import echo.music.iad1tya.utils.rememberPreference
-import echo.music.iad1tya.viewmodels.CachePlaylistViewModel
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalDownloadUtil
+import com.aria.music.LocalListenTogetherManager
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.EnableExportAsMp3Key
+import com.aria.music.constants.ExportDirectoryUriKey
+import com.aria.music.constants.ExportedSongIdsKey
+import com.aria.music.constants.ExportingSongIdsKey
+import com.aria.music.constants.ListItemHeight
+import com.aria.music.constants.VarispeedKey
+import com.aria.music.extensions.toggleRepeatMode
+import com.aria.music.models.MediaMetadata
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.playback.ExoDownloadService
+import com.aria.music.ui.component.BottomSheetState
+import com.aria.music.ui.component.ListDialog
+import com.aria.music.ui.component.Material3MenuGroup
+import com.aria.music.ui.component.Material3MenuItemData
+import com.aria.music.ui.component.NewAction
+import com.aria.music.ui.component.NewActionGrid
+import com.aria.music.utils.rememberPreference
+import com.aria.music.viewmodels.CachePlaylistViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -133,7 +133,7 @@ fun OldPlayerMenu(
 
   val artists = remember(mediaMetadata.artists) { mediaMetadata.artists.filter { it.id != null } }
 
-  val ringtoneViewModel = echo.music.iad1tya.LocalRingtoneViewModel.current
+  val ringtoneViewModel = com.aria.music.LocalRingtoneViewModel.current
 
   val (enableExportAsMp3) = rememberPreference(key = EnableExportAsMp3Key, defaultValue = false)
   val (exportDirectoryUri) = rememberPreference(key = ExportDirectoryUriKey, defaultValue = "")
@@ -141,7 +141,7 @@ fun OldPlayerMenu(
   val (exportedSongIds) = rememberPreference(key = ExportedSongIdsKey, defaultValue = "")
   val (showLyricsOnPlayer, onShowLyricsOnPlayerChange) =
     rememberPreference(
-      key = echo.music.iad1tya.constants.ShowLyricsOnPlayerKey,
+      key = com.aria.music.constants.ShowLyricsOnPlayerKey,
       defaultValue = false,
     )
 
@@ -175,7 +175,7 @@ fun OldPlayerMenu(
               onDismiss()
             } else {
               onDismiss()
-              echo.music.iad1tya.playback.AudioExportService.start(
+              com.aria.music.playback.AudioExportService.start(
                 context = context,
                 songId = mediaMetadata.id,
                 songTitle = mediaMetadata.title,
@@ -361,7 +361,7 @@ fun OldPlayerMenu(
                     type = "text/plain"
                     putExtra(
                       android.content.Intent.EXTRA_TEXT,
-                      "https://share.echomusic.fun/watch?v=${mediaMetadata.id}",
+                      "https://music.youtube.com/watch?v=${mediaMetadata.id}",
                     )
                   }
                 context.startActivity(android.content.Intent.createChooser(intent, null))
@@ -414,7 +414,7 @@ fun OldPlayerMenu(
             add(
               Material3MenuItemData(
                 customComposable = {
-                  echo.music.iad1tya.ui.component.CastButton(asMenuItem = true)
+                  com.aria.music.ui.component.CastButton(asMenuItem = true)
                 },
               ),
             )
@@ -602,7 +602,7 @@ fun OldPlayerMenu(
                           onDismiss()
                         } else {
                           onDismiss()
-                          echo.music.iad1tya.playback.AudioExportService.start(
+                          com.aria.music.playback.AudioExportService.start(
                             context = context,
                             songId = mediaMetadata.id,
                             songTitle = mediaMetadata.title,
@@ -685,15 +685,15 @@ fun OldPlayerMenu(
                   cacheViewModel.removeSongFromCache(mediaMetadata.id)
                   androidx.media3.exoplayer.offline.DownloadService.sendRemoveDownload(
                     context,
-                    echo.music.iad1tya.playback.ExoDownloadService::class.java,
+                    com.aria.music.playback.ExoDownloadService::class.java,
                     mediaMetadata.id,
                     false,
                   )
                   val intent =
                     android.content
-                      .Intent(context, echo.music.iad1tya.playback.MusicService::class.java)
+                      .Intent(context, com.aria.music.playback.MusicService::class.java)
                       .apply {
-                        action = "echo.music.iad1tya.ACTION_CLEAR_SONG_CACHE"
+                        action = "com.aria.music.ACTION_CLEAR_SONG_CACHE"
                         putExtra("songId", mediaMetadata.id)
                       }
                   context.startService(intent)

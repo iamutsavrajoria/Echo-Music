@@ -1,4 +1,4 @@
-package echo.music.iad1tya.viewmodels
+package com.aria.music.viewmodels
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
@@ -6,12 +6,12 @@ import androidx.lifecycle.viewModelScope
 import com.music.innertube.YouTube
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.constants.HideVideoSongsKey
-import echo.music.iad1tya.constants.statToPeriod
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.ui.screens.OptionStats
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.constants.HideVideoSongsKey
+import com.aria.music.constants.statToPeriod
+import com.aria.music.db.MusicDatabase
+import com.aria.music.ui.screens.OptionStats
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.reportException
 import java.time.Duration
 import java.time.LocalDateTime
 import java.time.ZoneOffset

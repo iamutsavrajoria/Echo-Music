@@ -1,9 +1,9 @@
-package com.music.echo.spotify
+package com.aria.app.spotify
 
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.models.SimilarRecommendation
-import echo.music.iad1tya.spotify.Spotify
-import echo.music.iad1tya.spotifyimport.SpotifyImportRepository
+import com.aria.music.db.MusicDatabase
+import com.aria.music.models.SimilarRecommendation
+import com.aria.music.spotify.Spotify
+import com.aria.music.spotifyimport.SpotifyImportRepository
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.*
@@ -108,9 +108,9 @@ constructor(
                   if (resolved.isEmpty()) return@async null
 
                   val fakeArtist =
-                    echo.music.iad1tya.db.entities.Artist(
+                    com.aria.music.db.entities.Artist(
                       artist =
-                        echo.music.iad1tya.db.entities.ArtistEntity(
+                        com.aria.music.db.entities.ArtistEntity(
                           id = topArtist.id,
                           name = topArtist.name,
                           thumbnailUrl = topArtist.images?.firstOrNull()?.url,

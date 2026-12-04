@@ -1,4 +1,4 @@
-package echo.music.iad1tya.playback.queues
+package com.aria.music.playback.queues
 
 import com.music.innertube.models.SongItem
 import org.junit.Assert.assertEquals

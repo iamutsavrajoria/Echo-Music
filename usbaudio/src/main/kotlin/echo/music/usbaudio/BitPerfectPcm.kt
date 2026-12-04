@@ -1,4 +1,4 @@
-package echo.music.usbaudio
+package com.aria.usbaudio
 
 import androidx.annotation.OptIn
 import androidx.media3.common.C

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.musicflow
+package com.aria.music.musicflow
 
 import android.content.Context
 import com.music.innertube.YouTube
@@ -9,13 +9,13 @@ import com.music.innertube.models.filterDislikedSongs
 import com.music.innertube.models.filterExplicit
 import com.music.innertube.models.filterVideoSongs
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.constants.DataSaverEnabledKey
-import echo.music.iad1tya.constants.HideExplicitKey
-import echo.music.iad1tya.constants.HideVideoSongsKey
-import echo.music.iad1tya.constants.MusicFlowHideRecentKey
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.utils.dataStore
+import com.aria.music.constants.DataSaverEnabledKey
+import com.aria.music.constants.HideExplicitKey
+import com.aria.music.constants.HideVideoSongsKey
+import com.aria.music.constants.MusicFlowHideRecentKey
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.entities.Song
+import com.aria.music.utils.dataStore
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException

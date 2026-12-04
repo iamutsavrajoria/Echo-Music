@@ -1,10 +1,10 @@
-package echo.music.iad1tya.db
+package com.aria.music.db
 
 import androidx.room.Room
-import echo.music.iad1tya.db.entities.Event
-import echo.music.iad1tya.db.entities.PlaylistEntity
-import echo.music.iad1tya.db.entities.PlaylistSongMap
-import echo.music.iad1tya.db.entities.SongEntity
+import com.aria.music.db.entities.Event
+import com.aria.music.db.entities.PlaylistEntity
+import com.aria.music.db.entities.PlaylistSongMap
+import com.aria.music.db.entities.SongEntity
 import java.time.LocalDateTime
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking

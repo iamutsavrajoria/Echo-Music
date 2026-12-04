@@ -1,10 +1,10 @@
-package echo.music.iad1tya.lyrics
+package com.aria.music.lyrics
 
 import android.content.Context
 import com.music.youlyplus.YouLyPlus
-import echo.music.iad1tya.constants.EnableYouLyPlusKey
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.get
+import com.aria.music.constants.EnableYouLyPlusKey
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.get
 
 object YouLyPlusLyricsProvider : LyricsProvider {
   override val name = "YouLyPlus"

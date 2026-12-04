@@ -1,12 +1,12 @@
-package echo.music.iad1tya.generate
+package com.aria.music.generate
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import echo.music.iad1tya.constants.LastFMUsernameKey
-import echo.music.iad1tya.db.daos.SongPlayStatsDao
-import echo.music.iad1tya.db.daos.TasteProfileDao
-import echo.music.iad1tya.db.entities.TasteProfileEntity
-import echo.music.iad1tya.utils.lastfm.LastFmTasteApi
+import com.aria.music.constants.LastFMUsernameKey
+import com.aria.music.db.daos.SongPlayStatsDao
+import com.aria.music.db.daos.TasteProfileDao
+import com.aria.music.db.entities.TasteProfileEntity
+import com.aria.music.utils.lastfm.LastFmTasteApi
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers

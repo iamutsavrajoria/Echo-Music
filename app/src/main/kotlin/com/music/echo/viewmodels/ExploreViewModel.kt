@@ -1,4 +1,4 @@
-package echo.music.iad1tya.viewmodels
+package com.aria.music.viewmodels
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
@@ -8,11 +8,11 @@ import com.music.innertube.models.filterExplicit
 import com.music.innertube.pages.ExplorePage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.constants.HideExplicitKey
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.get
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.constants.HideExplicitKey
+import com.aria.music.db.MusicDatabase
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.get
+import com.aria.music.utils.reportException
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -1,9 +1,9 @@
-package com.music.echo.spotify
+package com.aria.app.spotify
 
 import com.music.innertube.YouTube
 import com.music.innertube.models.SongItem
-import echo.music.iad1tya.spotify.SpotifyMapper
-import echo.music.iad1tya.spotify.models.SpotifyTrack
+import com.aria.music.spotify.SpotifyMapper
+import com.aria.music.spotify.models.SpotifyTrack
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton

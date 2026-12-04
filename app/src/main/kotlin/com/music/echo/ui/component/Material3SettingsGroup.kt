@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.component
+package com.aria.music.ui.component
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
@@ -31,7 +31,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import echo.music.iad1tya.ui.utils.scrollToOnHighlight
+import com.aria.music.ui.utils.scrollToOnHighlight
 
 @Composable
 fun Material3SettingsGroup(

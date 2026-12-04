@@ -1,5 +1,5 @@
 /*
- * EchoMusic (2026)
+ * AriaMusic (2026)
  * © Chartreux Westia — github.com/koiverse
  * GPL-3.0 License | Contributors: see git history
  * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
@@ -8,34 +8,34 @@
  * https://github.com/vivizzz007/vivi-music
  */
 
-package echo.music.iad1tya.spotifyimport
+package com.aria.music.spotifyimport
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
 import com.music.innertube.YouTube
 import com.music.innertube.models.SongItem
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.SpotifyAccessTokenExpiresAtKey
-import echo.music.iad1tya.constants.SpotifyAccessTokenKey
-import echo.music.iad1tya.constants.SpotifyAccountAvatarUrlKey
-import echo.music.iad1tya.constants.SpotifyAccountNameKey
-import echo.music.iad1tya.constants.SpotifySpDcKey
-import echo.music.iad1tya.constants.SpotifySpKeyKey
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.entities.PlaylistEntity
-import echo.music.iad1tya.db.entities.PlaylistSongMap
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.spotify.Spotify
-import echo.music.iad1tya.spotify.SpotifyAuth
-import echo.music.iad1tya.spotify.SpotifyMapper
-import echo.music.iad1tya.spotify.models.SpotifyPlaylist
-import echo.music.iad1tya.spotify.models.SpotifyPlaylistTracksRef
-import echo.music.iad1tya.spotify.models.SpotifyTrack
-import echo.music.iad1tya.utils.clearWebAuthSession
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.R
+import com.aria.music.constants.SpotifyAccessTokenExpiresAtKey
+import com.aria.music.constants.SpotifyAccessTokenKey
+import com.aria.music.constants.SpotifyAccountAvatarUrlKey
+import com.aria.music.constants.SpotifyAccountNameKey
+import com.aria.music.constants.SpotifySpDcKey
+import com.aria.music.constants.SpotifySpKeyKey
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.entities.PlaylistEntity
+import com.aria.music.db.entities.PlaylistSongMap
+import com.aria.music.models.MediaMetadata
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.spotify.Spotify
+import com.aria.music.spotify.SpotifyAuth
+import com.aria.music.spotify.SpotifyMapper
+import com.aria.music.spotify.models.SpotifyPlaylist
+import com.aria.music.spotify.models.SpotifyPlaylistTracksRef
+import com.aria.music.spotify.models.SpotifyTrack
+import com.aria.music.utils.clearWebAuthSession
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.reportException
 import java.time.LocalDateTime
 import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
@@ -146,7 +146,7 @@ constructor(
         prefs.remove(SpotifyAccountAvatarUrlKey)
       }
       Spotify.accessToken = null
-      runCatching { echo.music.iad1tya.spotify.SpotifyProfileCache.clearAllPersisted(context) }
+      runCatching { com.aria.music.spotify.SpotifyProfileCache.clearAllPersisted(context) }
       runCatching { clearWebAuthSession(context) }.onFailure(::reportException)
     }
   }

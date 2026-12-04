@@ -1,15 +1,15 @@
-package echo.music.iad1tya.lyrics
+package com.aria.music.lyrics
 
 import android.content.Context
-import com.music.echo.lyrics.R
-import echo.music.iad1tya.ai.AiLogger
-import echo.music.iad1tya.api.DeepLService
-import echo.music.iad1tya.api.MistralService
-import echo.music.iad1tya.api.OpenRouterService
-import echo.music.iad1tya.api.OpenRouterStreamingService
-import echo.music.iad1tya.constants.LanguageCodeToName
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.entities.LyricsEntity
+import com.aria.app.lyrics.R
+import com.aria.music.ai.AiLogger
+import com.aria.music.api.DeepLService
+import com.aria.music.api.MistralService
+import com.aria.music.api.OpenRouterService
+import com.aria.music.api.OpenRouterStreamingService
+import com.aria.music.constants.LanguageCodeToName
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.entities.LyricsEntity
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -256,7 +256,7 @@ object LyricsTranslationHelper {
           if (effectiveApiKey.isBlank()) {
             setErrorStatus(
               scope,
-              context.getString(com.music.echo.lyrics.R.string.ai_error_api_key_required),
+              context.getString(com.aria.app.lyrics.R.string.ai_error_api_key_required),
             )
             return@launch
           }
@@ -264,7 +264,7 @@ object LyricsTranslationHelper {
           if (lyrics.isEmpty()) {
             setErrorStatus(
               scope,
-              context.getString(com.music.echo.lyrics.R.string.ai_error_no_lyrics),
+              context.getString(com.aria.app.lyrics.R.string.ai_error_no_lyrics),
             )
             return@launch
           }
@@ -276,7 +276,7 @@ object LyricsTranslationHelper {
           if (nonEmptyEntries.isEmpty()) {
             setErrorStatus(
               scope,
-              context.getString(com.music.echo.lyrics.R.string.ai_error_lyrics_empty),
+              context.getString(com.aria.app.lyrics.R.string.ai_error_lyrics_empty),
             )
             return@launch
           }
@@ -326,7 +326,7 @@ object LyricsTranslationHelper {
           if (targetLanguage.isBlank()) {
             setErrorStatus(
               scope,
-              context.getString(com.music.echo.lyrics.R.string.ai_error_language_required),
+              context.getString(com.aria.app.lyrics.R.string.ai_error_language_required),
             )
             return@launch
           }
@@ -449,7 +449,7 @@ object LyricsTranslationHelper {
             }
               ?: Result.failure(
                 Exception(
-                  context.getString(com.music.echo.lyrics.R.string.ai_error_translation_failed),
+                  context.getString(com.aria.app.lyrics.R.string.ai_error_translation_failed),
                 ),
               )
 
@@ -510,7 +510,7 @@ object LyricsTranslationHelper {
                 else -> {
                   setErrorStatus(
                     scope,
-                    context.getString(com.music.echo.lyrics.R.string.ai_error_unexpected),
+                    context.getString(com.aria.app.lyrics.R.string.ai_error_unexpected),
                   )
                 }
               }
@@ -522,14 +522,14 @@ object LyricsTranslationHelper {
             }
             .onFailure { error ->
               val errorMessage =
-                error.message ?: context.getString(com.music.echo.lyrics.R.string.ai_error_unknown)
+                error.message ?: context.getString(com.aria.app.lyrics.R.string.ai_error_unknown)
               setErrorStatus(scope, errorMessage)
             }
         } catch (e: Exception) {
           if (e !is kotlinx.coroutines.CancellationException) {
             val errorMessage =
               e.message
-                ?: context.getString(com.music.echo.lyrics.R.string.ai_error_translation_failed)
+                ?: context.getString(com.aria.app.lyrics.R.string.ai_error_translation_failed)
             setErrorStatus(scope, errorMessage)
           }
         }

@@ -1,6 +1,6 @@
-package echo.music.iad1tya.musicflow
+package com.aria.music.musicflow
 
-import echo.music.iad1tya.generate.trackKeyOf
+import com.aria.music.generate.trackKeyOf
 
 data class MusicFlowRankingConfig(
   val artistSpacing: Int = 2,

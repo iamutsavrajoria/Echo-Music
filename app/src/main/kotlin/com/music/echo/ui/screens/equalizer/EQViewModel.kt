@@ -1,11 +1,11 @@
-package echo.music.iad1tya.ui.screens.equalizer
+package com.aria.music.ui.screens.equalizer
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import echo.music.dsp.controller.DspController
-import echo.music.dsp.core.parser.ParametricEQParser
-import echo.music.dsp.data.EQProfileRepository
+import com.aria.dsp.controller.DspController
+import com.aria.dsp.core.parser.ParametricEQParser
+import com.aria.dsp.data.EQProfileRepository
 import java.io.InputStream
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow

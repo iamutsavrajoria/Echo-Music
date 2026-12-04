@@ -1,4 +1,4 @@
-package echo.music.iad1tya.db.entities
+package com.aria.music.db.entities
 
 sealed class LocalItem {
   abstract val id: String

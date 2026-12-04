@@ -1,8 +1,8 @@
-package echo.music.iad1tya.utils
+package com.aria.music.utils
 
-import echo.music.iad1tya.db.entities.ArtistEntity
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.db.entities.SongEntity
+import com.aria.music.db.entities.ArtistEntity
+import com.aria.music.db.entities.Song
+import com.aria.music.db.entities.SongEntity
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

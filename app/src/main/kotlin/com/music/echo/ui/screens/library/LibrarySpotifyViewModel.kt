@@ -1,16 +1,16 @@
-package echo.music.iad1tya.ui.screens.library
+package com.aria.music.ui.screens.library
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.constants.SpotifySpDcKey
-import echo.music.iad1tya.spotify.Spotify
-import echo.music.iad1tya.spotify.models.SpotifyPlaylist
-import echo.music.iad1tya.spotifyimport.SpotifyImportRepository
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.constants.SpotifySpDcKey
+import com.aria.music.spotify.Spotify
+import com.aria.music.spotify.models.SpotifyPlaylist
+import com.aria.music.spotifyimport.SpotifyImportRepository
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.reportException
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

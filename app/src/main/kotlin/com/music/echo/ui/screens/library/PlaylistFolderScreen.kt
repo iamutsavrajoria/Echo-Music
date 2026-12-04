@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.library
+package com.aria.music.ui.screens.library
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
@@ -37,25 +37,25 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.GridItemSize
-import echo.music.iad1tya.constants.GridItemsSizeKey
-import echo.music.iad1tya.constants.GridThumbnailHeight
-import echo.music.iad1tya.constants.LibraryViewType
-import echo.music.iad1tya.constants.PlaylistViewTypeKey
-import echo.music.iad1tya.ui.component.DeletePlaylistsDialog
-import echo.music.iad1tya.ui.component.EmptyPlaceholder
-import echo.music.iad1tya.ui.component.FolderNameDialog
-import echo.music.iad1tya.ui.component.LibraryPlaylistGridItem
-import echo.music.iad1tya.ui.component.LibraryPlaylistListItem
-import echo.music.iad1tya.ui.component.LocalMenuState
-import echo.music.iad1tya.ui.component.PlaylistSelectionBar
-import echo.music.iad1tya.ui.component.SelectablePlaylistGridItem
-import echo.music.iad1tya.ui.component.SelectablePlaylistListItem
-import echo.music.iad1tya.ui.component.SelectionAction
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.viewmodels.LibraryPlaylistsViewModel
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.constants.GridItemSize
+import com.aria.music.constants.GridItemsSizeKey
+import com.aria.music.constants.GridThumbnailHeight
+import com.aria.music.constants.LibraryViewType
+import com.aria.music.constants.PlaylistViewTypeKey
+import com.aria.music.ui.component.DeletePlaylistsDialog
+import com.aria.music.ui.component.EmptyPlaceholder
+import com.aria.music.ui.component.FolderNameDialog
+import com.aria.music.ui.component.LibraryPlaylistGridItem
+import com.aria.music.ui.component.LibraryPlaylistListItem
+import com.aria.music.ui.component.LocalMenuState
+import com.aria.music.ui.component.PlaylistSelectionBar
+import com.aria.music.ui.component.SelectablePlaylistGridItem
+import com.aria.music.ui.component.SelectablePlaylistListItem
+import com.aria.music.ui.component.SelectionAction
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.viewmodels.LibraryPlaylistsViewModel
 
 /** Shows the playlists inside one user-created playlist folder. */
 @OptIn(ExperimentalMaterial3Api::class)

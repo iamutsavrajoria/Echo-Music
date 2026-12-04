@@ -1,4 +1,4 @@
-package echo.music.iad1tya.extensions
+package com.aria.music.extensions
 
 import java.io.File
 import java.io.InputStream

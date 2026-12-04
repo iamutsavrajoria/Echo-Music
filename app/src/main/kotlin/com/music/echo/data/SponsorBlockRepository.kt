@@ -1,6 +1,6 @@
-package echo.music.iad1tya.data
+package com.aria.music.data
 
-import echo.music.iad1tya.models.SponsorBlockSegment
+import com.aria.music.models.SponsorBlockSegment
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers

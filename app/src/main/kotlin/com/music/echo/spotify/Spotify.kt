@@ -1,27 +1,27 @@
 /*
- * EchoMusic (2026)
+ * AriaMusic (2026)
  * © Chartreux Westia — github.com/koiverse
  * GPL-3.0 License | Contributors: see git history
  * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
-package echo.music.iad1tya.spotify
+package com.aria.music.spotify
 
-import echo.music.iad1tya.spotify.models.SpotifyAlbum
-import echo.music.iad1tya.spotify.models.SpotifyArtist
-import echo.music.iad1tya.spotify.models.SpotifyImage
-import echo.music.iad1tya.spotify.models.SpotifyPaging
-import echo.music.iad1tya.spotify.models.SpotifyPlaylist
-import echo.music.iad1tya.spotify.models.SpotifyPlaylistOwner
-import echo.music.iad1tya.spotify.models.SpotifyPlaylistTrack
-import echo.music.iad1tya.spotify.models.SpotifyPlaylistTracksRef
-import echo.music.iad1tya.spotify.models.SpotifyRecommendations
-import echo.music.iad1tya.spotify.models.SpotifySavedTrack
-import echo.music.iad1tya.spotify.models.SpotifySearchResult
-import echo.music.iad1tya.spotify.models.SpotifySimpleAlbum
-import echo.music.iad1tya.spotify.models.SpotifySimpleArtist
-import echo.music.iad1tya.spotify.models.SpotifyTrack
-import echo.music.iad1tya.spotify.models.SpotifyUser
+import com.aria.music.spotify.models.SpotifyAlbum
+import com.aria.music.spotify.models.SpotifyArtist
+import com.aria.music.spotify.models.SpotifyImage
+import com.aria.music.spotify.models.SpotifyPaging
+import com.aria.music.spotify.models.SpotifyPlaylist
+import com.aria.music.spotify.models.SpotifyPlaylistOwner
+import com.aria.music.spotify.models.SpotifyPlaylistTrack
+import com.aria.music.spotify.models.SpotifyPlaylistTracksRef
+import com.aria.music.spotify.models.SpotifyRecommendations
+import com.aria.music.spotify.models.SpotifySavedTrack
+import com.aria.music.spotify.models.SpotifySearchResult
+import com.aria.music.spotify.models.SpotifySimpleAlbum
+import com.aria.music.spotify.models.SpotifySimpleArtist
+import com.aria.music.spotify.models.SpotifyTrack
+import com.aria.music.spotify.models.SpotifyUser
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.okhttp.OkHttp
@@ -559,7 +559,7 @@ object Spotify {
     folderUri: String? = null,
     limit: Int = 50,
     offset: Int = 0,
-  ): Result<SpotifyPaging<echo.music.iad1tya.spotify.models.SpotifyLibraryItem>> = runCatching {
+  ): Result<SpotifyPaging<com.aria.music.spotify.models.SpotifyLibraryItem>> = runCatching {
     val vars = buildJsonObject {
       putJsonArray("filters") { add("Playlists") }
       put("order", null as String?)
@@ -612,11 +612,11 @@ object Spotify {
       when {
         typeName == "PlaylistResponseWrapper" || typeName.contains("Playlist", ignoreCase = true) ->
           parsePlaylistWrapper(wrapper)?.let {
-            echo.music.iad1tya.spotify.models.SpotifyLibraryItem.Playlist(it)
+            com.aria.music.spotify.models.SpotifyLibraryItem.Playlist(it)
           }
         typeName == "FolderResponseWrapper" || typeName.contains("Folder", ignoreCase = true) ->
           parseFolderWrapper(wrapper)?.let {
-            echo.music.iad1tya.spotify.models.SpotifyLibraryItem.Folder(it)
+            com.aria.music.spotify.models.SpotifyLibraryItem.Folder(it)
           }
             ?: run {
               // Folder typename matched but parsing returned null —
@@ -677,7 +677,7 @@ object Spotify {
 
   private fun parseFolderWrapper(
     wrapper: JsonObject,
-  ): echo.music.iad1tya.spotify.models.SpotifyLibraryFolder? {
+  ): com.aria.music.spotify.models.SpotifyLibraryFolder? {
     val uri = wrapper.str("_uri") ?: return null
     // Spotify has shipped this object under several shapes over time; the name
     // and child count have lived in `data` and at the root of the wrapper.
@@ -688,7 +688,7 @@ object Spotify {
         ?: wrapper.obj("data")?.int("numberOfItems")
         ?: wrapper.int("totalLength")
         ?: 0
-    return echo.music.iad1tya.spotify.models.SpotifyLibraryFolder(
+    return com.aria.music.spotify.models.SpotifyLibraryFolder(
       uri = uri,
       name = name,
       totalChildren = total,
@@ -1293,7 +1293,7 @@ object Spotify {
   suspend fun home(
     sectionItemsLimit: Int = 10,
     timeZone: String = java.util.TimeZone.getDefault().id,
-  ): Result<echo.music.iad1tya.spotify.models.SpotifyHomeFeed> = runCatching {
+  ): Result<com.aria.music.spotify.models.SpotifyHomeFeed> = runCatching {
     log("D", "spotifyHome: GQL home() request — timeZone=$timeZone limit=$sectionItemsLimit")
     val vars = buildJsonObject {
       put("homeEndUserIntegration", "INTEGRATION_WEB_PLAYER")
@@ -1327,7 +1327,7 @@ object Spotify {
       homeData.obj("sectionContainer")?.obj("sections")?.arr("items")
         ?: run {
           log("W", "spotifyHome: no sectionContainer.sections.items in response")
-          return@runCatching echo.music.iad1tya.spotify.models.SpotifyHomeFeed(
+          return@runCatching com.aria.music.spotify.models.SpotifyHomeFeed(
             greeting = greeting,
             sections = emptyList(),
           )
@@ -1337,7 +1337,7 @@ object Spotify {
     val sections = sectionElements.mapNotNull { elem -> parseHomeSection(elem.jsonObject) }
     log("D", "spotifyHome: parsed ${sections.size}/${sectionElements.size} sections successfully")
 
-    echo.music.iad1tya.spotify.models.SpotifyHomeFeed(
+    com.aria.music.spotify.models.SpotifyHomeFeed(
       greeting = greeting,
       sections = sections,
     )
@@ -1345,7 +1345,7 @@ object Spotify {
 
   private fun parseHomeSection(
     sectionObj: JsonObject,
-  ): echo.music.iad1tya.spotify.models.SpotifyHomeFeedSection? {
+  ): com.aria.music.spotify.models.SpotifyHomeFeedSection? {
     val sectionData = sectionObj.obj("data") ?: return null
     val typename = sectionData.str("__typename") ?: return null
     val titleObj = sectionData.obj("title")
@@ -1362,7 +1362,7 @@ object Spotify {
 
     if (items.isEmpty()) return null
 
-    return echo.music.iad1tya.spotify.models.SpotifyHomeFeedSection(
+    return com.aria.music.spotify.models.SpotifyHomeFeedSection(
       sectionUri = sectionObj.str("uri") ?: "",
       title = title,
       typename = typename,
@@ -1373,7 +1373,7 @@ object Spotify {
 
   private fun parseHomeItem(
     itemObj: JsonObject,
-  ): echo.music.iad1tya.spotify.models.SpotifyHomeFeedItem? {
+  ): com.aria.music.spotify.models.SpotifyHomeFeedItem? {
     val content = itemObj.obj("content") ?: return null
     val wrapper = content.str("__typename") ?: return null
     val data = content.obj("data") ?: return null
@@ -1388,7 +1388,7 @@ object Spotify {
 
   private fun parseHomePlaylist(
     data: JsonObject,
-  ): echo.music.iad1tya.spotify.models.SpotifyHomeFeedItem.Playlist? {
+  ): com.aria.music.spotify.models.SpotifyHomeFeedItem.Playlist? {
     val uri = data.str("uri") ?: return null
     val imageItem = data.obj("images")?.arr("items")?.firstOrNull()?.jsonObject
     val imageUrl = imageItem?.arr("sources")?.firstOrNull()?.jsonObject?.str("url")
@@ -1400,7 +1400,7 @@ object Spotify {
         ?.jsonObject
         ?.str("value")
 
-    return echo.music.iad1tya.spotify.models.SpotifyHomeFeedItem.Playlist(
+    return com.aria.music.spotify.models.SpotifyHomeFeedItem.Playlist(
       uri = uri,
       id = uri.substringAfterLast(":"),
       name = data.str("name") ?: "",
@@ -1416,14 +1416,14 @@ object Spotify {
 
   private fun parseHomeAlbum(
     data: JsonObject,
-  ): echo.music.iad1tya.spotify.models.SpotifyHomeFeedItem.Album? {
+  ): com.aria.music.spotify.models.SpotifyHomeFeedItem.Album? {
     val uri = data.str("uri") ?: return null
     val artists =
       data.obj("artists")?.arr("items")?.mapNotNull { parseGqlSimpleArtist(it.jsonObject) }
         ?: emptyList()
     val imageUrl = data.obj("coverArt")?.arr("sources")?.firstOrNull()?.jsonObject?.str("url")
 
-    return echo.music.iad1tya.spotify.models.SpotifyHomeFeedItem.Album(
+    return com.aria.music.spotify.models.SpotifyHomeFeedItem.Album(
       uri = uri,
       id = uri.substringAfterLast(":"),
       name = data.str("name") ?: "",
@@ -1435,12 +1435,12 @@ object Spotify {
 
   private fun parseHomeArtist(
     data: JsonObject,
-  ): echo.music.iad1tya.spotify.models.SpotifyHomeFeedItem.Artist? {
+  ): com.aria.music.spotify.models.SpotifyHomeFeedItem.Artist? {
     val uri = data.str("uri") ?: return null
     val profile = data.obj("profile")
     val imageUrl =
       data.obj("visuals")?.obj("avatarImage")?.arr("sources")?.firstOrNull()?.jsonObject?.str("url")
-    return echo.music.iad1tya.spotify.models.SpotifyHomeFeedItem.Artist(
+    return com.aria.music.spotify.models.SpotifyHomeFeedItem.Artist(
       uri = uri,
       id = uri.substringAfterLast(":"),
       name = profile?.str("name") ?: "",

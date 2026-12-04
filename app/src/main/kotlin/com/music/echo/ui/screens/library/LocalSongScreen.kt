@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.library
+package com.aria.music.ui.screens.library
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -100,32 +100,32 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavController
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.CONTENT_TYPE_HEADER
-import echo.music.iad1tya.constants.CONTENT_TYPE_SONG
-import echo.music.iad1tya.constants.LocalSongsExcludedFoldersKey
-import echo.music.iad1tya.constants.LocalSongsFolderFilterModeKey
-import echo.music.iad1tya.constants.LocalSongsIncludedFoldersKey
-import echo.music.iad1tya.constants.LocalSongsMinDurationSecondsKey
-import echo.music.iad1tya.constants.LocalSongsSortDescendingKey
-import echo.music.iad1tya.constants.LocalSongsSortTypeKey
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.extensions.togglePlayPause
-import echo.music.iad1tya.localmedia.LocalFolderFilterMode
-import echo.music.iad1tya.localmedia.LocalSongScanConfig
-import echo.music.iad1tya.localmedia.SupportedLocalAudio
-import echo.music.iad1tya.playback.queues.ListQueue
-import echo.music.iad1tya.ui.component.LocalMenuState
-import echo.music.iad1tya.ui.component.SongListItem
-import echo.music.iad1tya.ui.component.SortHeader
-import echo.music.iad1tya.ui.menu.SelectionSongMenu
-import echo.music.iad1tya.ui.menu.SongMenu
-import echo.music.iad1tya.utils.launchSafely
-import echo.music.iad1tya.utils.rememberPreference
-import echo.music.iad1tya.viewmodels.LocalSongsScanState
-import echo.music.iad1tya.viewmodels.LocalSongsViewModel
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.CONTENT_TYPE_HEADER
+import com.aria.music.constants.CONTENT_TYPE_SONG
+import com.aria.music.constants.LocalSongsExcludedFoldersKey
+import com.aria.music.constants.LocalSongsFolderFilterModeKey
+import com.aria.music.constants.LocalSongsIncludedFoldersKey
+import com.aria.music.constants.LocalSongsMinDurationSecondsKey
+import com.aria.music.constants.LocalSongsSortDescendingKey
+import com.aria.music.constants.LocalSongsSortTypeKey
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.extensions.togglePlayPause
+import com.aria.music.localmedia.LocalFolderFilterMode
+import com.aria.music.localmedia.LocalSongScanConfig
+import com.aria.music.localmedia.SupportedLocalAudio
+import com.aria.music.playback.queues.ListQueue
+import com.aria.music.ui.component.LocalMenuState
+import com.aria.music.ui.component.SongListItem
+import com.aria.music.ui.component.SortHeader
+import com.aria.music.ui.menu.SelectionSongMenu
+import com.aria.music.ui.menu.SongMenu
+import com.aria.music.utils.launchSafely
+import com.aria.music.utils.rememberPreference
+import com.aria.music.viewmodels.LocalSongsScanState
+import com.aria.music.viewmodels.LocalSongsViewModel
 import java.text.Collator
 import java.time.LocalDateTime
 import java.util.Locale
@@ -623,7 +623,7 @@ fun LocalSongScreen(
               song = song,
               showInLibraryIcon = false,
               showDownloadIcon = false,
-              shape = echo.music.iad1tya.utils.listItemShape(index, visibleSongs.size),
+              shape = com.aria.music.utils.listItemShape(index, visibleSongs.size),
               isActive = song.id == mediaMetadata?.id,
               isPlaying = isPlaying,
               trailingContent = {

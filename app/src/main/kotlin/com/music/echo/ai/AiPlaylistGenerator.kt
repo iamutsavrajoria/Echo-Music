@@ -1,19 +1,19 @@
-package echo.music.iad1tya.ai
+package com.aria.music.ai
 
 import android.content.Context
 import com.music.innertube.YouTube
 import com.music.innertube.models.SongItem
-import echo.music.iad1tya.ai.weather.toSnapshotString
-import echo.music.iad1tya.constants.AiProviderKey
-import echo.music.iad1tya.constants.OpenRouterApiKey
-import echo.music.iad1tya.constants.OpenRouterBaseUrlKey
-import echo.music.iad1tya.constants.OpenRouterModelKey
-import echo.music.iad1tya.db.InternalDatabase
-import echo.music.iad1tya.db.entities.PlaylistEntity
-import echo.music.iad1tya.db.entities.PlaylistSongMap
-import echo.music.iad1tya.db.entities.SongEntity
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.get
+import com.aria.music.ai.weather.toSnapshotString
+import com.aria.music.constants.AiProviderKey
+import com.aria.music.constants.OpenRouterApiKey
+import com.aria.music.constants.OpenRouterBaseUrlKey
+import com.aria.music.constants.OpenRouterModelKey
+import com.aria.music.db.InternalDatabase
+import com.aria.music.db.entities.PlaylistEntity
+import com.aria.music.db.entities.PlaylistSongMap
+import com.aria.music.db.entities.SongEntity
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.get
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -36,7 +36,7 @@ object AiPlaylistGenerator {
     context: Context,
     userPrompt: String,
     numberOfSongs: Int = 15,
-    weatherInfo: echo.music.iad1tya.ai.weather.WeatherInfo? = null,
+    weatherInfo: com.aria.music.ai.weather.WeatherInfo? = null,
     onLog: suspend (String) -> Unit,
   ): String? =
     withContext(Dispatchers.IO) {
@@ -119,7 +119,7 @@ object AiPlaylistGenerator {
             return@withContext null
           }
 
-          if (!echo.music.iad1tya.api.OpenRouterService.isUrlSafe(baseUrl)) {
+          if (!com.aria.music.api.OpenRouterService.isUrlSafe(baseUrl)) {
             onLog("Restricted or unsafe AI endpoint destination.")
             return@withContext null
           }

@@ -1,13 +1,13 @@
-package com.music.echo.ui.screens.wrapped
+package com.aria.app.ui.screens.wrapped
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.entities.PlaylistEntity
-import echo.music.iad1tya.db.entities.PlaylistSongMap
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.entities.PlaylistEntity
+import com.aria.music.db.entities.PlaylistSongMap
 import java.time.LocalDateTime
 import java.time.ZoneOffset
 import javax.inject.Inject
@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @HiltViewModel
-class EchoWrappedViewModel
+class AriaWrappedViewModel
 @Inject
 constructor(
   @ApplicationContext private val context: Context,

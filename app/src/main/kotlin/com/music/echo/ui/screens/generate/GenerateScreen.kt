@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package echo.music.iad1tya.ui.screens.generate
+package com.aria.music.ui.screens.generate
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -43,11 +43,11 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.viewmodels.GenerateUiState
-import echo.music.iad1tya.viewmodels.GenerateViewModel
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.viewmodels.GenerateUiState
+import com.aria.music.viewmodels.GenerateViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 

@@ -1,4 +1,4 @@
-package echo.music.usbaudio.model
+package com.aria.usbaudio.model
 
 /** Volume mode for USB DAC playback. */
 enum class VolumeMode {

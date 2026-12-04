@@ -1,4 +1,4 @@
-package echo.music.iad1tya.api
+package com.aria.music.api
 
 import java.io.BufferedReader
 import java.io.IOException
@@ -130,7 +130,7 @@ Output MUST be a JSON array with EXACTLY $lineCount strings."""
             }
           }
           .addHeader("Content-Type", "application/json")
-          .addHeader("HTTP-Referer", "https://github.com/EchoMusicApp/Echo-Music")
+          .addHeader("HTTP-Referer", "https://github.com/iamutsavrajoria/Echo-Music")
           .addHeader("X-Title", "echomusic")
           .post(jsonBody.toString().toRequestBody(JSON))
           .build()

@@ -1,4 +1,4 @@
-package com.music.echo.ui.screens
+package com.aria.app.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -20,11 +20,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.music.echo.ui.components.ExpressiveBarChart
-import com.music.echo.viewmodels.DayUsageData
-import com.music.echo.viewmodels.ListeningSummaryViewModel
-import echo.music.iad1tya.R
-import echo.music.iad1tya.ui.component.IconButton
+import com.aria.app.ui.components.ExpressiveBarChart
+import com.aria.app.viewmodels.DayUsageData
+import com.aria.app.viewmodels.ListeningSummaryViewModel
+import com.aria.music.R
+import com.aria.music.ui.component.IconButton
 import java.time.LocalDate
 import java.time.ZoneOffset
 

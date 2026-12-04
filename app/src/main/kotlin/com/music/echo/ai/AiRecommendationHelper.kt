@@ -1,19 +1,19 @@
-package echo.music.iad1tya.ai
+package com.aria.music.ai
 
 import android.content.Context
 import com.music.innertube.YouTube
 import com.music.innertube.models.SongItem
-import echo.music.iad1tya.constants.AiProviderKey
-import echo.music.iad1tya.constants.OpenRouterApiKey
-import echo.music.iad1tya.constants.OpenRouterBaseUrlKey
-import echo.music.iad1tya.constants.OpenRouterModelKey
-import echo.music.iad1tya.db.InternalDatabase
-import echo.music.iad1tya.db.entities.PlaylistEntity
-import echo.music.iad1tya.db.entities.PlaylistSongMap
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.db.entities.SongEntity
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.get
+import com.aria.music.constants.AiProviderKey
+import com.aria.music.constants.OpenRouterApiKey
+import com.aria.music.constants.OpenRouterBaseUrlKey
+import com.aria.music.constants.OpenRouterModelKey
+import com.aria.music.db.InternalDatabase
+import com.aria.music.db.entities.PlaylistEntity
+import com.aria.music.db.entities.PlaylistSongMap
+import com.aria.music.db.entities.Song
+import com.aria.music.db.entities.SongEntity
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.get
 import java.time.LocalDateTime
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
@@ -34,7 +34,7 @@ object AiRecommendationHelper {
       .writeTimeout(30, TimeUnit.SECONDS)
       .build()
 
-  private const val PLAYLIST_NAME = "From your taste by Echo Music"
+  private const val PLAYLIST_NAME = "From your taste by Aria"
 
   suspend fun generateRecommendations(context: Context, onLog: (suspend (String) -> Unit)? = null) =
     withContext(Dispatchers.IO) {
@@ -98,7 +98,7 @@ object AiRecommendationHelper {
             return@withContext
           }
 
-          if (!echo.music.iad1tya.api.OpenRouterService.isUrlSafe(baseUrl)) {
+          if (!com.aria.music.api.OpenRouterService.isUrlSafe(baseUrl)) {
             onLog?.invoke("Restricted or unsafe AI endpoint destination.")
             return@withContext
           }

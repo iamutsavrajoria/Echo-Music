@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens
+package com.aria.music.ui.screens
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -37,31 +37,31 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.music.innertube.models.WatchEndpoint
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.EchoWrappedBannerDismissedKey
-import echo.music.iad1tya.constants.StatPeriod
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.playback.queues.ListQueue
-import echo.music.iad1tya.playback.queues.YouTubeQueue
-import echo.music.iad1tya.ui.component.ChoiceChipsRow
-import echo.music.iad1tya.ui.component.HideOnScrollFAB
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.LocalAlbumsGrid
-import echo.music.iad1tya.ui.component.LocalArtistsGrid
-import echo.music.iad1tya.ui.component.LocalMenuState
-import echo.music.iad1tya.ui.component.LocalSongsGrid
-import echo.music.iad1tya.ui.component.NavigationTitle
-import echo.music.iad1tya.ui.menu.AlbumMenu
-import echo.music.iad1tya.ui.menu.ArtistMenu
-import echo.music.iad1tya.ui.menu.SongMenu
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.utils.joinByBullet
-import echo.music.iad1tya.utils.makeTimeString
-import echo.music.iad1tya.utils.rememberPreference
-import echo.music.iad1tya.viewmodels.StatsViewModel
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.AriaWrappedBannerDismissedKey
+import com.aria.music.constants.StatPeriod
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.playback.queues.ListQueue
+import com.aria.music.playback.queues.YouTubeQueue
+import com.aria.music.ui.component.ChoiceChipsRow
+import com.aria.music.ui.component.HideOnScrollFAB
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.LocalAlbumsGrid
+import com.aria.music.ui.component.LocalArtistsGrid
+import com.aria.music.ui.component.LocalMenuState
+import com.aria.music.ui.component.LocalSongsGrid
+import com.aria.music.ui.component.NavigationTitle
+import com.aria.music.ui.menu.AlbumMenu
+import com.aria.music.ui.menu.ArtistMenu
+import com.aria.music.ui.menu.SongMenu
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.utils.joinByBullet
+import com.aria.music.utils.makeTimeString
+import com.aria.music.utils.rememberPreference
+import com.aria.music.viewmodels.StatsViewModel
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -78,7 +78,7 @@ fun StatsScreen(
   val mediaMetadata by playerConnection.mediaMetadata.collectAsState()
   val context = LocalContext.current
   val (isWrappedDismissed, onDismissWrapped) =
-    rememberPreference(EchoWrappedBannerDismissedKey, defaultValue = false)
+    rememberPreference(AriaWrappedBannerDismissedKey, defaultValue = false)
 
   val indexChips by viewModel.indexChips.collectAsState()
   val mostPlayedSongs by viewModel.mostPlayedSongs.collectAsState()
@@ -223,7 +223,7 @@ fun StatsScreen(
 
       if (!isWrappedDismissed) {
         item(key = "echo_wrapped_banner") {
-          com.music.echo.ui.screens.wrapped.WrappedBannerCard(
+          com.aria.app.ui.screens.wrapped.WrappedBannerCard(
             onClick = { navController.navigate("wrapped") },
             onDismiss = { onDismissWrapped(true) },
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -428,7 +428,7 @@ fun StatsScreen(
         IconButton(onClick = { navController.navigate("wrapped") }) {
           Icon(
             painter = painterResource(R.drawable.star),
-            contentDescription = "Echo Wrapped",
+            contentDescription = "Aria Wrapped",
           )
         }
         IconButton(onClick = { showHistorySheet = true }) {

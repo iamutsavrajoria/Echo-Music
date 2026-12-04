@@ -1,7 +1,7 @@
-package echo.music.iad1tya.utils
+package com.aria.music.utils
 
 import android.content.Context
-import echo.music.iad1tya.db.entities.Song
+import com.aria.music.db.entities.Song
 import timber.log.Timber
 
 data class ResolvedDiscordImages(

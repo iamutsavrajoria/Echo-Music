@@ -1,5 +1,5 @@
 /*
- * EchoMusic (2026)
+ * AriaMusic (2026)
  * © Chartreux Westia — github.com/koiverse
  * GPL-3.0 License | Contributors: see git history
  * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
@@ -10,7 +10,7 @@
 
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package echo.music.iad1tya.ui.screens
+package com.aria.music.ui.screens
 
 import android.net.Uri
 import android.webkit.CookieManager
@@ -39,20 +39,20 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.spotify.SpotifyAuth
-import echo.music.iad1tya.spotifyimport.SpotifyImportProgressUi
-import echo.music.iad1tya.spotifyimport.SpotifyImportSourceType
-import echo.music.iad1tya.spotifyimport.SpotifyImportSourceUi
-import echo.music.iad1tya.spotifyimport.SpotifyImportSummaryUi
-import echo.music.iad1tya.spotifyimport.SpotifyImportUiState
-import echo.music.iad1tya.spotifyimport.SpotifyImportViewModel
-import echo.music.iad1tya.ui.component.DefaultDialog
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.ui.utils.backToMain
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.spotify.SpotifyAuth
+import com.aria.music.spotifyimport.SpotifyImportProgressUi
+import com.aria.music.spotifyimport.SpotifyImportSourceType
+import com.aria.music.spotifyimport.SpotifyImportSourceUi
+import com.aria.music.spotifyimport.SpotifyImportSummaryUi
+import com.aria.music.spotifyimport.SpotifyImportUiState
+import com.aria.music.spotifyimport.SpotifyImportViewModel
+import com.aria.music.ui.component.DefaultDialog
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.ui.utils.backToMain
 
 @Composable
 fun SpotifyImportScreen(
@@ -428,7 +428,7 @@ private fun SpotifyLoginSheet(
               mainWebView = this
               cookieManager.removeAllCookies(null)
               cookieManager.flush()
-              loadUrl(echo.music.iad1tya.spotify.SpotifyAuth.LOGIN_URL)
+              loadUrl(com.aria.music.spotify.SpotifyAuth.LOGIN_URL)
             }
           container.addView(
             spotifyWebView,
@@ -639,7 +639,7 @@ private fun SpotifyAddByLinkDialog(
 ) {
   var link by remember { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue("")) }
 
-  echo.music.iad1tya.ui.component.TextFieldDialog(
+  com.aria.music.ui.component.TextFieldDialog(
     icon = { Icon(painter = painterResource(R.drawable.link), contentDescription = null) },
     title = {
       Column {

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.api
+package com.aria.music.api
 
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
@@ -71,7 +71,7 @@ object OpenRouterService {
         if (anthropic) {
           addHeader("anthropic-version", ANTHROPIC_VERSION)
         } else {
-          addHeader("HTTP-Referer", "https://github.com/EchoMusicApp/Echo-Music")
+          addHeader("HTTP-Referer", "https://github.com/iamutsavrajoria/Echo-Music")
           addHeader("X-Title", "echomusic")
         }
       }

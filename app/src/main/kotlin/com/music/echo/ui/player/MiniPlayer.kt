@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.player
+package com.aria.music.ui.player
 
 import android.content.res.Configuration
 import android.os.Build
@@ -100,38 +100,38 @@ import coil3.imageLoader
 import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import coil3.toBitmap
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalListenTogetherManager
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.CropAlbumArtKey
-import echo.music.iad1tya.constants.DarkModeKey
-import echo.music.iad1tya.constants.MiniPlayerBackgroundStyleKey
-import echo.music.iad1tya.constants.MiniPlayerHeight
-import echo.music.iad1tya.constants.PlayerBackgroundStyle
-import echo.music.iad1tya.constants.PureBlackKey
-import echo.music.iad1tya.constants.PureBlackMiniPlayerKey
-import echo.music.iad1tya.constants.SwipeSensitivityKey
-import echo.music.iad1tya.constants.SwipeThumbnailKey
-import echo.music.iad1tya.constants.ThumbnailCornerRadius
-import echo.music.iad1tya.constants.UseFloatingNavBarKey
-import echo.music.iad1tya.constants.UseNewMiniPlayerDesignKey
-import echo.music.iad1tya.echomusic.AudioDeviceBottomSheet
-import echo.music.iad1tya.echomusic.isBluetoothHeadphoneConnected
-import echo.music.iad1tya.listentogether.ListenTogetherManager
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.playback.CastConnectionHandler
-import echo.music.iad1tya.playback.PlayerConnection
-import echo.music.iad1tya.ui.component.GlassComponent
-import echo.music.iad1tya.ui.component.HeartBurstIcon
-import echo.music.iad1tya.ui.component.Icon as MIcon
-import echo.music.iad1tya.ui.component.LocalGlassEffectConfig
-import echo.music.iad1tya.ui.component.isGlassSupported
-import echo.music.iad1tya.ui.component.liquidGlass
-import echo.music.iad1tya.ui.screens.settings.DarkMode
-import echo.music.iad1tya.ui.theme.PlayerColorExtractor
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalListenTogetherManager
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.CropAlbumArtKey
+import com.aria.music.constants.DarkModeKey
+import com.aria.music.constants.MiniPlayerBackgroundStyleKey
+import com.aria.music.constants.MiniPlayerHeight
+import com.aria.music.constants.PlayerBackgroundStyle
+import com.aria.music.constants.PureBlackKey
+import com.aria.music.constants.PureBlackMiniPlayerKey
+import com.aria.music.constants.SwipeSensitivityKey
+import com.aria.music.constants.SwipeThumbnailKey
+import com.aria.music.constants.ThumbnailCornerRadius
+import com.aria.music.constants.UseFloatingNavBarKey
+import com.aria.music.constants.UseNewMiniPlayerDesignKey
+import com.aria.music.echomusic.AudioDeviceBottomSheet
+import com.aria.music.echomusic.isBluetoothHeadphoneConnected
+import com.aria.music.listentogether.ListenTogetherManager
+import com.aria.music.models.MediaMetadata
+import com.aria.music.playback.CastConnectionHandler
+import com.aria.music.playback.PlayerConnection
+import com.aria.music.ui.component.GlassComponent
+import com.aria.music.ui.component.HeartBurstIcon
+import com.aria.music.ui.component.Icon as MIcon
+import com.aria.music.ui.component.LocalGlassEffectConfig
+import com.aria.music.ui.component.isGlassSupported
+import com.aria.music.ui.component.liquidGlass
+import com.aria.music.ui.screens.settings.DarkMode
+import com.aria.music.ui.theme.PlayerColorExtractor
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.utils.rememberPreference
 import kotlin.math.absoluteValue
 import kotlin.math.cos
 import kotlin.math.roundToInt
@@ -205,7 +205,7 @@ fun MiniPlayer(
         if (darkTheme == DarkMode.AUTO) isSystemInDarkTheme else darkTheme == DarkMode.ON
       }
     val pureBlackGlobalPref by
-      rememberPreference(echo.music.iad1tya.constants.PureBlackKey, defaultValue = false)
+      rememberPreference(com.aria.music.constants.PureBlackKey, defaultValue = false)
     val globalPureBlack = pureBlackGlobalPref && useDarkTheme
 
     val isFollowTheme = miniPlayerBackground == PlayerBackgroundStyle.DEFAULT
@@ -268,7 +268,7 @@ fun MiniPlayer(
       animateDpAsState(
         targetValue =
           if (isInlineWithNav) {
-            echo.music.iad1tya.constants.FloatingToolbarHorizontalPadding + MiniPlayerHeight + 8.dp
+            com.aria.music.constants.FloatingToolbarHorizontalPadding + MiniPlayerHeight + 8.dp
           } else {
             0.dp
           },
@@ -309,7 +309,7 @@ private fun NewMiniPlayer(
     )
 
   val pureBlackGlobalPref by
-    rememberPreference(echo.music.iad1tya.constants.PureBlackKey, defaultValue = false)
+    rememberPreference(com.aria.music.constants.PureBlackKey, defaultValue = false)
   val globalPureBlack = pureBlackGlobalPref && useDarkTheme
   val isFollowTheme = miniPlayerBackground == PlayerBackgroundStyle.DEFAULT
   val pureBlack = if (isFollowTheme) globalPureBlack else pureBlackMini
@@ -423,7 +423,7 @@ private fun NewMiniPlayer(
     animateDpAsState(
       targetValue =
         if (isInlineWithNav) {
-          echo.music.iad1tya.constants.FloatingToolbarHorizontalPadding + MiniPlayerHeight + 8.dp
+          com.aria.music.constants.FloatingToolbarHorizontalPadding + MiniPlayerHeight + 8.dp
         } else {
           12.dp
         },
@@ -723,7 +723,7 @@ private fun LegacyMiniPlayer(progressState: ProgressState, modifier: Modifier = 
     )
 
   val pureBlackGlobalPref by
-    rememberPreference(echo.music.iad1tya.constants.PureBlackKey, defaultValue = false)
+    rememberPreference(com.aria.music.constants.PureBlackKey, defaultValue = false)
   val globalPureBlack = pureBlackGlobalPref && useDarkTheme
   val isFollowTheme = miniPlayerBackground == PlayerBackgroundStyle.DEFAULT
   val pureBlack = if (isFollowTheme) globalPureBlack else pureBlackMini
@@ -1329,8 +1329,8 @@ private fun MiniPlayerControls(
     }
   val isMuted by playerConnection.isMuted.collectAsState()
   val wavyPlayPause by
-    echo.music.iad1tya.utils.rememberPreference(
-      echo.music.iad1tya.constants.WavyPlayPauseKey,
+    com.aria.music.utils.rememberPreference(
+      com.aria.music.constants.WavyPlayPauseKey,
       defaultValue = true,
     )
   Row(verticalAlignment = Alignment.CenterVertically) {

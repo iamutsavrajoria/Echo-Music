@@ -1,15 +1,15 @@
-package echo.music.iad1tya.musicflow
+package com.aria.music.musicflow
 
 import androidx.datastore.preferences.core.Preferences
-import echo.music.iad1tya.constants.CanvasThumbnailAnimationKey
-import echo.music.iad1tya.constants.DataSaverEnabledKey
-import echo.music.iad1tya.constants.MusicFlowAnimatedBackgroundKey
-import echo.music.iad1tya.constants.MusicFlowAutoNextKey
-import echo.music.iad1tya.constants.MusicFlowAutoplayKey
-import echo.music.iad1tya.constants.MusicFlowCellularPrefetchKey
-import echo.music.iad1tya.constants.MusicFlowEnabledKey
-import echo.music.iad1tya.constants.MusicFlowHideRecentKey
-import echo.music.iad1tya.constants.MusicFlowLyricsKey
+import com.aria.music.constants.CanvasThumbnailAnimationKey
+import com.aria.music.constants.DataSaverEnabledKey
+import com.aria.music.constants.MusicFlowAnimatedBackgroundKey
+import com.aria.music.constants.MusicFlowAutoNextKey
+import com.aria.music.constants.MusicFlowAutoplayKey
+import com.aria.music.constants.MusicFlowCellularPrefetchKey
+import com.aria.music.constants.MusicFlowEnabledKey
+import com.aria.music.constants.MusicFlowHideRecentKey
+import com.aria.music.constants.MusicFlowLyricsKey
 
 data class MusicFlowPreferences(
   val enabled: Boolean = true,

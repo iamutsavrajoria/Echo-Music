@@ -1,4 +1,4 @@
-package echo.music.usbaudio.model
+package com.aria.usbaudio.model
 
 /** Audio streaming format supported by a DAC endpoint alternate setting. */
 data class DacFormat(

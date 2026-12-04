@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.component
+package com.aria.music.ui.component
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -30,8 +30,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import echo.music.iad1tya.lyrics.LyricsEntry
-import echo.music.iad1tya.lyrics.WordTimestamp
+import com.aria.music.lyrics.LyricsEntry
+import com.aria.music.lyrics.WordTimestamp
 import kotlin.math.PI
 import kotlin.math.sin
 

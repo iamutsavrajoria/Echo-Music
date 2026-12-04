@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -22,21 +22,21 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.Preferences
 import androidx.navigation.NavController
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.CanvasThumbnailAnimationKey
-import echo.music.iad1tya.constants.MusicFlowAnimatedBackgroundKey
-import echo.music.iad1tya.constants.MusicFlowAutoNextKey
-import echo.music.iad1tya.constants.MusicFlowAutoplayKey
-import echo.music.iad1tya.constants.MusicFlowCellularPrefetchKey
-import echo.music.iad1tya.constants.MusicFlowEnabledKey
-import echo.music.iad1tya.constants.MusicFlowHideRecentKey
-import echo.music.iad1tya.constants.MusicFlowLyricsKey
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.constants.CanvasThumbnailAnimationKey
+import com.aria.music.constants.MusicFlowAnimatedBackgroundKey
+import com.aria.music.constants.MusicFlowAutoNextKey
+import com.aria.music.constants.MusicFlowAutoplayKey
+import com.aria.music.constants.MusicFlowCellularPrefetchKey
+import com.aria.music.constants.MusicFlowEnabledKey
+import com.aria.music.constants.MusicFlowHideRecentKey
+import com.aria.music.constants.MusicFlowLyricsKey
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.utils.rememberPreference
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

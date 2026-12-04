@@ -1,4 +1,4 @@
-package echo.music.iad1tya.di
+package com.aria.music.di
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -13,19 +13,19 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import echo.music.iad1tya.constants.MaxSongCacheSizeKey
-import echo.music.iad1tya.db.InternalDatabase
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.generate.GenerationStatus
-import echo.music.iad1tya.generate.LocalTasteEngine
-import echo.music.iad1tya.generate.RealGenerationStatus
-import echo.music.iad1tya.generate.RecommendationEngine
-import echo.music.iad1tya.listentogether.ListenTogetherClient
-import echo.music.iad1tya.listentogether.ListenTogetherManager
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.get
-import echo.music.iad1tya.utils.lastfm.LastFmTasteApi
-import echo.music.iad1tya.utils.lastfm.RealLastFmTasteApi
+import com.aria.music.constants.MaxSongCacheSizeKey
+import com.aria.music.db.InternalDatabase
+import com.aria.music.db.MusicDatabase
+import com.aria.music.generate.GenerationStatus
+import com.aria.music.generate.LocalTasteEngine
+import com.aria.music.generate.RealGenerationStatus
+import com.aria.music.generate.RecommendationEngine
+import com.aria.music.listentogether.ListenTogetherClient
+import com.aria.music.listentogether.ListenTogetherManager
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.get
+import com.aria.music.utils.lastfm.LastFmTasteApi
+import com.aria.music.utils.lastfm.RealLastFmTasteApi
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -103,24 +103,24 @@ object AppModule {
   ): InternalDatabase =
     Room.databaseBuilder(context, InternalDatabase::class.java, InternalDatabase.DB_NAME)
       .addMigrations(
-        echo.music.iad1tya.db.MIGRATION_1_2,
-        echo.music.iad1tya.db.MIGRATION_21_24,
-        echo.music.iad1tya.db.MIGRATION_22_24,
-        echo.music.iad1tya.db.MIGRATION_24_25,
-        echo.music.iad1tya.db.MIGRATION_27_28,
-        echo.music.iad1tya.db.MIGRATION_28_29,
-        echo.music.iad1tya.db.MIGRATION_29_30,
-        echo.music.iad1tya.db.MIGRATION_31_32,
-        echo.music.iad1tya.db.MIGRATION_36_37,
-        echo.music.iad1tya.db.MIGRATION_37_38,
-        echo.music.iad1tya.db.MIGRATION_38_39,
-        echo.music.iad1tya.db.MIGRATION_39_40,
-        echo.music.iad1tya.db.MIGRATION_40_41,
-        echo.music.iad1tya.db.MIGRATION_41_42,
-        echo.music.iad1tya.db.MIGRATION_42_43,
-        echo.music.iad1tya.db.MIGRATION_43_44,
-        echo.music.iad1tya.db.MIGRATION_44_45,
-        echo.music.iad1tya.db.MIGRATION_45_46,
+        com.aria.music.db.MIGRATION_1_2,
+        com.aria.music.db.MIGRATION_21_24,
+        com.aria.music.db.MIGRATION_22_24,
+        com.aria.music.db.MIGRATION_24_25,
+        com.aria.music.db.MIGRATION_27_28,
+        com.aria.music.db.MIGRATION_28_29,
+        com.aria.music.db.MIGRATION_29_30,
+        com.aria.music.db.MIGRATION_31_32,
+        com.aria.music.db.MIGRATION_36_37,
+        com.aria.music.db.MIGRATION_37_38,
+        com.aria.music.db.MIGRATION_38_39,
+        com.aria.music.db.MIGRATION_39_40,
+        com.aria.music.db.MIGRATION_40_41,
+        com.aria.music.db.MIGRATION_41_42,
+        com.aria.music.db.MIGRATION_42_43,
+        com.aria.music.db.MIGRATION_43_44,
+        com.aria.music.db.MIGRATION_44_45,
+        com.aria.music.db.MIGRATION_45_46,
       )
       .setJournalMode(androidx.room.RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
       .setTransactionExecutor(java.util.concurrent.Executors.newFixedThreadPool(4))
@@ -163,7 +163,7 @@ object AppModule {
       context.filesDir.resolve("exoplayer"),
       when (cacheSize) {
         -1 -> NoOpCacheEvictor()
-        else -> com.music.echo.playback.DynamicLruCacheEvictor(cacheSize * 1024 * 1024L)
+        else -> com.aria.app.playback.DynamicLruCacheEvictor(cacheSize * 1024 * 1024L)
       },
       databaseProvider,
     )

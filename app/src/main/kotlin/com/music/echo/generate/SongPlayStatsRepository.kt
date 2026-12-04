@@ -1,7 +1,7 @@
-package echo.music.iad1tya.generate
+package com.aria.music.generate
 
-import echo.music.iad1tya.db.daos.SongPlayStatsDao
-import echo.music.iad1tya.db.entities.SongPlayStatsEntity
+import com.aria.music.db.daos.SongPlayStatsDao
+import com.aria.music.db.entities.SongPlayStatsEntity
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException

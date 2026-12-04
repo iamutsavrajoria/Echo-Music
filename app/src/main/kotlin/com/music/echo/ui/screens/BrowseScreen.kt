@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens
+package com.aria.music.ui.screens
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -23,23 +23,23 @@ import androidx.navigation.NavController
 import com.music.innertube.models.AlbumItem
 import com.music.innertube.models.ArtistItem
 import com.music.innertube.models.PlaylistItem
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.GridItemSize
-import echo.music.iad1tya.constants.GridItemsSizeKey
-import echo.music.iad1tya.constants.GridThumbnailHeight
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.LocalMenuState
-import echo.music.iad1tya.ui.component.YouTubeGridItem
-import echo.music.iad1tya.ui.component.shimmer.GridItemPlaceHolder
-import echo.music.iad1tya.ui.component.shimmer.ShimmerHost
-import echo.music.iad1tya.ui.menu.YouTubeAlbumMenu
-import echo.music.iad1tya.ui.menu.YouTubeArtistMenu
-import echo.music.iad1tya.ui.menu.YouTubePlaylistMenu
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.viewmodels.BrowseViewModel
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.GridItemSize
+import com.aria.music.constants.GridItemsSizeKey
+import com.aria.music.constants.GridThumbnailHeight
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.LocalMenuState
+import com.aria.music.ui.component.YouTubeGridItem
+import com.aria.music.ui.component.shimmer.GridItemPlaceHolder
+import com.aria.music.ui.component.shimmer.ShimmerHost
+import com.aria.music.ui.menu.YouTubeAlbumMenu
+import com.aria.music.ui.menu.YouTubeArtistMenu
+import com.aria.music.ui.menu.YouTubePlaylistMenu
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.viewmodels.BrowseViewModel
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable

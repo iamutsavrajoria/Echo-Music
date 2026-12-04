@@ -1,10 +1,10 @@
-package echo.music.iad1tya.lyrics
+package com.aria.music.lyrics
 
 import android.content.Context
-import echo.music.iad1tya.betterlyrics.BetterLyrics
-import echo.music.iad1tya.constants.EnableBetterLyricsKey
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.get
+import com.aria.music.betterlyrics.BetterLyrics
+import com.aria.music.constants.EnableBetterLyricsKey
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.get
 
 object BetterLyricsProvider : LyricsProvider {
   override val name = "BetterLyrics"

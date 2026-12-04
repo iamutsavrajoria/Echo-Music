@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.player
+package com.aria.music.ui.player
 
 import android.content.BroadcastReceiver
 import android.content.ClipData
@@ -172,79 +172,79 @@ import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import coil3.size.Size as CoilSize
 import coil3.toBitmap
-import com.music.echo.ui.component.BitPerfectBadge
+import com.aria.app.ui.component.BitPerfectBadge
 import com.music.innertube.models.PODCAST_BROWSE_PREFIX
 import com.music.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_PODCAST_EPISODE
 import dagger.hilt.android.EntryPointAccessors
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalDownloadUtil
-import echo.music.iad1tya.LocalListenTogetherManager
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.applecanvas.AppleMusicCanvasProvider
-import echo.music.iad1tya.canvas.CanvasArtwork
-import echo.music.iad1tya.canvas.TidalCanvasProvider
-import echo.music.iad1tya.constants.AudioQuality
-import echo.music.iad1tya.constants.AudioQualityKey
-import echo.music.iad1tya.constants.CanvasThumbnailAnimationKey
-import echo.music.iad1tya.constants.CropAlbumArtKey
-import echo.music.iad1tya.constants.DarkModeKey
-import echo.music.iad1tya.constants.DislikedSongsKey
-import echo.music.iad1tya.constants.EnableLyricsThumbnailPlayPauseKey
-import echo.music.iad1tya.constants.HidePlayerThumbnailKey
-import echo.music.iad1tya.constants.HideStatusBarOnFullscreenKey
-import echo.music.iad1tya.constants.KeepScreenOn
-import echo.music.iad1tya.constants.MusicFlowEnabledKey
-import echo.music.iad1tya.constants.PlayerBackgroundStyle
-import echo.music.iad1tya.constants.PlayerBackgroundStyleKey
-import echo.music.iad1tya.constants.PlayerButtonsStyle
-import echo.music.iad1tya.constants.PlayerButtonsStyleKey
-import echo.music.iad1tya.constants.PlayerHorizontalPadding
-import echo.music.iad1tya.constants.QueuePeekHeight
-import echo.music.iad1tya.constants.ShowLyricsOnPlayerKey
-import echo.music.iad1tya.constants.SliderStyle
-import echo.music.iad1tya.constants.SliderStyleKey
-import echo.music.iad1tya.constants.SquigglySliderKey
-import echo.music.iad1tya.constants.SwipeLyricsKey
-import echo.music.iad1tya.constants.ThumbnailCornerRadius
-import echo.music.iad1tya.constants.UseNewPlayerDesignKey
-import echo.music.iad1tya.constants.WavyPlayPauseKey
-import echo.music.iad1tya.db.entities.LyricsEntity
-import echo.music.iad1tya.echomusic.getConnectedBluetoothDeviceName
-import echo.music.iad1tya.echomusic.isBuds
-import echo.music.iad1tya.echomusic.isSpeaker
-import echo.music.iad1tya.extensions.SwipeGesture
-import echo.music.iad1tya.extensions.togglePlayPause
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.playback.ExoDownloadService
-import echo.music.iad1tya.playback.audio.bluetooth.BluetoothAudioTracker
-import echo.music.iad1tya.spotify.Spotify
-import echo.music.iad1tya.ui.component.BottomSheet
-import echo.music.iad1tya.ui.component.BottomSheetState
-import echo.music.iad1tya.ui.component.HeartBurstIcon
-import echo.music.iad1tya.ui.component.Icon as MIcon
-import echo.music.iad1tya.ui.component.LocalBottomSheetPageState
-import echo.music.iad1tya.ui.component.LocalMenuState
-import echo.music.iad1tya.ui.component.Lyrics
-import echo.music.iad1tya.ui.component.PlayerSliderTrack
-import echo.music.iad1tya.ui.component.ResizableIconButton
-import echo.music.iad1tya.ui.component.SquigglySlider
-import echo.music.iad1tya.ui.component.WavySlider
-import echo.music.iad1tya.ui.component.rememberBottomSheetState
-import echo.music.iad1tya.ui.menu.OldPlayerMenu
-import echo.music.iad1tya.ui.menu.PlayerMenu
-import echo.music.iad1tya.ui.screens.settings.DarkMode
-import echo.music.iad1tya.ui.theme.PlayerColorExtractor
-import echo.music.iad1tya.ui.theme.PlayerSliderColors
-import echo.music.iad1tya.ui.utils.ShowMediaInfo
-import echo.music.iad1tya.ui.utils.ShowOffsetDialog
-import echo.music.iad1tya.utils.PodcastProgress
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.isLocalMediaId
-import echo.music.iad1tya.utils.makeTimeString
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.utils.rememberPreference
-import echo.music.usbaudio.DacDeviceState
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalDownloadUtil
+import com.aria.music.LocalListenTogetherManager
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.applecanvas.AppleMusicCanvasProvider
+import com.aria.music.canvas.CanvasArtwork
+import com.aria.music.canvas.TidalCanvasProvider
+import com.aria.music.constants.AudioQuality
+import com.aria.music.constants.AudioQualityKey
+import com.aria.music.constants.CanvasThumbnailAnimationKey
+import com.aria.music.constants.CropAlbumArtKey
+import com.aria.music.constants.DarkModeKey
+import com.aria.music.constants.DislikedSongsKey
+import com.aria.music.constants.EnableLyricsThumbnailPlayPauseKey
+import com.aria.music.constants.HidePlayerThumbnailKey
+import com.aria.music.constants.HideStatusBarOnFullscreenKey
+import com.aria.music.constants.KeepScreenOn
+import com.aria.music.constants.MusicFlowEnabledKey
+import com.aria.music.constants.PlayerBackgroundStyle
+import com.aria.music.constants.PlayerBackgroundStyleKey
+import com.aria.music.constants.PlayerButtonsStyle
+import com.aria.music.constants.PlayerButtonsStyleKey
+import com.aria.music.constants.PlayerHorizontalPadding
+import com.aria.music.constants.QueuePeekHeight
+import com.aria.music.constants.ShowLyricsOnPlayerKey
+import com.aria.music.constants.SliderStyle
+import com.aria.music.constants.SliderStyleKey
+import com.aria.music.constants.SquigglySliderKey
+import com.aria.music.constants.SwipeLyricsKey
+import com.aria.music.constants.ThumbnailCornerRadius
+import com.aria.music.constants.UseNewPlayerDesignKey
+import com.aria.music.constants.WavyPlayPauseKey
+import com.aria.music.db.entities.LyricsEntity
+import com.aria.music.echomusic.getConnectedBluetoothDeviceName
+import com.aria.music.echomusic.isBuds
+import com.aria.music.echomusic.isSpeaker
+import com.aria.music.extensions.SwipeGesture
+import com.aria.music.extensions.togglePlayPause
+import com.aria.music.models.MediaMetadata
+import com.aria.music.playback.ExoDownloadService
+import com.aria.music.playback.audio.bluetooth.BluetoothAudioTracker
+import com.aria.music.spotify.Spotify
+import com.aria.music.ui.component.BottomSheet
+import com.aria.music.ui.component.BottomSheetState
+import com.aria.music.ui.component.HeartBurstIcon
+import com.aria.music.ui.component.Icon as MIcon
+import com.aria.music.ui.component.LocalBottomSheetPageState
+import com.aria.music.ui.component.LocalMenuState
+import com.aria.music.ui.component.Lyrics
+import com.aria.music.ui.component.PlayerSliderTrack
+import com.aria.music.ui.component.ResizableIconButton
+import com.aria.music.ui.component.SquigglySlider
+import com.aria.music.ui.component.WavySlider
+import com.aria.music.ui.component.rememberBottomSheetState
+import com.aria.music.ui.menu.OldPlayerMenu
+import com.aria.music.ui.menu.PlayerMenu
+import com.aria.music.ui.screens.settings.DarkMode
+import com.aria.music.ui.theme.PlayerColorExtractor
+import com.aria.music.ui.theme.PlayerSliderColors
+import com.aria.music.ui.utils.ShowMediaInfo
+import com.aria.music.ui.utils.ShowOffsetDialog
+import com.aria.music.utils.PodcastProgress
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.isLocalMediaId
+import com.aria.music.utils.makeTimeString
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.utils.rememberPreference
+import com.aria.usbaudio.DacDeviceState
 import java.io.File
 import java.util.Locale
 import kotlin.math.cos
@@ -315,12 +315,12 @@ fun BottomSheetPlayer(
     rememberPreference(UseNewPlayerDesignKey, defaultValue = true)
   val (musicFlowEnabled) = rememberPreference(MusicFlowEnabledKey, defaultValue = true)
   val showCodecOnPlayer by
-    rememberPreference(echo.music.iad1tya.constants.ShowCodecOnPlayerKey, false)
+    rememberPreference(com.aria.music.constants.ShowCodecOnPlayerKey, false)
   val hidePlayerSlider by
-    rememberPreference(echo.music.iad1tya.constants.HidePlayerSliderKey, false)
+    rememberPreference(com.aria.music.constants.HidePlayerSliderKey, false)
   val (hidePlayerThumbnail, onHidePlayerThumbnailChange) =
     rememberPreference(HidePlayerThumbnailKey, false)
-  val showSeekButtons by rememberPreference(echo.music.iad1tya.constants.ShowSeekButtonsKey, false)
+  val showSeekButtons by rememberPreference(com.aria.music.constants.ShowSeekButtonsKey, false)
   val cropAlbumArt by rememberPreference(CropAlbumArtKey, false)
   val showLyricsOnPlayer by rememberPreference(ShowLyricsOnPlayerKey, false)
   val localMediaMetadata by playerConnection.mediaMetadata.collectAsState()
@@ -360,7 +360,7 @@ fun BottomSheetPlayer(
     }
 
   val dataSaverEnabled by
-    rememberPreference(key = echo.music.iad1tya.constants.DataSaverEnabledKey, defaultValue = false)
+    rememberPreference(key = com.aria.music.constants.DataSaverEnabledKey, defaultValue = false)
   val enableCanvasPref by rememberPreference(CanvasThumbnailAnimationKey, defaultValue = false)
   val enableCanvas = if (dataSaverEnabled || isEpisode) false else enableCanvasPref
 
@@ -381,7 +381,7 @@ fun BottomSheetPlayer(
   val isAutomixing by playerConnection.isAutomixing.collectAsState()
   val automixDebug by playerConnection.automixDebugInfo.collectAsState()
   val automixDebugOverlayEnabled by
-    rememberPreference(echo.music.iad1tya.constants.AutomixDebugOverlayKey, false)
+    rememberPreference(com.aria.music.constants.AutomixDebugOverlayKey, false)
 
   var currentAudioFormat by remember { mutableStateOf<androidx.media3.common.Format?>(null) }
   DisposableEffect(playerConnection, isCrossfading) {
@@ -822,7 +822,7 @@ fun BottomSheetPlayer(
     try {
       val file = File(context.filesDir, "canvas_${item.id}.json")
       if (file.exists()) {
-        val cached = Json.decodeFromString<echo.music.iad1tya.canvas.CanvasArtwork>(file.readText())
+        val cached = Json.decodeFromString<com.aria.music.canvas.CanvasArtwork>(file.readText())
         CanvasArtworkPlaybackCache.put(item.id, cached)
         canvasArtwork = cached
         return@LaunchedEffect
@@ -1096,7 +1096,7 @@ fun BottomSheetPlayer(
         if (sliderPosition == null) {
           position = playerConnection.player.currentPosition
           duration =
-            echo.music.iad1tya.playback.PlaybackCutoffGuard.computeEffectiveDuration(
+            com.aria.music.playback.PlaybackCutoffGuard.computeEffectiveDuration(
               mediaMetadata?.duration,
               playerConnection.player.duration,
             )
@@ -1109,7 +1109,7 @@ fun BottomSheetPlayer(
     if (!isCasting && !isLanRemote) {
       position = playerConnection.player.currentPosition
       duration =
-        echo.music.iad1tya.playback.PlaybackCutoffGuard.computeEffectiveDuration(
+        com.aria.music.playback.PlaybackCutoffGuard.computeEffectiveDuration(
           mediaMetadata?.duration,
           playerConnection.player.duration,
         )
@@ -2079,7 +2079,7 @@ fun BottomSheetPlayer(
                 FilledIconButton(
                   onClick = {
                     menuState.show {
-                      echo.music.iad1tya.ui.menu.LyricsMenu(
+                      com.aria.music.ui.menu.LyricsMenu(
                         lyricsProvider = { currentLyrics },
                         songProvider = { currentSong?.song },
                         mediaMetadataProvider = { mediaMetadata },
@@ -2246,7 +2246,7 @@ fun BottomSheetPlayer(
                     .background(textButtonColor.copy(alpha = 0.2f))
                     .clickable {
                       menuState.show {
-                        echo.music.iad1tya.ui.menu.LyricsMenu(
+                        com.aria.music.ui.menu.LyricsMenu(
                           lyricsProvider = { currentLyrics },
                           songProvider = { currentSong?.song },
                           mediaMetadataProvider = { mediaMetadata },
@@ -2826,7 +2826,7 @@ fun BottomSheetPlayer(
               color = TextBackgroundColor,
               onSeek = { offsetMs ->
                 playerConnection.seekTo(
-                  echo.music.iad1tya.playback.seekButtonTarget(
+                  com.aria.music.playback.seekButtonTarget(
                     if (isCasting) castPosition
                     else if (isLanRemote) lanRemotePosition
                     else playerConnection.player.currentPosition,
@@ -2854,7 +2854,7 @@ fun BottomSheetPlayer(
                   if (isCasting) castDuration
                   else if (isLanRemote) lanRemoteDuration else playerConnection.player.duration
                 playerConnection.seekTo(
-                  echo.music.iad1tya.playback.seekButtonTarget(
+                  com.aria.music.playback.seekButtonTarget(
                     currentPosition,
                     currentDuration,
                     offsetMs,
@@ -2877,7 +2877,7 @@ fun BottomSheetPlayer(
                 if (isCasting) castDuration
                 else if (isLanRemote) lanRemoteDuration else playerConnection.player.duration
               playerConnection.seekTo(
-                echo.music.iad1tya.playback.seekButtonTarget(
+                com.aria.music.playback.seekButtonTarget(
                   currentPosition,
                   currentDuration,
                   offsetMs,
@@ -3661,7 +3661,7 @@ fun InlineLyricsView(
           val entryPoint =
             EntryPointAccessors.fromApplication(
               context.applicationContext,
-              echo.music.iad1tya.di.LyricsHelperEntryPoint::class.java,
+              com.aria.music.di.LyricsHelperEntryPoint::class.java,
             )
           val lyricsHelper = entryPoint.lyricsHelper()
           val fetchedLyricsWithProvider = lyricsHelper.getLyrics(mediaMetadata)

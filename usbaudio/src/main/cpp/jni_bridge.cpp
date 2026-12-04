@@ -18,13 +18,13 @@ static echo::music::usbaudio::UsbStreamEngine g_stream_engine;
 extern "C" {
 
 JNIEXPORT jstring JNICALL
-Java_echo_music_usbaudio_UsbAudioDriver_nativeGetVersion(JNIEnv* env, jobject /* thiz */) {
+Java_com_aria_usbaudio_UsbAudioDriver_nativeGetVersion(JNIEnv* env, jobject /* thiz */) {
     LOGI("nativeGetVersion called");
     return env->NewStringUTF(NATIVE_DRIVER_VERSION);
 }
 
 JNIEXPORT jint JNICALL
-Java_echo_music_usbaudio_UsbAudioDriver_nativeTestRingBufferWrite(JNIEnv* env, jobject /* thiz */, jbyteArray data) {
+Java_com_aria_usbaudio_UsbAudioDriver_nativeTestRingBufferWrite(JNIEnv* env, jobject /* thiz */, jbyteArray data) {
     if (!data) return 0;
     jsize len = env->GetArrayLength(data);
     if (len == 0) return 0;
@@ -37,7 +37,7 @@ Java_echo_music_usbaudio_UsbAudioDriver_nativeTestRingBufferWrite(JNIEnv* env, j
 }
 
 JNIEXPORT jbyteArray JNICALL
-Java_echo_music_usbaudio_UsbAudioDriver_nativeTestRingBufferRead(JNIEnv* env, jobject /* thiz */, jint size) {
+Java_com_aria_usbaudio_UsbAudioDriver_nativeTestRingBufferRead(JNIEnv* env, jobject /* thiz */, jint size) {
     if (size <= 0) return env->NewByteArray(0);
 
     std::vector<uint8_t> temp(static_cast<size_t>(size));
@@ -51,12 +51,12 @@ Java_echo_music_usbaudio_UsbAudioDriver_nativeTestRingBufferRead(JNIEnv* env, jo
 }
 
 JNIEXPORT void JNICALL
-Java_echo_music_usbaudio_UsbAudioDriver_nativeTestRingBufferFlush(JNIEnv* /* env */, jobject /* thiz */) {
+Java_com_aria_usbaudio_UsbAudioDriver_nativeTestRingBufferFlush(JNIEnv* /* env */, jobject /* thiz */) {
     g_test_ring_buffer.flush();
 }
 
 JNIEXPORT jobject JNICALL
-Java_echo_music_usbaudio_UsbAudioDriver_nativeParseDescriptors(JNIEnv* env, jobject /* thiz */, jbyteArray descriptors) {
+Java_com_aria_usbaudio_UsbAudioDriver_nativeParseDescriptors(JNIEnv* env, jobject /* thiz */, jbyteArray descriptors) {
     echo::music::usbaudio::ParsedDacCapabilities caps;
     jsize len = descriptors ? env->GetArrayLength(descriptors) : 0;
     if (len > 0) {
@@ -74,7 +74,7 @@ Java_echo_music_usbaudio_UsbAudioDriver_nativeParseDescriptors(JNIEnv* env, jobj
     jclass integerClass = env->FindClass("java/lang/Integer");
     jmethodID integerValueOf = env->GetStaticMethodID(integerClass, "valueOf", "(I)Ljava/lang/Integer;");
 
-    jclass dacFormatClass = env->FindClass("echo/music/usbaudio/model/DacFormat");
+    jclass dacFormatClass = env->FindClass("com/aria/usbaudio/model/DacFormat");
     jmethodID dacFormatInit = env->GetMethodID(dacFormatClass, "<init>",
         "(IIILjava/lang/Integer;IIILjava/util/List;)V");
 
@@ -128,7 +128,7 @@ Java_echo_music_usbaudio_UsbAudioDriver_nativeParseDescriptors(JNIEnv* env, jobj
     }
 
     // Construct DacCapabilities
-    jclass capsClass = env->FindClass("echo/music/usbaudio/model/DacCapabilities");
+    jclass capsClass = env->FindClass("com/aria/usbaudio/model/DacCapabilities");
     jmethodID capsInit = env->GetMethodID(capsClass, "<init>",
         "(ILjava/util/List;Ljava/util/List;Ljava/lang/Integer;ZLjava/lang/Integer;FFF)V");
 
@@ -148,12 +148,12 @@ Java_echo_music_usbaudio_UsbAudioDriver_nativeParseDescriptors(JNIEnv* env, jobj
 }
 
 JNIEXPORT jint JNICALL
-Java_echo_music_usbaudio_UsbAudioDriver_nativeCalculateNominalPacketSamples(JNIEnv* /* env */, jobject /* thiz */, jint sampleRate) {
+Java_com_aria_usbaudio_UsbAudioDriver_nativeCalculateNominalPacketSamples(JNIEnv* /* env */, jobject /* thiz */, jint sampleRate) {
     return static_cast<jint>(echo::music::usbaudio::UsbStreamEngine::calculateNominalPacketSamples(static_cast<uint32_t>(sampleRate)));
 }
 
 JNIEXPORT jint JNICALL
-Java_echo_music_usbaudio_UsbAudioDriver_nativeStartStream(JNIEnv* /* env */, jobject /* thiz */,
+Java_com_aria_usbaudio_UsbAudioDriver_nativeStartStream(JNIEnv* /* env */, jobject /* thiz */,
                                                           jint fd, jint interfaceNumber, jint altSetting,
                                                           jint dataEp, jint syncEp,
                                                           jint sampleRate, jint bitDepth, jint channels) {
@@ -164,17 +164,17 @@ Java_echo_music_usbaudio_UsbAudioDriver_nativeStartStream(JNIEnv* /* env */, job
 }
 
 JNIEXPORT jint JNICALL
-Java_echo_music_usbaudio_UsbAudioDriver_nativeGetAvailableWrite(JNIEnv* /* env */, jobject /* thiz */) {
+Java_com_aria_usbaudio_UsbAudioDriver_nativeGetAvailableWrite(JNIEnv* /* env */, jobject /* thiz */) {
     return static_cast<jint>(g_stream_engine.availableWrite());
 }
 
 JNIEXPORT jint JNICALL
-Java_echo_music_usbaudio_UsbAudioDriver_nativeStopStream(JNIEnv* /* env */, jobject /* thiz */) {
+Java_com_aria_usbaudio_UsbAudioDriver_nativeStopStream(JNIEnv* /* env */, jobject /* thiz */) {
     return g_stream_engine.stopStream();
 }
 
 JNIEXPORT jint JNICALL
-Java_echo_music_usbaudio_UsbAudioDriver_nativeWriteAudio(JNIEnv* env, jobject /* thiz */, jbyteArray buffer, jint size) {
+Java_com_aria_usbaudio_UsbAudioDriver_nativeWriteAudio(JNIEnv* env, jobject /* thiz */, jbyteArray buffer, jint size) {
     if (!buffer || size <= 0) return 0;
     jsize len = env->GetArrayLength(buffer);
     int to_write = std::min(static_cast<int>(len), size);
@@ -188,22 +188,22 @@ Java_echo_music_usbaudio_UsbAudioDriver_nativeWriteAudio(JNIEnv* env, jobject /*
 }
 
 JNIEXPORT void JNICALL
-Java_echo_music_usbaudio_UsbAudioDriver_nativeSetVolumeMultiplier(JNIEnv* /* env */, jobject /* thiz */, jdouble multiplier) {
+Java_com_aria_usbaudio_UsbAudioDriver_nativeSetVolumeMultiplier(JNIEnv* /* env */, jobject /* thiz */, jdouble multiplier) {
     g_stream_engine.setVolumeMultiplier(static_cast<double>(multiplier));
 }
 
 JNIEXPORT void JNICALL
-Java_echo_music_usbaudio_UsbAudioDriver_nativeFlushStream(JNIEnv* /* env */, jobject /* thiz */) {
+Java_com_aria_usbaudio_UsbAudioDriver_nativeFlushStream(JNIEnv* /* env */, jobject /* thiz */) {
     g_stream_engine.flush();
 }
 
 JNIEXPORT jlong JNICALL
-Java_echo_music_usbaudio_UsbAudioDriver_nativeGetFramesPlayed(JNIEnv* /* env */, jobject /* thiz */) {
+Java_com_aria_usbaudio_UsbAudioDriver_nativeGetFramesPlayed(JNIEnv* /* env */, jobject /* thiz */) {
     return static_cast<jlong>(g_stream_engine.getFramesPlayed());
 }
 
 JNIEXPORT jboolean JNICALL
-Java_echo_music_usbaudio_UsbAudioDriver_nativeHasPendingData(JNIEnv* /* env */, jobject /* thiz */) {
+Java_com_aria_usbaudio_UsbAudioDriver_nativeHasPendingData(JNIEnv* /* env */, jobject /* thiz */) {
     return g_stream_engine.ringBuffer().availableRead() > 0 ? JNI_TRUE : JNI_FALSE;
 }
 

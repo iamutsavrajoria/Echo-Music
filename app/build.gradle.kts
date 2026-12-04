@@ -25,12 +25,12 @@ if (hasGoogleServicesConfig) {
 }
 
 android {
-  namespace = "echo.music.iad1tya"
+  namespace = "com.aria.music"
   compileSdk = 37
   ndkVersion = "28.2.13676358"
 
   defaultConfig {
-    applicationId = "echo.music.iad1tya"
+    applicationId = "com.aria.music"
     minSdk = 26
     targetSdk = 36
     versionCode = 171
@@ -372,3 +372,5 @@ dependencies {
   testImplementation(libs.kotlinx.coroutines.test)
   testImplementation(libs.robolectric)
 }
+
+base { archivesName.set("Aria") }

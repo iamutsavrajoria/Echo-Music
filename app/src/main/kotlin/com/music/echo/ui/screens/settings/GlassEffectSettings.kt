@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -37,30 +37,30 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.*
-import echo.music.iad1tya.constants.LiquidGlassBlurRadiusKey
-import echo.music.iad1tya.constants.LiquidGlassChromaticAberrationKey
-import echo.music.iad1tya.constants.LiquidGlassDepthEffectKey
-import echo.music.iad1tya.constants.LiquidGlassGlobalEnabledKey
-import echo.music.iad1tya.constants.LiquidGlassLensAmountKey
-import echo.music.iad1tya.constants.LiquidGlassLensHeightKey
-import echo.music.iad1tya.constants.LiquidGlassMiniPlayerEnabledKey
-import echo.music.iad1tya.constants.LiquidGlassNavBarEnabledKey
-import echo.music.iad1tya.constants.LiquidGlassPlayerEnabledKey
-import echo.music.iad1tya.constants.LiquidGlassSurfaceOpacityKey
-import echo.music.iad1tya.constants.LiquidGlassSurfaceTintColorKey
-import echo.music.iad1tya.constants.LiquidGlassTextColorKey
-import echo.music.iad1tya.constants.LiquidGlassVibrancyKey
-import echo.music.iad1tya.constants.UseFloatingNavBarKey
-import echo.music.iad1tya.ui.component.ColorPickerDialog
-import echo.music.iad1tya.ui.component.DefaultDialog
-import echo.music.iad1tya.ui.component.IconButton as AppIconButton
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.constants.*
+import com.aria.music.constants.LiquidGlassBlurRadiusKey
+import com.aria.music.constants.LiquidGlassChromaticAberrationKey
+import com.aria.music.constants.LiquidGlassDepthEffectKey
+import com.aria.music.constants.LiquidGlassGlobalEnabledKey
+import com.aria.music.constants.LiquidGlassLensAmountKey
+import com.aria.music.constants.LiquidGlassLensHeightKey
+import com.aria.music.constants.LiquidGlassMiniPlayerEnabledKey
+import com.aria.music.constants.LiquidGlassNavBarEnabledKey
+import com.aria.music.constants.LiquidGlassPlayerEnabledKey
+import com.aria.music.constants.LiquidGlassSurfaceOpacityKey
+import com.aria.music.constants.LiquidGlassSurfaceTintColorKey
+import com.aria.music.constants.LiquidGlassTextColorKey
+import com.aria.music.constants.LiquidGlassVibrancyKey
+import com.aria.music.constants.UseFloatingNavBarKey
+import com.aria.music.ui.component.ColorPickerDialog
+import com.aria.music.ui.component.DefaultDialog
+import com.aria.music.ui.component.IconButton as AppIconButton
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.utils.rememberPreference
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.search.suggestions
+package com.aria.music.ui.screens.search.suggestions
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -46,10 +46,10 @@ import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import coil3.compose.SubcomposeAsyncImage
 import com.valentinilk.shimmer.shimmer
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.SuggestionRegionKey
-import echo.music.iad1tya.constants.SuggestionRegionSlugToName
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.R
+import com.aria.music.constants.SuggestionRegionKey
+import com.aria.music.constants.SuggestionRegionSlugToName
+import com.aria.music.utils.rememberPreference
 import kotlin.math.abs
 import kotlinx.coroutines.launch
 
@@ -67,7 +67,7 @@ fun SuggestionsTabContent(
   val isLoading by viewModel.isLoading.collectAsState()
   val isManualLoading by viewModel.isManualLoading.collectAsState()
   val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-  val playerConnection = echo.music.iad1tya.LocalPlayerConnection.current
+  val playerConnection = com.aria.music.LocalPlayerConnection.current
   val context = LocalContext.current
   val (regionCode, _) = rememberPreference(key = SuggestionRegionKey, defaultValue = "system")
 
@@ -239,7 +239,7 @@ fun SuggestionsTabContent(
               color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
             )
             Text(
-              text = "echo-music",
+              text = "aria",
               style = MaterialTheme.typography.labelSmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
               fontWeight = FontWeight.Bold,

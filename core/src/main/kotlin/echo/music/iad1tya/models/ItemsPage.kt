@@ -1,4 +1,4 @@
-package echo.music.iad1tya.models
+package com.aria.music.models
 
 import com.music.innertube.models.YTItem
 

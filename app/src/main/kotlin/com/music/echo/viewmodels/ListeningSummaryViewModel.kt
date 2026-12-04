@@ -1,10 +1,10 @@
 /** vivimusic Project (C) 2026 Licensed under GPL-3.0 | See git history for contributors */
-package com.music.echo.viewmodels
+package com.aria.app.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import echo.music.iad1tya.db.MusicDatabase
+import com.aria.music.db.MusicDatabase
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate

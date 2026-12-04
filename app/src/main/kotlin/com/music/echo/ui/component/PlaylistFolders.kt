@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.component
+package com.aria.music.ui.component
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -41,11 +41,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.ListThumbnailSize
-import echo.music.iad1tya.constants.ThumbnailCornerRadius
-import echo.music.iad1tya.db.entities.Playlist
-import echo.music.iad1tya.db.entities.PlaylistFolderEntity
+import com.aria.music.R
+import com.aria.music.constants.ListThumbnailSize
+import com.aria.music.constants.ThumbnailCornerRadius
+import com.aria.music.db.entities.Playlist
+import com.aria.music.db.entities.PlaylistFolderEntity
 
 private fun folderSubtitle(count: Int) = if (count == 1) "1 playlist" else "$count playlists"
 

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.di
+package com.aria.music.di
 
 import javax.inject.Qualifier
 

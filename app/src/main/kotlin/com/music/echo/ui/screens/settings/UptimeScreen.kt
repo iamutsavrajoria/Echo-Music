@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -20,7 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import echo.music.iad1tya.R
+import com.aria.music.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -86,7 +86,7 @@ fun UptimeScreen(
   val otherServices = remember {
     mutableStateListOf(
       ServiceStatus("Apple Music API", { "https://amp-api.music.apple.com" }),
-      ServiceStatus("Echo Find (Shazam)", { "https://amp.shazam.com" }),
+      ServiceStatus("Aria Find (Shazam)", { "https://amp.shazam.com" }),
     )
   }
 

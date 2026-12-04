@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -33,27 +33,27 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.api.DeepLService
-import echo.music.iad1tya.api.OpenRouterService
-import echo.music.iad1tya.constants.AiProviderKey
-import echo.music.iad1tya.constants.AiRecommendationsKey
-import echo.music.iad1tya.constants.AutoTranslateKey
-import echo.music.iad1tya.constants.DeeplApiKey
-import echo.music.iad1tya.constants.DeeplFormalityKey
-import echo.music.iad1tya.constants.LanguageCodeToName
-import echo.music.iad1tya.constants.OpenRouterApiKey
-import echo.music.iad1tya.constants.OpenRouterBaseUrlKey
-import echo.music.iad1tya.constants.OpenRouterModelKey
-import echo.music.iad1tya.constants.TranslateLanguageKey
-import echo.music.iad1tya.constants.TranslateModeKey
-import echo.music.iad1tya.lyrics.LyricsTranslationHelper
-import echo.music.iad1tya.ui.component.EnumDialog
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.ui.component.TextFieldDialog
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.api.DeepLService
+import com.aria.music.api.OpenRouterService
+import com.aria.music.constants.AiProviderKey
+import com.aria.music.constants.AiRecommendationsKey
+import com.aria.music.constants.AutoTranslateKey
+import com.aria.music.constants.DeeplApiKey
+import com.aria.music.constants.DeeplFormalityKey
+import com.aria.music.constants.LanguageCodeToName
+import com.aria.music.constants.OpenRouterApiKey
+import com.aria.music.constants.OpenRouterBaseUrlKey
+import com.aria.music.constants.OpenRouterModelKey
+import com.aria.music.constants.TranslateLanguageKey
+import com.aria.music.constants.TranslateModeKey
+import com.aria.music.lyrics.LyricsTranslationHelper
+import com.aria.music.ui.component.EnumDialog
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.ui.component.TextFieldDialog
+import com.aria.music.utils.rememberPreference
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -76,7 +76,7 @@ fun AiSettings(
   var autoTranslate by rememberPreference(AutoTranslateKey, false)
   var aiRecommendations by rememberPreference(AiRecommendationsKey, false)
   var createFromTasteDaily by
-    rememberPreference(echo.music.iad1tya.constants.CreateFromTasteDailyKey, false)
+    rememberPreference(com.aria.music.constants.CreateFromTasteDailyKey, false)
   var deeplApiKey by rememberPreference(DeeplApiKey, "")
   var deeplFormality by rememberPreference(DeeplFormalityKey, "default")
 
@@ -808,13 +808,13 @@ fun AiSettings(
     )
 
     if (showRefreshDialog) {
-      echo.music.iad1tya.ui.component.RefreshAiRecommendationDialog(
+      com.aria.music.ui.component.RefreshAiRecommendationDialog(
         onDismiss = { showRefreshDialog = false },
       )
     }
 
     if (showTasteGenerationDialog) {
-      echo.music.iad1tya.ui.component.CreateFromTasteDialog(
+      com.aria.music.ui.component.CreateFromTasteDialog(
         onDismiss = { showTasteGenerationDialog = false },
         onPlaylistCreated = { showTasteGenerationDialog = false },
       )

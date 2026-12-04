@@ -1,4 +1,4 @@
-package echo.music.iad1tya.listentogether
+package com.aria.music.listentogether
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope

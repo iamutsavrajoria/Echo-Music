@@ -1,4 +1,4 @@
-package echo.music.iad1tya.utils.cipher
+package com.aria.music.utils.cipher
 
 import com.music.innertube.YouTube
 import java.io.File

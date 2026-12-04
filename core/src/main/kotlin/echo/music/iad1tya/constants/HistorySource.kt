@@ -1,4 +1,4 @@
-package echo.music.iad1tya.constants
+package com.aria.music.constants
 
 enum class HistorySource {
   LOCAL,

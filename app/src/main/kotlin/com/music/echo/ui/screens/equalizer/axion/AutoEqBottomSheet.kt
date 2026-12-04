@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.equalizer.axion
+package com.aria.music.ui.screens.equalizer.axion
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -12,7 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import echo.music.iad1tya.R
+import com.aria.music.R
 import java.net.URL
 import java.net.URLEncoder
 import kotlinx.coroutines.Dispatchers

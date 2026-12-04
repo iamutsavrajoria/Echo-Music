@@ -1,6 +1,6 @@
-package echo.music.dsp.controller
+package com.aria.dsp.controller
 
-import echo.music.dsp.core.models.SavedEQProfile
+import com.aria.dsp.core.models.SavedEQProfile
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

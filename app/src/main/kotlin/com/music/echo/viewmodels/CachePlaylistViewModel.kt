@@ -1,4 +1,4 @@
-package echo.music.iad1tya.viewmodels
+package com.aria.music.viewmodels
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
@@ -6,16 +6,16 @@ import androidx.lifecycle.viewModelScope
 import androidx.media3.datasource.cache.SimpleCache
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.constants.HideExplicitKey
-import echo.music.iad1tya.constants.HideVideoSongsKey
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.di.DownloadCache
-import echo.music.iad1tya.di.PlayerCache
-import echo.music.iad1tya.extensions.filterExplicit
-import echo.music.iad1tya.extensions.filterVideoSongs
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.get
+import com.aria.music.constants.HideExplicitKey
+import com.aria.music.constants.HideVideoSongsKey
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.entities.Song
+import com.aria.music.di.DownloadCache
+import com.aria.music.di.PlayerCache
+import com.aria.music.extensions.filterExplicit
+import com.aria.music.extensions.filterVideoSongs
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.get
 import java.time.LocalDateTime
 import javax.inject.Inject
 import kotlinx.coroutines.delay

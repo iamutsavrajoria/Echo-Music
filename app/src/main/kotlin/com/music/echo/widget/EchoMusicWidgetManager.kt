@@ -1,5 +1,5 @@
 /** Metrolist Project (C) 2026 Licensed under GPL-3.0 | See git history for contributors */
-package echo.music.iad1tya.widget
+package com.aria.music.widget
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -29,9 +29,9 @@ import coil3.request.allowHardware
 import coil3.request.crossfade
 import coil3.toBitmap
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.MainActivity
-import echo.music.iad1tya.R
-import echo.music.iad1tya.db.MusicDatabase
+import com.aria.music.MainActivity
+import com.aria.music.R
+import com.aria.music.db.MusicDatabase
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
@@ -45,7 +45,7 @@ data class WidgetQueueItem(
 )
 
 @Singleton
-class EchoMusicWidgetManager
+class AriaMusicWidgetManager
 @Inject
 constructor(
   @ApplicationContext private val context: Context,
@@ -137,8 +137,8 @@ constructor(
       }
     }
 
-    // 1. Echo Modern Flow (4x2)
-    val modernComponent = ComponentName(context, EchoModernWidgetReceiver::class.java)
+    // 1. Aria Modern Flow (4x2)
+    val modernComponent = ComponentName(context, AriaModernWidgetReceiver::class.java)
     val modernWidgetIds = appWidgetManager.getAppWidgetIds(modernComponent)
     if (modernWidgetIds.isNotEmpty()) {
       val modernViews =
@@ -157,8 +157,8 @@ constructor(
       }
     }
 
-    // 3. Echo Compact Glow (2x2)
-    val squareComponent = ComponentName(context, EchoSquareWidgetReceiver::class.java)
+    // 3. Aria Compact Glow (2x2)
+    val squareComponent = ComponentName(context, AriaSquareWidgetReceiver::class.java)
     val squareWidgetIds = appWidgetManager.getAppWidgetIds(squareComponent)
     if (squareWidgetIds.isNotEmpty()) {
       val squareViews =
@@ -174,8 +174,8 @@ constructor(
       }
     }
 
-    // 4. Echo Showcase Card (4x4)
-    val showcaseComponent = ComponentName(context, EchoShowcaseWidgetReceiver::class.java)
+    // 4. Aria Showcase Card (4x4)
+    val showcaseComponent = ComponentName(context, AriaShowcaseWidgetReceiver::class.java)
     val showcaseWidgetIds = appWidgetManager.getAppWidgetIds(showcaseComponent)
     if (showcaseWidgetIds.isNotEmpty()) {
       val showcaseViews =
@@ -194,8 +194,8 @@ constructor(
       }
     }
 
-    // 5. Echo Slim Pill Strip (4x1)
-    val slimComponent = ComponentName(context, EchoSlimWidgetReceiver::class.java)
+    // 5. Aria Slim Pill Strip (4x1)
+    val slimComponent = ComponentName(context, AriaSlimWidgetReceiver::class.java)
     val slimWidgetIds = appWidgetManager.getAppWidgetIds(slimComponent)
     if (slimWidgetIds.isNotEmpty()) {
       val slimViews =
@@ -222,8 +222,8 @@ constructor(
     val vinylDisc = createVinylDiscBitmap(cachedAlbumArt, vinylAngle, 320, false)
     val vintageVinylDisc = createVinylDiscBitmap(cachedAlbumArt, vinylAngle, 260, true)
 
-    // 6. Echo Vinyl Square (2x2 / 3x3)
-    val vinylComponent = ComponentName(context, EchoVinylWidgetReceiver::class.java)
+    // 6. Aria Vinyl Square (2x2 / 3x3)
+    val vinylComponent = ComponentName(context, AriaVinylWidgetReceiver::class.java)
     val vinylWidgetIds = appWidgetManager.getAppWidgetIds(vinylComponent)
     if (vinylWidgetIds.isNotEmpty()) {
       val vinylViews =
@@ -242,8 +242,8 @@ constructor(
       }
     }
 
-    // 8. Echo Vintage Turntable (4x2)
-    val vintageComponent = ComponentName(context, EchoVintageWidgetReceiver::class.java)
+    // 8. Aria Vintage Turntable (4x2)
+    val vintageComponent = ComponentName(context, AriaVintageWidgetReceiver::class.java)
     val vintageWidgetIds = appWidgetManager.getAppWidgetIds(vintageComponent)
     if (vintageWidgetIds.isNotEmpty()) {
       val vintageViews =
@@ -261,8 +261,8 @@ constructor(
       }
     }
 
-    // 9. Echo Adaptive Player (2-in-1 Compact to Expanded Queue)
-    val adaptiveComponent = ComponentName(context, EchoAdaptiveWidgetReceiver::class.java)
+    // 9. Aria Adaptive Player (2-in-1 Compact to Expanded Queue)
+    val adaptiveComponent = ComponentName(context, AriaAdaptiveWidgetReceiver::class.java)
     val adaptiveWidgetIds = appWidgetManager.getAppWidgetIds(adaptiveComponent)
     if (adaptiveWidgetIds.isNotEmpty()) {
       AdaptiveQueueWidgetService.queueData = queueItems
@@ -709,7 +709,7 @@ constructor(
   private fun getLibraryIntent(): PendingIntent {
     val intent =
       Intent(context, MainActivity::class.java).apply {
-        action = "echo.music.iad1tya.action.LIBRARY"
+        action = "com.aria.music.action.LIBRARY"
         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
       }
     return PendingIntent.getActivity(

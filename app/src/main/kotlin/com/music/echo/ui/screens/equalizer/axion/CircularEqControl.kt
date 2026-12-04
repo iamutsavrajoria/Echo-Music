@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.equalizer.axion
+package com.aria.music.ui.screens.equalizer.axion
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -21,7 +21,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.sp
-import echo.music.iad1tya.R
+import com.aria.music.R
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos

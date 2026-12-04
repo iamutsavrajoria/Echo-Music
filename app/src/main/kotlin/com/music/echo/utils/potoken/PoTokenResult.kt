@@ -1,4 +1,4 @@
-package echo.music.iad1tya.utils.potoken
+package com.aria.music.utils.potoken
 
 class PoTokenResult(
   val playerRequestPoToken: String,

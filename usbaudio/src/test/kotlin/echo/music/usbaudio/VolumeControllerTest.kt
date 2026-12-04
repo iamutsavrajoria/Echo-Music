@@ -1,6 +1,6 @@
-package echo.music.usbaudio
+package com.aria.usbaudio
 
-import echo.music.usbaudio.model.VolumeMode
+import com.aria.usbaudio.model.VolumeMode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

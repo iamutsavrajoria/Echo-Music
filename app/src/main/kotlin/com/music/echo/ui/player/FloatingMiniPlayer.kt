@@ -1,5 +1,5 @@
 /** vivimusic Project (C) 2026 Licensed under GPL-3.0 | See git history for contributors */
-package echo.music.iad1tya.ui.player
+package com.aria.music.ui.player
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -50,13 +50,13 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
-import echo.music.iad1tya.LocalListenTogetherManager
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.SwipeSensitivityKey
-import echo.music.iad1tya.constants.SwipeThumbnailKey
-import echo.music.iad1tya.extensions.togglePlayPause
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalListenTogetherManager
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.SwipeSensitivityKey
+import com.aria.music.constants.SwipeThumbnailKey
+import com.aria.music.extensions.togglePlayPause
+import com.aria.music.utils.rememberPreference
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.roundToInt

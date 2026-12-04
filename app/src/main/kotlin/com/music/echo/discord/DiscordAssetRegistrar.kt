@@ -1,6 +1,6 @@
-package echo.music.iad1tya.discord
+package com.aria.music.discord
 
-import echo.music.iad1tya.BuildConfig
+import com.aria.music.BuildConfig
 import java.net.URI
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.Dispatchers

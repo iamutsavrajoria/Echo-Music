@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.library
+package com.aria.music.ui.screens.library
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
@@ -25,16 +25,16 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.music.innertube.models.PlaylistItem
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.CONTENT_TYPE_HEADER
-import echo.music.iad1tya.constants.CONTENT_TYPE_PLAYLIST
-import echo.music.iad1tya.ui.component.EmptyPlaceholder
-import echo.music.iad1tya.ui.component.NavigationTitle
-import echo.music.iad1tya.ui.component.YouTubeListItem
-import echo.music.iad1tya.ui.component.continueListening
-import echo.music.iad1tya.ui.component.rememberEpisodesInProgress
-import echo.music.iad1tya.viewmodels.PodcastsViewModel
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.constants.CONTENT_TYPE_HEADER
+import com.aria.music.constants.CONTENT_TYPE_PLAYLIST
+import com.aria.music.ui.component.EmptyPlaceholder
+import com.aria.music.ui.component.NavigationTitle
+import com.aria.music.ui.component.YouTubeListItem
+import com.aria.music.ui.component.continueListening
+import com.aria.music.ui.component.rememberEpisodesInProgress
+import com.aria.music.viewmodels.PodcastsViewModel
 
 /** Saved podcast shows; opening one shows its episodes. */
 @Composable

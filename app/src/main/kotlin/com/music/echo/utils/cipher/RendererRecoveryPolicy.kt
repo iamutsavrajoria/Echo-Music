@@ -1,4 +1,4 @@
-package echo.music.iad1tya.utils.cipher
+package com.aria.music.utils.cipher
 
 /**
  * Pure (no Android deps) policy for recovering from WebView renderer deaths.

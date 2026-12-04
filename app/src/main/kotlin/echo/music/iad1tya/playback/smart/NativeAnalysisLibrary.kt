@@ -1,4 +1,4 @@
-package echo.music.iad1tya.playback.smart
+package com.aria.music.playback.smart
 
 import timber.log.Timber
 

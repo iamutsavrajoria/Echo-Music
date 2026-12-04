@@ -1,4 +1,4 @@
-package echo.music.iad1tya.canvas
+package com.aria.music.canvas
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.settings.integrations
+package com.aria.music.ui.screens.settings.integrations
 
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -60,26 +60,26 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.ListenTogetherAutoApprovalKey
-import echo.music.iad1tya.constants.ListenTogetherServerUrlKey
-import echo.music.iad1tya.constants.ListenTogetherSmartResyncKey
-import echo.music.iad1tya.constants.ListenTogetherSyncVolumeKey
-import echo.music.iad1tya.constants.ListenTogetherUsernameKey
-import echo.music.iad1tya.listentogether.ListenTogetherEvent
-import echo.music.iad1tya.listentogether.ListenTogetherServer
-import echo.music.iad1tya.listentogether.ListenTogetherServers
-import echo.music.iad1tya.listentogether.LogEntry
-import echo.music.iad1tya.listentogether.LogLevel
-import echo.music.iad1tya.listentogether.RoomRole
-import echo.music.iad1tya.ui.component.DefaultDialog
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.utils.rememberPreference
-import echo.music.iad1tya.viewmodels.ListenTogetherViewModel
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.constants.ListenTogetherAutoApprovalKey
+import com.aria.music.constants.ListenTogetherServerUrlKey
+import com.aria.music.constants.ListenTogetherSmartResyncKey
+import com.aria.music.constants.ListenTogetherSyncVolumeKey
+import com.aria.music.constants.ListenTogetherUsernameKey
+import com.aria.music.listentogether.ListenTogetherEvent
+import com.aria.music.listentogether.ListenTogetherServer
+import com.aria.music.listentogether.ListenTogetherServers
+import com.aria.music.listentogether.LogEntry
+import com.aria.music.listentogether.LogLevel
+import com.aria.music.listentogether.RoomRole
+import com.aria.music.ui.component.DefaultDialog
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.utils.rememberPreference
+import com.aria.music.viewmodels.ListenTogetherViewModel
 import kotlinx.coroutines.flow.collectLatest
 
 @OptIn(ExperimentalMaterial3Api::class)

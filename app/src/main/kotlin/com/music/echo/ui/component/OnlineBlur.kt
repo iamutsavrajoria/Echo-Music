@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.component
+package com.aria.music.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -12,7 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import echo.music.iad1tya.ui.utils.fadingEdge
+import com.aria.music.ui.utils.fadingEdge
 
 @Composable
 fun OnlineBlur(

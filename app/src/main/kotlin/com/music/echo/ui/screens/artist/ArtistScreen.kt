@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.artist
+package com.aria.music.ui.screens.artist
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -94,54 +94,54 @@ import com.music.innertube.models.PlaylistItem
 import com.music.innertube.models.SongItem
 import com.music.innertube.models.WatchEndpoint
 import com.valentinilk.shimmer.shimmer
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalListenTogetherManager
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.artistvideo.ArtistVideo
-import echo.music.iad1tya.canvas.AppleMusicArtistBackgroundProvider
-import echo.music.iad1tya.constants.AppBarHeight
-import echo.music.iad1tya.constants.BlockedArtistsKey
-import echo.music.iad1tya.constants.HideExplicitKey
-import echo.music.iad1tya.constants.ShowArtistBackgroundVideoKey
-import echo.music.iad1tya.constants.ShowArtistDescriptionKey
-import echo.music.iad1tya.constants.ShowArtistSubscriberCountKey
-import echo.music.iad1tya.constants.ShowArtistVideoKey
-import echo.music.iad1tya.constants.ShowMonthlyListenersKey
-import echo.music.iad1tya.db.entities.ArtistEntity
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.playback.queues.ListQueue
-import echo.music.iad1tya.playback.queues.YouTubeQueue
-import echo.music.iad1tya.ui.component.AlbumGridItem
-import echo.music.iad1tya.ui.component.ExpandableText
-import echo.music.iad1tya.ui.component.HideOnScrollFAB
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.LinkSegment
-import echo.music.iad1tya.ui.component.LocalMenuState
-import echo.music.iad1tya.ui.component.NavigationTitle
-import echo.music.iad1tya.ui.component.SongListItem
-import echo.music.iad1tya.ui.component.YouTubeGridItem
-import echo.music.iad1tya.ui.component.YouTubeListItem
-import echo.music.iad1tya.ui.component.shimmer.ButtonPlaceholder
-import echo.music.iad1tya.ui.component.shimmer.ListItemPlaceHolder
-import echo.music.iad1tya.ui.component.shimmer.ShimmerHost
-import echo.music.iad1tya.ui.component.shimmer.TextPlaceholder
-import echo.music.iad1tya.ui.menu.AlbumMenu
-import echo.music.iad1tya.ui.menu.SongMenu
-import echo.music.iad1tya.ui.menu.YouTubeAlbumMenu
-import echo.music.iad1tya.ui.menu.YouTubeArtistMenu
-import echo.music.iad1tya.ui.menu.YouTubePlaylistMenu
-import echo.music.iad1tya.ui.menu.YouTubeSongMenu
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.ui.utils.fadingEdge
-import echo.music.iad1tya.ui.utils.isScrollingUp
-import echo.music.iad1tya.ui.utils.resize
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.listItemShape
-import echo.music.iad1tya.utils.rememberPreference
-import echo.music.iad1tya.viewmodels.ArtistViewModel
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalListenTogetherManager
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.artistvideo.ArtistVideo
+import com.aria.music.canvas.AppleMusicArtistBackgroundProvider
+import com.aria.music.constants.AppBarHeight
+import com.aria.music.constants.BlockedArtistsKey
+import com.aria.music.constants.HideExplicitKey
+import com.aria.music.constants.ShowArtistBackgroundVideoKey
+import com.aria.music.constants.ShowArtistDescriptionKey
+import com.aria.music.constants.ShowArtistSubscriberCountKey
+import com.aria.music.constants.ShowArtistVideoKey
+import com.aria.music.constants.ShowMonthlyListenersKey
+import com.aria.music.db.entities.ArtistEntity
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.playback.queues.ListQueue
+import com.aria.music.playback.queues.YouTubeQueue
+import com.aria.music.ui.component.AlbumGridItem
+import com.aria.music.ui.component.ExpandableText
+import com.aria.music.ui.component.HideOnScrollFAB
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.LinkSegment
+import com.aria.music.ui.component.LocalMenuState
+import com.aria.music.ui.component.NavigationTitle
+import com.aria.music.ui.component.SongListItem
+import com.aria.music.ui.component.YouTubeGridItem
+import com.aria.music.ui.component.YouTubeListItem
+import com.aria.music.ui.component.shimmer.ButtonPlaceholder
+import com.aria.music.ui.component.shimmer.ListItemPlaceHolder
+import com.aria.music.ui.component.shimmer.ShimmerHost
+import com.aria.music.ui.component.shimmer.TextPlaceholder
+import com.aria.music.ui.menu.AlbumMenu
+import com.aria.music.ui.menu.SongMenu
+import com.aria.music.ui.menu.YouTubeAlbumMenu
+import com.aria.music.ui.menu.YouTubeArtistMenu
+import com.aria.music.ui.menu.YouTubePlaylistMenu
+import com.aria.music.ui.menu.YouTubeSongMenu
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.ui.utils.fadingEdge
+import com.aria.music.ui.utils.isScrollingUp
+import com.aria.music.ui.utils.resize
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.listItemShape
+import com.aria.music.utils.rememberPreference
+import com.aria.music.viewmodels.ArtistViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -181,7 +181,7 @@ fun ArtistScreen(
     rememberPreference(key = ShowArtistSubscriberCountKey, defaultValue = true)
   val showMonthlyListeners by rememberPreference(key = ShowMonthlyListenersKey, defaultValue = true)
   val dataSaverEnabled by
-    rememberPreference(key = echo.music.iad1tya.constants.DataSaverEnabledKey, defaultValue = false)
+    rememberPreference(key = com.aria.music.constants.DataSaverEnabledKey, defaultValue = false)
   val showArtistVideoPref by rememberPreference(key = ShowArtistVideoKey, defaultValue = true)
   val showArtistVideo = if (dataSaverEnabled) false else showArtistVideoPref
   val showArtistBackgroundVideoPref by

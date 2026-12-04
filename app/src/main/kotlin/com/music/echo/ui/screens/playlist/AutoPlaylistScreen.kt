@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.playlist
+package com.aria.music.ui.screens.playlist
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -82,41 +82,41 @@ import androidx.media3.exoplayer.offline.DownloadRequest
 import androidx.media3.exoplayer.offline.DownloadService
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
-import echo.music.iad1tya.LocalDownloadUtil
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.DownloadedSongSortDescendingKey
-import echo.music.iad1tya.constants.DownloadedSongSortTypeKey
-import echo.music.iad1tya.constants.HideExplicitKey
-import echo.music.iad1tya.constants.SongSortDescendingKey
-import echo.music.iad1tya.constants.SongSortType
-import echo.music.iad1tya.constants.SongSortTypeKey
-import echo.music.iad1tya.constants.YtmSyncKey
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.playback.DownloadUtil
-import echo.music.iad1tya.playback.ExoDownloadService
-import echo.music.iad1tya.playback.PlayerConnection
-import echo.music.iad1tya.playback.queues.ListQueue
-import echo.music.iad1tya.ui.component.DefaultDialog
-import echo.music.iad1tya.ui.component.DraggableScrollbar
-import echo.music.iad1tya.ui.component.EmptyPlaceholder
-import echo.music.iad1tya.ui.component.ExpandableText
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.LocalMenuState
-import echo.music.iad1tya.ui.component.SongListItem
-import echo.music.iad1tya.ui.component.SortHeader
-import echo.music.iad1tya.ui.menu.AutoPlaylistMenu
-import echo.music.iad1tya.ui.menu.SelectionSongMenu
-import echo.music.iad1tya.ui.menu.SongMenu
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.utils.listItemShape
-import echo.music.iad1tya.utils.makeTimeString
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.utils.rememberPreference
-import echo.music.iad1tya.viewmodels.AutoPlaylistViewModel
+import com.aria.music.LocalDownloadUtil
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.DownloadedSongSortDescendingKey
+import com.aria.music.constants.DownloadedSongSortTypeKey
+import com.aria.music.constants.HideExplicitKey
+import com.aria.music.constants.SongSortDescendingKey
+import com.aria.music.constants.SongSortType
+import com.aria.music.constants.SongSortTypeKey
+import com.aria.music.constants.YtmSyncKey
+import com.aria.music.db.entities.Song
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.models.MediaMetadata
+import com.aria.music.playback.DownloadUtil
+import com.aria.music.playback.ExoDownloadService
+import com.aria.music.playback.PlayerConnection
+import com.aria.music.playback.queues.ListQueue
+import com.aria.music.ui.component.DefaultDialog
+import com.aria.music.ui.component.DraggableScrollbar
+import com.aria.music.ui.component.EmptyPlaceholder
+import com.aria.music.ui.component.ExpandableText
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.LocalMenuState
+import com.aria.music.ui.component.SongListItem
+import com.aria.music.ui.component.SortHeader
+import com.aria.music.ui.menu.AutoPlaylistMenu
+import com.aria.music.ui.menu.SelectionSongMenu
+import com.aria.music.ui.menu.SongMenu
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.utils.listItemShape
+import com.aria.music.utils.makeTimeString
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.utils.rememberPreference
+import com.aria.music.viewmodels.AutoPlaylistViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.withContext
@@ -585,7 +585,7 @@ private fun AutoPlaylistHeader(
   likeLength: Int,
   downloadState: Int,
   onShowRemoveDownloadDialog: () -> Unit,
-  menuState: echo.music.iad1tya.ui.component.MenuState,
+  menuState: com.aria.music.ui.component.MenuState,
   playerConnection: PlayerConnection?,
   modifier: Modifier = Modifier,
 ) {
@@ -601,7 +601,7 @@ private fun AutoPlaylistHeader(
 
   Box(modifier = modifier.fillMaxWidth()) {
     if (songs.isNotEmpty()) {
-      echo.music.iad1tya.ui.component.OnlineBlur(
+      com.aria.music.ui.component.OnlineBlur(
         thumbnailUrl = songs.getOrNull(0)?.thumbnailUrl ?: "",
         modifier = Modifier.matchParentSize().offset { IntOffset(0, headerOffset) },
       )

@@ -35,13 +35,13 @@ object LrcLib {
   }
 
   private fun cleanTitle(title: String, artist: String = ""): String {
-    return com.music.echo.metadata.cleaner.MetadataCleaner.clean(title, artist)
+    return com.aria.app.metadata.cleaner.MetadataCleaner.clean(title, artist)
       .toSearchQuery()
       .first
   }
 
   private fun cleanArtist(artist: String, title: String = ""): String {
-    return com.music.echo.metadata.cleaner.MetadataCleaner.clean(title, artist)
+    return com.aria.app.metadata.cleaner.MetadataCleaner.clean(title, artist)
       .toSearchQuery()
       .second
   }
@@ -68,7 +68,7 @@ object LrcLib {
     title: String,
     album: String? = null,
   ): List<Track> {
-    val cleaned = com.music.echo.metadata.cleaner.MetadataCleaner.clean(title, artist)
+    val cleaned = com.aria.app.metadata.cleaner.MetadataCleaner.clean(title, artist)
     val (cleanedTitle, cleanedArtist) = cleaned.toSearchQuery()
     val primaryArtist = cleaned.primaryArtist
 
@@ -134,7 +134,7 @@ object LrcLib {
     album: String? = null,
   ) = runCatching {
     val (cleanedTitle, cleanedArtist) =
-      com.music.echo.metadata.cleaner.MetadataCleaner.clean(title, artist).toSearchQuery()
+      com.aria.app.metadata.cleaner.MetadataCleaner.clean(title, artist).toSearchQuery()
     val tracks = queryLyrics(artist, title, album)
 
     val res =
@@ -169,7 +169,7 @@ object LrcLib {
     callback: (String) -> Unit,
   ) {
     val (cleanedTitle, cleanedArtist) =
-      com.music.echo.metadata.cleaner.MetadataCleaner.clean(title, artist).toSearchQuery()
+      com.aria.app.metadata.cleaner.MetadataCleaner.clean(title, artist).toSearchQuery()
     val tracks = queryLyrics(artist, title, album)
     var count = 0
     var plain = 0

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.utils
+package com.aria.music.utils
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -7,7 +7,7 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.documentfile.provider.DocumentFile
-import echo.music.iad1tya.R
+import com.aria.music.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient

@@ -1,4 +1,4 @@
-package echo.music.domain.models
+package com.aria.domain.models
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

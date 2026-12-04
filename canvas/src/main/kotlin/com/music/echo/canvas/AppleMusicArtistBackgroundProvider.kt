@@ -1,4 +1,4 @@
-package echo.music.iad1tya.canvas
+package com.aria.music.canvas
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -93,7 +93,7 @@ object AppleMusicArtistBackgroundProvider {
   ): String? {
     return runCatching {
       val url = "$AMP_BASE_URL/v1/catalog/$storefront/search"
-      val token = echo.music.iad1tya.canvas.AppleMusicTokenProvider.getToken()
+      val token = com.aria.music.canvas.AppleMusicTokenProvider.getToken()
       val response =
         client.get(url) {
           header("Authorization", "Bearer $token")
@@ -105,7 +105,7 @@ object AppleMusicArtistBackgroundProvider {
           parameter("limit", "3")
         }
       if (response.status == HttpStatusCode.Unauthorized) {
-        echo.music.iad1tya.canvas.AppleMusicTokenProvider.clearToken()
+        com.aria.music.canvas.AppleMusicTokenProvider.clearToken()
         return@runCatching null
       }
       if (response.status != HttpStatusCode.OK) return@runCatching null
@@ -157,7 +157,7 @@ object AppleMusicArtistBackgroundProvider {
   ): String? {
     return runCatching {
       val url = "$AMP_BASE_URL/v1/catalog/$storefront/artists/$artistId"
-      val token = echo.music.iad1tya.canvas.AppleMusicTokenProvider.getToken()
+      val token = com.aria.music.canvas.AppleMusicTokenProvider.getToken()
       val response =
         client.get(url) {
           header("Authorization", "Bearer $token")
@@ -170,7 +170,7 @@ object AppleMusicArtistBackgroundProvider {
           parameter("platform", "web")
         }
       if (response.status == HttpStatusCode.Unauthorized) {
-        echo.music.iad1tya.canvas.AppleMusicTokenProvider.clearToken()
+        com.aria.music.canvas.AppleMusicTokenProvider.clearToken()
         return@runCatching null
       }
       if (response.status != HttpStatusCode.OK) return@runCatching null

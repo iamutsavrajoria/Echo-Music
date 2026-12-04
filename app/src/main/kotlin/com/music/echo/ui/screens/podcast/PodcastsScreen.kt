@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package echo.music.iad1tya.ui.screens.podcast
+package com.aria.music.ui.screens.podcast
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -46,18 +46,18 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import coil3.compose.AsyncImage
 import com.music.innertube.models.PlaylistItem
 import com.music.innertube.models.SongItem
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.ThumbnailCornerRadius
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.playback.queues.ListQueue
-import echo.music.iad1tya.ui.component.EmptyPlaceholder
-import echo.music.iad1tya.ui.component.NavigationTitle
-import echo.music.iad1tya.ui.component.podcastHome
-import echo.music.iad1tya.ui.component.rememberEpisodesInProgress
-import echo.music.iad1tya.viewmodels.PodcastsViewModel
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.ThumbnailCornerRadius
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.playback.queues.ListQueue
+import com.aria.music.ui.component.EmptyPlaceholder
+import com.aria.music.ui.component.NavigationTitle
+import com.aria.music.ui.component.podcastHome
+import com.aria.music.ui.component.rememberEpisodesInProgress
+import com.aria.music.viewmodels.PodcastsViewModel
 
 @Composable
 fun PodcastsScreen(

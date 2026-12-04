@@ -1,14 +1,14 @@
-package com.music.echo.cloud
+package com.aria.app.cloud
 
 import android.content.Context
 import android.content.SharedPreferences
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.entities.ArtistEntity
-import echo.music.iad1tya.db.entities.PlaylistEntity
-import echo.music.iad1tya.db.entities.PlaylistSongMap
-import echo.music.iad1tya.db.entities.SongArtistMap
-import echo.music.iad1tya.db.entities.SongEntity
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.entities.ArtistEntity
+import com.aria.music.db.entities.PlaylistEntity
+import com.aria.music.db.entities.PlaylistSongMap
+import com.aria.music.db.entities.SongArtistMap
+import com.aria.music.db.entities.SongEntity
 import java.time.LocalDateTime
 import javax.inject.Inject
 import javax.inject.Singleton

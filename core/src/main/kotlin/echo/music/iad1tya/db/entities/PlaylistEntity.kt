@@ -1,4 +1,4 @@
-package echo.music.iad1tya.db.entities
+package com.aria.music.db.entities
 
 import androidx.compose.runtime.Immutable
 import androidx.room.ColumnInfo
@@ -39,7 +39,7 @@ data class PlaylistEntity(
 
   val shareLink: String?
     get() {
-      return if (browseId != null) "https://share.echomusic.fun/playlist?list=$browseId" else null
+      return if (browseId != null) "https://music.youtube.com/playlist?list=$browseId" else null
     }
 
   fun localToggleLike() =

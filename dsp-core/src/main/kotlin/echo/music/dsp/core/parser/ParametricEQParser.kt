@@ -1,8 +1,8 @@
-package echo.music.dsp.core.parser
+package com.aria.dsp.core.parser
 
-import echo.music.dsp.core.models.FilterType
-import echo.music.dsp.core.models.ParametricEQ
-import echo.music.dsp.core.models.ParametricEQBand
+import com.aria.dsp.core.models.FilterType
+import com.aria.dsp.core.models.ParametricEQ
+import com.aria.dsp.core.models.ParametricEQBand
 import java.io.File
 
 object ParametricEQParser {

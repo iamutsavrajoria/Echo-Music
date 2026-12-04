@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -30,55 +30,55 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import echo.music.iad1tya.BuildConfig
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.AudioNormalizationKey
-import echo.music.iad1tya.constants.AudioOffload
-import echo.music.iad1tya.constants.AudioQuality
-import echo.music.iad1tya.constants.AudioQualityKey
-import echo.music.iad1tya.constants.AutoDownloadOnLikeKey
-import echo.music.iad1tya.constants.AutoLoadMoreKey
-import echo.music.iad1tya.constants.AutoSkipNextOnErrorKey
-import echo.music.iad1tya.constants.AutomixCrossfadeKey
-import echo.music.iad1tya.constants.AutomixDebugOverlayKey
-import echo.music.iad1tya.constants.AutoplayOnAutomotiveConnectKey
-import echo.music.iad1tya.constants.CrossfadeDurationKey
-import echo.music.iad1tya.constants.CrossfadeEnabledKey
-import echo.music.iad1tya.constants.CrossfadeGaplessKey
-import echo.music.iad1tya.constants.DisableLoadMoreWhenRepeatAllKey
-import echo.music.iad1tya.constants.DownloadOnWifiOnlyKey
-import echo.music.iad1tya.constants.DownloadWithMetadataKey
-import echo.music.iad1tya.constants.EnableBitPerfectUsbDacKey
-import echo.music.iad1tya.constants.EnableExportAsMp3Key
-import echo.music.iad1tya.constants.EnableGoogleCastKey
-import echo.music.iad1tya.constants.HistoryDuration
-import echo.music.iad1tya.constants.KeepScreenOn
-import echo.music.iad1tya.constants.PauseOnMute
-import echo.music.iad1tya.constants.PersistentQueueKey
-import echo.music.iad1tya.constants.PersistentShuffleAcrossQueuesKey
-import echo.music.iad1tya.constants.PreloadLyricsEnabledKey
-import echo.music.iad1tya.constants.PreloadNextSongEnabledKey
-import echo.music.iad1tya.constants.PreloadNextSongLimitKey
-import echo.music.iad1tya.constants.PreventDuplicateTracksInQueueKey
-import echo.music.iad1tya.constants.RememberShuffleAndRepeatKey
-import echo.music.iad1tya.constants.ResumeOnBluetoothConnectKey
-import echo.music.iad1tya.constants.SeekExtraSeconds
-import echo.music.iad1tya.constants.ShufflePlaylistFirstKey
-import echo.music.iad1tya.constants.SimilarContent
-import echo.music.iad1tya.constants.SkipSilenceInstantKey
-import echo.music.iad1tya.constants.SkipSilenceKey
-import echo.music.iad1tya.constants.StopMusicOnTaskClearKey
-import echo.music.iad1tya.constants.UsbDacVolumeModeKey
-import echo.music.iad1tya.constants.VarispeedKey
-import echo.music.iad1tya.ui.component.DefaultDialog
-import echo.music.iad1tya.ui.component.EnumDialog
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.BuildConfig
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.constants.AudioNormalizationKey
+import com.aria.music.constants.AudioOffload
+import com.aria.music.constants.AudioQuality
+import com.aria.music.constants.AudioQualityKey
+import com.aria.music.constants.AutoDownloadOnLikeKey
+import com.aria.music.constants.AutoLoadMoreKey
+import com.aria.music.constants.AutoSkipNextOnErrorKey
+import com.aria.music.constants.AutomixCrossfadeKey
+import com.aria.music.constants.AutomixDebugOverlayKey
+import com.aria.music.constants.AutoplayOnAutomotiveConnectKey
+import com.aria.music.constants.CrossfadeDurationKey
+import com.aria.music.constants.CrossfadeEnabledKey
+import com.aria.music.constants.CrossfadeGaplessKey
+import com.aria.music.constants.DisableLoadMoreWhenRepeatAllKey
+import com.aria.music.constants.DownloadOnWifiOnlyKey
+import com.aria.music.constants.DownloadWithMetadataKey
+import com.aria.music.constants.EnableBitPerfectUsbDacKey
+import com.aria.music.constants.EnableExportAsMp3Key
+import com.aria.music.constants.EnableGoogleCastKey
+import com.aria.music.constants.HistoryDuration
+import com.aria.music.constants.KeepScreenOn
+import com.aria.music.constants.PauseOnMute
+import com.aria.music.constants.PersistentQueueKey
+import com.aria.music.constants.PersistentShuffleAcrossQueuesKey
+import com.aria.music.constants.PreloadLyricsEnabledKey
+import com.aria.music.constants.PreloadNextSongEnabledKey
+import com.aria.music.constants.PreloadNextSongLimitKey
+import com.aria.music.constants.PreventDuplicateTracksInQueueKey
+import com.aria.music.constants.RememberShuffleAndRepeatKey
+import com.aria.music.constants.ResumeOnBluetoothConnectKey
+import com.aria.music.constants.SeekExtraSeconds
+import com.aria.music.constants.ShufflePlaylistFirstKey
+import com.aria.music.constants.SimilarContent
+import com.aria.music.constants.SkipSilenceInstantKey
+import com.aria.music.constants.SkipSilenceKey
+import com.aria.music.constants.StopMusicOnTaskClearKey
+import com.aria.music.constants.UsbDacVolumeModeKey
+import com.aria.music.constants.VarispeedKey
+import com.aria.music.ui.component.DefaultDialog
+import com.aria.music.ui.component.EnumDialog
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.utils.rememberPreference
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -94,12 +94,12 @@ fun PlayerSettings(
     rememberEnumPreference(AudioQualityKey, defaultValue = AudioQuality.OPUS)
   val (audioQualityWifi, onAudioQualityWifiChange) =
     rememberEnumPreference(
-      echo.music.iad1tya.constants.AudioQualityWifiKey,
+      com.aria.music.constants.AudioQualityWifiKey,
       defaultValue = AudioQuality.LOSSLESS,
     )
   val (audioQualityCellular, onAudioQualityCellularChange) =
     rememberEnumPreference(
-      echo.music.iad1tya.constants.AudioQualityCellularKey,
+      com.aria.music.constants.AudioQualityCellularKey,
       defaultValue = AudioQuality.MEDIUM,
     )
 
@@ -123,13 +123,13 @@ fun PlayerSettings(
     rememberPreference(AudioNormalizationKey, defaultValue = true)
   val (audioLoudnessPreset, onAudioLoudnessPresetChange) =
     rememberEnumPreference(
-      echo.music.iad1tya.constants.AudioLoudnessPresetKey,
-      defaultValue = echo.music.iad1tya.constants.AudioLoudnessPreset.NORMAL,
+      com.aria.music.constants.AudioLoudnessPresetKey,
+      defaultValue = com.aria.music.constants.AudioLoudnessPreset.NORMAL,
     )
   var showLoudnessPresetDialog by remember { mutableStateOf(false) }
 
   val (spatialAudio, onSpatialAudioChange) =
-    rememberPreference(echo.music.iad1tya.constants.SpatialAudioKey, defaultValue = false)
+    rememberPreference(com.aria.music.constants.SpatialAudioKey, defaultValue = false)
 
   val (audioOffload, onAudioOffloadChange) =
     rememberPreference(key = AudioOffload, defaultValue = false)
@@ -150,7 +150,7 @@ fun PlayerSettings(
     rememberPreference(key = PreloadLyricsEnabledKey, defaultValue = true)
 
   val (dataSaverEnabled, onDataSaverEnabledChange) =
-    rememberPreference(key = echo.music.iad1tya.constants.DataSaverEnabledKey, defaultValue = false)
+    rememberPreference(key = com.aria.music.constants.DataSaverEnabledKey, defaultValue = false)
 
   val (enableExportAsMp3, onEnableExportAsMp3Change) =
     rememberPreference(key = EnableExportAsMp3Key, defaultValue = false)
@@ -161,7 +161,7 @@ fun PlayerSettings(
     rememberPreference(key = EnableGoogleCastKey, defaultValue = true)
 
   val (showSeekButtons, onShowSeekButtonsChange) =
-    rememberPreference(echo.music.iad1tya.constants.ShowSeekButtonsKey, defaultValue = false)
+    rememberPreference(com.aria.music.constants.ShowSeekButtonsKey, defaultValue = false)
 
   val (seekExtraSeconds, onSeekExtraSeconds) =
     rememberPreference(SeekExtraSeconds, defaultValue = false)
@@ -191,7 +191,7 @@ fun PlayerSettings(
   val (stopMusicOnTaskClear, onStopMusicOnTaskClearChange) =
     rememberPreference(StopMusicOnTaskClearKey, defaultValue = true)
   val (lanSyncEnabled, onLanSyncEnabledChange) =
-    rememberPreference(echo.music.iad1tya.constants.LanSyncEnabledKey, defaultValue = true)
+    rememberPreference(com.aria.music.constants.LanSyncEnabledKey, defaultValue = true)
   val (pauseOnMute, onPauseOnMuteChange) = rememberPreference(PauseOnMute, defaultValue = false)
   val (resumeOnBluetoothConnect, onResumeOnBluetoothConnectChange) =
     rememberPreference(ResumeOnBluetoothConnectKey, defaultValue = false)
@@ -208,14 +208,14 @@ fun PlayerSettings(
 
   val (playbackEngine, onPlaybackEngineChange) =
     rememberEnumPreference(
-      echo.music.iad1tya.constants.PlaybackEngineKey,
-      defaultValue = echo.music.iad1tya.constants.PlaybackEngine.AUTO,
+      com.aria.music.constants.PlaybackEngineKey,
+      defaultValue = com.aria.music.constants.PlaybackEngine.AUTO,
     )
 
   val (downloadQuality, onDownloadQualityChange) =
     rememberEnumPreference(
-      echo.music.iad1tya.constants.DownloadQualityKey,
-      defaultValue = echo.music.iad1tya.constants.DownloadQuality.YOUTUBE,
+      com.aria.music.constants.DownloadQualityKey,
+      defaultValue = com.aria.music.constants.DownloadQuality.YOUTUBE,
     )
 
   if (showAudioQualityWifiDialog) {
@@ -269,10 +269,10 @@ fun PlayerSettings(
       },
       title = stringResource(R.string.download_quality_title),
       current = downloadQuality,
-      values = listOf(echo.music.iad1tya.constants.DownloadQuality.YOUTUBE),
+      values = listOf(com.aria.music.constants.DownloadQuality.YOUTUBE),
       valueText = {
         when (it) {
-          echo.music.iad1tya.constants.DownloadQuality.YOUTUBE -> "YouTube Music (AAC/Default)"
+          com.aria.music.constants.DownloadQuality.YOUTUBE -> "YouTube Music (AAC/Default)"
           else -> ""
         }
       },
@@ -290,20 +290,20 @@ fun PlayerSettings(
       current = audioLoudnessPreset,
       values =
         listOf(
-          echo.music.iad1tya.constants.AudioLoudnessPreset.QUIET,
-          echo.music.iad1tya.constants.AudioLoudnessPreset.NORMAL,
-          echo.music.iad1tya.constants.AudioLoudnessPreset.LOUD,
-          echo.music.iad1tya.constants.AudioLoudnessPreset.AGGRESSIVE,
+          com.aria.music.constants.AudioLoudnessPreset.QUIET,
+          com.aria.music.constants.AudioLoudnessPreset.NORMAL,
+          com.aria.music.constants.AudioLoudnessPreset.LOUD,
+          com.aria.music.constants.AudioLoudnessPreset.AGGRESSIVE,
         ),
       valueText = {
         when (it) {
-          echo.music.iad1tya.constants.AudioLoudnessPreset.QUIET ->
+          com.aria.music.constants.AudioLoudnessPreset.QUIET ->
             stringResource(R.string.loudness_preset_quiet)
-          echo.music.iad1tya.constants.AudioLoudnessPreset.NORMAL ->
+          com.aria.music.constants.AudioLoudnessPreset.NORMAL ->
             stringResource(R.string.loudness_preset_normal)
-          echo.music.iad1tya.constants.AudioLoudnessPreset.LOUD ->
+          com.aria.music.constants.AudioLoudnessPreset.LOUD ->
             stringResource(R.string.loudness_preset_loud)
-          echo.music.iad1tya.constants.AudioLoudnessPreset.AGGRESSIVE ->
+          com.aria.music.constants.AudioLoudnessPreset.AGGRESSIVE ->
             stringResource(R.string.loudness_preset_aggressive)
         }
       },
@@ -315,31 +315,31 @@ fun PlayerSettings(
       onDismiss = { showPlaybackEngineDialog = false },
       onSelect = {
         onPlaybackEngineChange(it)
-        echo.music.iad1tya.utils.YTPlayerUtils.playbackEngine = it
+        com.aria.music.utils.YTPlayerUtils.playbackEngine = it
         showPlaybackEngineDialog = false
       },
       title = "Playback Engine",
       current = playbackEngine,
       values =
         listOf(
-          echo.music.iad1tya.constants.PlaybackEngine.POTOKEN,
-          echo.music.iad1tya.constants.PlaybackEngine.BRAVEPIPE,
-          echo.music.iad1tya.constants.PlaybackEngine.AUTO,
+          com.aria.music.constants.PlaybackEngine.POTOKEN,
+          com.aria.music.constants.PlaybackEngine.BRAVEPIPE,
+          com.aria.music.constants.PlaybackEngine.AUTO,
         ),
       valueText = {
         when (it) {
-          echo.music.iad1tya.constants.PlaybackEngine.POTOKEN -> "eXtended InnerTube"
-          echo.music.iad1tya.constants.PlaybackEngine.BRAVEPIPE -> "BravePipe (NewPipe)"
-          echo.music.iad1tya.constants.PlaybackEngine.AUTO -> "Auto (Try Both)"
+          com.aria.music.constants.PlaybackEngine.POTOKEN -> "eXtended InnerTube"
+          com.aria.music.constants.PlaybackEngine.BRAVEPIPE -> "BravePipe (NewPipe)"
+          com.aria.music.constants.PlaybackEngine.AUTO -> "Auto (Try Both)"
         }
       },
       valueDescription = {
         when (it) {
-          echo.music.iad1tya.constants.PlaybackEngine.POTOKEN ->
+          com.aria.music.constants.PlaybackEngine.POTOKEN ->
             "Uses WebView PoToken + CipherDeobfuscator. Most reliable and future-proof."
-          echo.music.iad1tya.constants.PlaybackEngine.BRAVEPIPE ->
+          com.aria.music.constants.PlaybackEngine.BRAVEPIPE ->
             "Uses NewPipe extractor for stream resolution. Lightweight but may break with YouTube updates."
-          echo.music.iad1tya.constants.PlaybackEngine.AUTO ->
+          com.aria.music.constants.PlaybackEngine.AUTO ->
             "Tries PoToken first, falls back to BravePipe if it fails."
         }
       },
@@ -476,7 +476,7 @@ fun PlayerSettings(
               description = {
                 Text(
                   when (downloadQuality) {
-                    echo.music.iad1tya.constants.DownloadQuality.YOUTUBE ->
+                    com.aria.music.constants.DownloadQuality.YOUTUBE ->
                       "YouTube Music (AAC/Default)"
                     else -> "YouTube Music (AAC/Default)"
                   },
@@ -551,9 +551,9 @@ fun PlayerSettings(
               description = {
                 Text(
                   when (playbackEngine) {
-                    echo.music.iad1tya.constants.PlaybackEngine.POTOKEN -> "eXtended InnerTube"
-                    echo.music.iad1tya.constants.PlaybackEngine.BRAVEPIPE -> "BravePipe (NewPipe)"
-                    echo.music.iad1tya.constants.PlaybackEngine.AUTO -> "Auto (Try Both)"
+                    com.aria.music.constants.PlaybackEngine.POTOKEN -> "eXtended InnerTube"
+                    com.aria.music.constants.PlaybackEngine.BRAVEPIPE -> "BravePipe (NewPipe)"
+                    com.aria.music.constants.PlaybackEngine.AUTO -> "Auto (Try Both)"
                   },
                 )
               },
@@ -870,13 +870,13 @@ fun PlayerSettings(
               description = {
                 Text(
                   when (audioLoudnessPreset) {
-                    echo.music.iad1tya.constants.AudioLoudnessPreset.QUIET ->
+                    com.aria.music.constants.AudioLoudnessPreset.QUIET ->
                       stringResource(R.string.loudness_preset_quiet)
-                    echo.music.iad1tya.constants.AudioLoudnessPreset.NORMAL ->
+                    com.aria.music.constants.AudioLoudnessPreset.NORMAL ->
                       stringResource(R.string.loudness_preset_normal)
-                    echo.music.iad1tya.constants.AudioLoudnessPreset.LOUD ->
+                    com.aria.music.constants.AudioLoudnessPreset.LOUD ->
                       stringResource(R.string.loudness_preset_loud)
-                    echo.music.iad1tya.constants.AudioLoudnessPreset.AGGRESSIVE ->
+                    com.aria.music.constants.AudioLoudnessPreset.AGGRESSIVE ->
                       stringResource(R.string.loudness_preset_aggressive)
                   },
                 )
@@ -1330,10 +1330,10 @@ fun PlayerSettings(
           ),
           Material3SettingsItem(
             icon = painterResource(R.drawable.cast_tv),
-            title = { Text("Echo Connect (LAN Sync)") },
+            title = { Text("Aria Connect (LAN Sync)") },
             description = {
               Text(
-                "Discover Echo Music Desktop on your Wi-Fi for playback handoff, remote control, and podcast sync",
+                "Discover Aria Desktop on your Wi-Fi for playback handoff, remote control, and podcast sync",
               )
             },
             trailingContent = {

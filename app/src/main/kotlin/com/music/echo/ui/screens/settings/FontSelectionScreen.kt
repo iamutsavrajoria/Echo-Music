@@ -1,5 +1,5 @@
 /** vivimusic Project (C) 2026 Licensed under GPL-3.0 | See git history for contributors */
-package com.music.echo.ui.screens.settings
+package com.aria.app.ui.screens.settings
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -34,21 +34,21 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.music.echo.ui.components.AnimatedRadioButton
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.AppFont
-import echo.music.iad1tya.constants.CustomFontPathKey
-import echo.music.iad1tya.constants.SelectedFontKey
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.ui.theme.GoogleSansFontFamily
-import echo.music.iad1tya.ui.theme.OutfitFontFamily
-import echo.music.iad1tya.ui.theme.PlusJakartaSansFontFamily
-import echo.music.iad1tya.ui.theme.SansFlexFontFamily
-import echo.music.iad1tya.utils.launchSafely
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.app.ui.components.AnimatedRadioButton
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.constants.AppFont
+import com.aria.music.constants.CustomFontPathKey
+import com.aria.music.constants.SelectedFontKey
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.ui.theme.GoogleSansFontFamily
+import com.aria.music.ui.theme.OutfitFontFamily
+import com.aria.music.ui.theme.PlusJakartaSansFontFamily
+import com.aria.music.ui.theme.SansFlexFontFamily
+import com.aria.music.utils.launchSafely
+import com.aria.music.utils.rememberPreference
 import java.io.File
 import java.io.FileOutputStream
 import kotlinx.coroutines.Dispatchers

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.search
+package com.aria.music.ui.screens.search
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -40,28 +40,28 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.CONTENT_TYPE_LIST
-import echo.music.iad1tya.constants.ListItemHeight
-import echo.music.iad1tya.db.entities.Album
-import echo.music.iad1tya.db.entities.Artist
-import echo.music.iad1tya.db.entities.Playlist
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.playback.queues.ListQueue
-import echo.music.iad1tya.ui.component.AlbumListItem
-import echo.music.iad1tya.ui.component.ArtistListItem
-import echo.music.iad1tya.ui.component.ChipsRow
-import echo.music.iad1tya.ui.component.EmptyPlaceholder
-import echo.music.iad1tya.ui.component.LocalMenuState
-import echo.music.iad1tya.ui.component.PlaylistListItem
-import echo.music.iad1tya.ui.component.SongListItem
-import echo.music.iad1tya.ui.menu.SongMenu
-import echo.music.iad1tya.utils.listItemShape
-import echo.music.iad1tya.viewmodels.LocalFilter
-import echo.music.iad1tya.viewmodels.LocalSearchViewModel
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.CONTENT_TYPE_LIST
+import com.aria.music.constants.ListItemHeight
+import com.aria.music.db.entities.Album
+import com.aria.music.db.entities.Artist
+import com.aria.music.db.entities.Playlist
+import com.aria.music.db.entities.Song
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.playback.queues.ListQueue
+import com.aria.music.ui.component.AlbumListItem
+import com.aria.music.ui.component.ArtistListItem
+import com.aria.music.ui.component.ChipsRow
+import com.aria.music.ui.component.EmptyPlaceholder
+import com.aria.music.ui.component.LocalMenuState
+import com.aria.music.ui.component.PlaylistListItem
+import com.aria.music.ui.component.SongListItem
+import com.aria.music.ui.menu.SongMenu
+import com.aria.music.utils.listItemShape
+import com.aria.music.viewmodels.LocalFilter
+import com.aria.music.viewmodels.LocalSearchViewModel
 import kotlinx.coroutines.flow.drop
 
 @OptIn(ExperimentalFoundationApi::class)

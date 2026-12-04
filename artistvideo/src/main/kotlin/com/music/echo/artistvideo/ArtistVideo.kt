@@ -1,4 +1,4 @@
-package echo.music.iad1tya.artistvideo
+package com.aria.music.artistvideo
 
 import android.view.TextureView
 import android.view.ViewGroup

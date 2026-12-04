@@ -1,4 +1,4 @@
-package com.music.echo.playback
+package com.aria.app.playback
 
 import android.net.Uri
 import androidx.media3.common.C
@@ -7,8 +7,8 @@ import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.TransferListener
-import echo.music.iad1tya.utils.InnerTubeXResolver
-import echo.music.iad1tya.utils.PlayerClient
+import com.aria.music.utils.InnerTubeXResolver
+import com.aria.music.utils.PlayerClient
 import java.io.InterruptedIOException
 
 /**
@@ -188,7 +188,7 @@ class ChunkedDataSource(
   }
 
   private companion object {
-    const val TAG = "EchoMusic"
+    const val TAG = "AriaMusic"
 
     /** Enough to ride out a truncated range, not enough to hang on a dead one. */
     const val MAX_EMPTY_RANGES = 3

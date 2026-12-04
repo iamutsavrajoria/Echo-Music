@@ -1,4 +1,4 @@
-package echo.music.iad1tya.playback
+package com.aria.music.playback
 
 import android.content.Context
 import android.os.Bundle
@@ -20,8 +20,8 @@ import androidx.media3.common.VideoSize
 import androidx.media3.common.text.Cue
 import androidx.media3.common.text.CueGroup
 import androidx.media3.exoplayer.source.ForwardingTimeline
-import echo.music.iad1tya.R
-import echo.music.iad1tya.utils.AutomotiveArtwork.withAutomotiveArtworkUri
+import com.aria.music.R
+import com.aria.music.utils.AutomotiveArtwork.withAutomotiveArtworkUri
 
 /**
  * The player exposed through the [androidx.media3.session.MediaSession].
@@ -29,7 +29,7 @@ import echo.music.iad1tya.utils.AutomotiveArtwork.withAutomotiveArtworkUri
  * Android Auto and the instrument cluster read the now-playing cover and the queue from the legacy
  * session, which Media3 builds from this player's getters and listener callbacks. The items carry
  * `https://` cover URLs, which those surfaces do not load, so this swaps them for the local
- * [echo.music.iad1tya.utils.AutomotiveArtworkProvider] ones at the session boundary only: the app
+ * [com.aria.music.utils.AutomotiveArtworkProvider] ones at the session boundary only: the app
  * UI keeps using the ExoPlayer directly and is unaffected.
  *
  * It also gives the queue a title when the app has not set one, so Auto shows the queue with a

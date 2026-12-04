@@ -4,7 +4,7 @@
   ExperimentalMaterial3Api::class,
 )
 
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
@@ -69,15 +69,15 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.DarkModeKey
-import echo.music.iad1tya.constants.IsMonochromeThemeKey
-import echo.music.iad1tya.constants.PureBlackKey
-import echo.music.iad1tya.constants.PureBlackMiniPlayerKey
-import echo.music.iad1tya.constants.SelectedThemeColorKey
-import echo.music.iad1tya.ui.theme.DefaultThemeColor
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.R
+import com.aria.music.constants.DarkModeKey
+import com.aria.music.constants.IsMonochromeThemeKey
+import com.aria.music.constants.PureBlackKey
+import com.aria.music.constants.PureBlackMiniPlayerKey
+import com.aria.music.constants.SelectedThemeColorKey
+import com.aria.music.ui.theme.DefaultThemeColor
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.utils.rememberPreference
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable

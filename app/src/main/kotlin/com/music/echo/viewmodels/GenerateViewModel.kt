@@ -1,13 +1,13 @@
-package echo.music.iad1tya.viewmodels
+package com.aria.music.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import echo.music.iad1tya.db.daos.RecommendationExclusionDao
-import echo.music.iad1tya.db.daos.SongPlayStatsDao
-import echo.music.iad1tya.generate.GenerationState
-import echo.music.iad1tya.generate.GenerationStatus
-import echo.music.iad1tya.generate.LocalTasteEngine
+import com.aria.music.db.daos.RecommendationExclusionDao
+import com.aria.music.db.daos.SongPlayStatsDao
+import com.aria.music.generate.GenerationState
+import com.aria.music.generate.GenerationStatus
+import com.aria.music.generate.LocalTasteEngine
 import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.lansync
+package com.aria.music.lansync
 
 import android.content.Context
 import android.net.nsd.NsdManager
@@ -10,26 +10,26 @@ import androidx.core.content.edit
 import androidx.datastore.preferences.core.edit
 import androidx.media3.common.Player
 import com.music.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_PODCAST_EPISODE
-import echo.music.iad1tya.constants.AccountChannelHandleKey
-import echo.music.iad1tya.constants.AccountEmailKey
-import echo.music.iad1tya.constants.AccountNameKey
-import echo.music.iad1tya.constants.InnerTubeCookieKey
-import echo.music.iad1tya.constants.SpotifyAccessTokenKey
-import echo.music.iad1tya.constants.SpotifySpDcKey
-import echo.music.iad1tya.constants.SpotifySpKeyKey
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.entities.PlaylistEntity
-import echo.music.iad1tya.db.entities.PlaylistSongMap
-import echo.music.iad1tya.db.entities.SongEntity
-import echo.music.iad1tya.extensions.metadata
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.playback.PlayerConnection
-import echo.music.iad1tya.playback.queues.ListQueue
-import echo.music.iad1tya.spotify.Spotify
-import echo.music.iad1tya.spotify.SpotifyAuth
-import echo.music.iad1tya.utils.PodcastProgress
-import echo.music.iad1tya.utils.dataStore
+import com.aria.music.constants.AccountChannelHandleKey
+import com.aria.music.constants.AccountEmailKey
+import com.aria.music.constants.AccountNameKey
+import com.aria.music.constants.InnerTubeCookieKey
+import com.aria.music.constants.SpotifyAccessTokenKey
+import com.aria.music.constants.SpotifySpDcKey
+import com.aria.music.constants.SpotifySpKeyKey
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.entities.PlaylistEntity
+import com.aria.music.db.entities.PlaylistSongMap
+import com.aria.music.db.entities.SongEntity
+import com.aria.music.extensions.metadata
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.models.MediaMetadata
+import com.aria.music.playback.PlayerConnection
+import com.aria.music.playback.queues.ListQueue
+import com.aria.music.spotify.Spotify
+import com.aria.music.spotify.SpotifyAuth
+import com.aria.music.utils.PodcastProgress
+import com.aria.music.utils.dataStore
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.ByteArrayOutputStream
@@ -117,8 +117,8 @@ data class LanPeerState(
 
 /**
  * Zero-server-cost LAN sync manager using Android NsdManager (_echomusic._tcp.) and an embedded
- * lightweight HTTP/1.1 JSON server for playback handoff, Echo Connect remote control, and podcast
- * progress synchronization with Echo Music Desktop.
+ * lightweight HTTP/1.1 JSON server for playback handoff, Aria Connect remote control, and podcast
+ * progress synchronization with Aria Desktop.
  */
 class LanSyncManager private constructor(private val appContext: Context) {
 
@@ -355,7 +355,7 @@ class LanSyncManager private constructor(private val appContext: Context) {
     try {
       val wifi = appContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager
       multicastLock =
-        wifi?.createMulticastLock("EchoMusicLanSync")?.apply {
+        wifi?.createMulticastLock("AriaMusicLanSync")?.apply {
           setReferenceCounted(false)
           acquire()
         }
@@ -437,7 +437,7 @@ class LanSyncManager private constructor(private val appContext: Context) {
     nsdManager = nsd
     val info =
       NsdServiceInfo().apply {
-        serviceName = "EchoMusic-${deviceId.take(8)}"
+        serviceName = "AriaMusic-${deviceId.take(8)}"
         serviceType = SERVICE_TYPE
         setPort(port)
         setAttribute("id", deviceId)
@@ -875,7 +875,7 @@ class LanSyncManager private constructor(private val appContext: Context) {
                 peerMap[id]
                   ?: LanPeer(
                     id = id,
-                    name = obj.optString("deviceName").ifBlank { "Echo Desktop" },
+                    name = obj.optString("deviceName").ifBlank { "Aria Desktop" },
                     platform = obj.optString("platform", "desktop"),
                     host =
                       obj.optString("host").ifBlank {
@@ -1057,7 +1057,7 @@ class LanSyncManager private constructor(private val appContext: Context) {
       val safeIndex = index.coerceIn(0, mediaItems.lastIndex)
       conn.playQueue(
         ListQueue(
-          title = source?.takeIf { it.isNotBlank() } ?: "Echo Connect",
+          title = source?.takeIf { it.isNotBlank() } ?: "Aria Connect",
           items = mediaItems,
           startIndex = safeIndex,
           position = positionMs.coerceAtLeast(0L),

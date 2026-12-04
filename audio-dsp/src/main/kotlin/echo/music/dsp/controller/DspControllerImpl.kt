@@ -1,12 +1,12 @@
-package echo.music.dsp.controller
+package com.aria.dsp.controller
 
 import androidx.annotation.OptIn
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.util.UnstableApi
-import echo.music.dsp.audio.AutomixDuckAudioProcessor
-import echo.music.dsp.audio.CustomEqualizerAudioProcessor
-import echo.music.dsp.audio.StereoWidenerAudioProcessor
-import echo.music.dsp.core.models.SavedEQProfile
+import com.aria.dsp.audio.AutomixDuckAudioProcessor
+import com.aria.dsp.audio.CustomEqualizerAudioProcessor
+import com.aria.dsp.audio.StereoWidenerAudioProcessor
+import com.aria.dsp.core.models.SavedEQProfile
 import java.util.concurrent.CopyOnWriteArrayList
 import javax.inject.Inject
 import javax.inject.Singleton

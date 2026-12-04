@@ -1,4 +1,4 @@
-package com.music.echo.unison.models
+package com.aria.app.unison.models
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

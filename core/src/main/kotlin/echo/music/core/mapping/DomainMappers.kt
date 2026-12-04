@@ -1,13 +1,13 @@
-package echo.music.core.mapping
+package com.aria.core.mapping
 
-import echo.music.domain.models.AlbumRef
-import echo.music.domain.models.ArtistRef
-import echo.music.domain.models.Playlist as DomainPlaylist
-import echo.music.domain.models.Song as DomainSong
-import echo.music.iad1tya.db.entities.Playlist as DbPlaylist
-import echo.music.iad1tya.db.entities.PlaylistEntity
-import echo.music.iad1tya.db.entities.Song as DbSong
-import echo.music.iad1tya.db.entities.SongEntity
+import com.aria.domain.models.AlbumRef
+import com.aria.domain.models.ArtistRef
+import com.aria.domain.models.Playlist as DomainPlaylist
+import com.aria.domain.models.Song as DomainSong
+import com.aria.music.db.entities.Playlist as DbPlaylist
+import com.aria.music.db.entities.PlaylistEntity
+import com.aria.music.db.entities.Song as DbSong
+import com.aria.music.db.entities.SongEntity
 
 fun DbSong.toDomain(): DomainSong {
   return DomainSong(

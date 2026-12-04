@@ -1,4 +1,4 @@
-package echo.music.iad1tya.viewmodels
+package com.aria.music.viewmodels
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -6,10 +6,10 @@ import androidx.lifecycle.viewModelScope
 import com.music.innertube.YouTube
 import com.music.innertube.models.AlbumItem
 import dagger.hilt.android.lifecycle.HiltViewModel
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.utils.AppleMusicAboutAlbum
-import echo.music.iad1tya.utils.Wikipedia
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.db.MusicDatabase
+import com.aria.music.utils.AppleMusicAboutAlbum
+import com.aria.music.utils.Wikipedia
+import com.aria.music.utils.reportException
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

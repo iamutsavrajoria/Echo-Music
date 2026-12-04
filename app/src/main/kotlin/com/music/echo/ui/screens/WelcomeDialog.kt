@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens
+package com.aria.music.ui.screens
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -30,8 +30,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil3.compose.AsyncImage
-import echo.music.iad1tya.BuildConfig
-import echo.music.iad1tya.R
+import com.aria.music.BuildConfig
+import com.aria.music.R
 
 @Composable
 fun WelcomeDialog(onDismissRequest: () -> Unit) {
@@ -57,85 +57,12 @@ fun WelcomeDialog(onDismissRequest: () -> Unit) {
         // Main Header
         WelcomeAppCard()
 
-        WelcomeSectionCard(title = "Follow Developer") {
-          WelcomeActionRow(
-            icon = painterResource(R.drawable.ic_instagram_new),
-            title = "Instagram",
-            subtitle = "@iad1tya",
-            onClick = { uriHandler.openUri("https://instagram.com/iad1tya") },
-          )
-          WelcomeDivider()
-          WelcomeActionRow(
-            icon = painterResource(R.drawable.ic_x_new),
-            title = "X (Twitter)",
-            subtitle = "@xad1tya",
-            onClick = { uriHandler.openUri("https://x.com/xad1tya") },
-          )
-          WelcomeDivider()
-          WelcomeActionRow(
-            icon = painterResource(R.drawable.github),
-            title = "GitHub",
-            subtitle = "iad1tya",
-            onClick = { uriHandler.openUri("https://github.com/iad1tya") },
-          )
-        }
-
-        WelcomeSectionCard(title = "Support Echo") {
-          WelcomeActionRow(
-            icon = painterResource(R.drawable.coffee),
-            title = "Buy Me a Coffee",
-            subtitle = "buymeacoffee.com/iad1tya",
-            onClick = { uriHandler.openUri("https://buymeacoffee.com/iad1tya") },
-          )
-          WelcomeDivider()
-          WelcomeActionRow(
-            icon = painterResource(R.drawable.ic_patreon_new),
-            title = "Patreon",
-            subtitle = "patreon.com/cw/iad1tya",
-            onClick = { uriHandler.openUri("https://www.patreon.com/cw/iad1tya") },
-          )
-          WelcomeDivider()
-          WelcomeActionRow(
-            icon = painterResource(R.drawable.upi_new),
-            title = "UPI",
-            subtitle = "iad1tya@upi",
-            onClick = {
-              uriHandler.openUri(
-                "https://intradeus.github.io/http-protocol-redirector/?r=upi://pay?pa=iad1tya@upi&pn=Aditya%20Yadav&am=&tn=Thank%20You%20so%20much%20for%20this%20support",
-              )
-            },
-          )
-        }
-
-        WelcomeSectionCard(title = "Community") {
-          WelcomeActionRow(
-            icon = painterResource(R.drawable.ic_discord_new),
-            title = "Discord",
-            subtitle = "discord.gg/Xt5hgsJJuA",
-            onClick = { uriHandler.openUri("https://discord.gg/Xt5hgsJJuA") },
-          )
-        }
-
-        Spacer(modifier = Modifier.height(4.dp))
-
-        Button(
-          onClick = { uriHandler.openUri("https://github.com/EchoMusicApp/Echo-Music") },
-          modifier = Modifier.fillMaxWidth().height(50.dp),
-          shape = RoundedCornerShape(16.dp),
-          colors =
-            ButtonDefaults.buttonColors(
-              containerColor = MaterialTheme.colorScheme.surfaceVariant,
-              contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            ),
-        ) {
-          Icon(
-            painter = painterResource(id = R.drawable.star),
-            contentDescription = null,
-            modifier = Modifier.size(20.dp),
-          )
-          Spacer(modifier = Modifier.width(8.dp))
-          Text("Star the Repo", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-        }
+        Text(
+          text = "Welcome to Aria. Connect Spotify in Settings to get Spotify-style recommendations on your Home.",
+          style = MaterialTheme.typography.bodyMedium,
+          color = MaterialTheme.colorScheme.onSurfaceVariant,
+          modifier = Modifier.padding(horizontal = 6.dp),
+        )
 
         Button(
           onClick = onDismissRequest,
@@ -181,7 +108,7 @@ private fun WelcomeAppCard() {
       )
       Spacer(Modifier.height(4.dp))
       Text(
-        text = "Echo Music",
+        text = "Aria",
         style = MaterialTheme.typography.titleLarge,
         fontWeight = FontWeight.Bold,
         color = MaterialTheme.colorScheme.onSurface,

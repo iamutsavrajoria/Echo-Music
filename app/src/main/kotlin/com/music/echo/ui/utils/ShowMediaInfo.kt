@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.utils
+package com.aria.music.ui.utils
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -46,14 +46,14 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.music.innertube.YouTube
 import com.music.innertube.models.MediaInfo
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.db.entities.FormatEntity
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.ui.component.LocalBottomSheetPageState
-import echo.music.iad1tya.ui.component.shimmer.ShimmerHost
-import echo.music.iad1tya.ui.component.shimmer.TextPlaceholder
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.db.entities.FormatEntity
+import com.aria.music.db.entities.Song
+import com.aria.music.ui.component.LocalBottomSheetPageState
+import com.aria.music.ui.component.shimmer.ShimmerHost
+import com.aria.music.ui.component.shimmer.TextPlaceholder
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

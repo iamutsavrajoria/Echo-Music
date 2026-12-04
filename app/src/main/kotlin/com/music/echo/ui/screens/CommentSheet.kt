@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens
+package com.aria.music.ui.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -56,7 +56,7 @@ import coil3.compose.AsyncImage
 import com.music.innertube.YouTube
 import com.music.innertube.models.comment.CommentRenderer
 import com.music.innertube.models.comment.CommentThreadRenderer
-import echo.music.iad1tya.R
+import com.aria.music.R
 import kotlinx.coroutines.launch
 
 @OptIn(

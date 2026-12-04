@@ -1,4 +1,4 @@
-package echo.music.iad1tya.utils
+package com.aria.music.utils
 
 import com.music.innertube.models.Album
 import com.music.innertube.models.Artist
@@ -6,7 +6,7 @@ import com.music.innertube.models.SongItem
 import com.music.innertube.models.filterBlockedArtists
 import com.music.innertube.models.filterExplicit
 import com.music.innertube.models.filterVideoSongs
-import echo.music.iad1tya.db.entities.Song
+import com.aria.music.db.entities.Song
 
 fun Song.toCarouselSong() =
   SongItem(

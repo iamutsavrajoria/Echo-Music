@@ -1,8 +1,8 @@
-package echo.music.iad1tya.playback
+package com.aria.music.playback
 
-import echo.music.iad1tya.db.entities.LyricsEntity
-import echo.music.iad1tya.lyrics.LyricsEntry
-import echo.music.iad1tya.lyrics.LyricsUtils
+import com.aria.music.db.entities.LyricsEntity
+import com.aria.music.lyrics.LyricsEntry
+import com.aria.music.lyrics.LyricsUtils
 import java.util.Locale
 import kotlin.math.max
 import kotlin.math.roundToLong

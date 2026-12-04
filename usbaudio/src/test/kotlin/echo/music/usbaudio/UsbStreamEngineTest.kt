@@ -1,4 +1,4 @@
-package echo.music.usbaudio
+package com.aria.usbaudio
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

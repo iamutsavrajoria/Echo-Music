@@ -1,4 +1,4 @@
-package echo.music.iad1tya.playback.audio.bluetooth
+package com.aria.music.playback.audio.bluetooth
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

@@ -1,9 +1,9 @@
-package echo.music.iad1tya.viewmodels
+package com.aria.music.viewmodels
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.music.echo.spotify.LoadSpotifyRecommendationsUseCase
+import com.aria.app.spotify.LoadSpotifyRecommendationsUseCase
 import com.music.innertube.YouTube
 import com.music.innertube.models.AlbumItem
 import com.music.innertube.models.Artist
@@ -21,36 +21,36 @@ import com.music.innertube.pages.HomePage
 import com.music.innertube.utils.completed
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.BlockedArtistsKey
-import echo.music.iad1tya.constants.DislikedSongsKey
-import echo.music.iad1tya.constants.HideExplicitKey
-import echo.music.iad1tya.constants.HideVideoSongsKey
-import echo.music.iad1tya.constants.HideYoutubeShortsKey
-import echo.music.iad1tya.constants.InnerTubeCookieKey
-import echo.music.iad1tya.constants.QuickPicks
-import echo.music.iad1tya.constants.QuickPicksKey
-import echo.music.iad1tya.constants.RecommendationSource
-import echo.music.iad1tya.constants.RecommendationSourceKey
-import echo.music.iad1tya.constants.ShowHomeCommunityKey
-import echo.music.iad1tya.constants.ShowHomeHeroCarouselKey
-import echo.music.iad1tya.constants.SongSortType
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.entities.Album
-import echo.music.iad1tya.db.entities.LocalItem
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.db.entities.SpeedDialItem
-import echo.music.iad1tya.extensions.filterVideoSongs
-import echo.music.iad1tya.extensions.toEnum
-import echo.music.iad1tya.models.SimilarRecommendation
-import echo.music.iad1tya.utils.PodcastProgress
-import echo.music.iad1tya.utils.SyncUtils
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.filterQuickPickSongs
-import echo.music.iad1tya.utils.get
-import echo.music.iad1tya.utils.reportException
-import echo.music.iad1tya.utils.selectHeroCarouselSongs
-import echo.music.iad1tya.utils.toCarouselSong
+import com.aria.music.R
+import com.aria.music.constants.BlockedArtistsKey
+import com.aria.music.constants.DislikedSongsKey
+import com.aria.music.constants.HideExplicitKey
+import com.aria.music.constants.HideVideoSongsKey
+import com.aria.music.constants.HideYoutubeShortsKey
+import com.aria.music.constants.InnerTubeCookieKey
+import com.aria.music.constants.QuickPicks
+import com.aria.music.constants.QuickPicksKey
+import com.aria.music.constants.RecommendationSource
+import com.aria.music.constants.RecommendationSourceKey
+import com.aria.music.constants.ShowHomeCommunityKey
+import com.aria.music.constants.ShowHomeHeroCarouselKey
+import com.aria.music.constants.SongSortType
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.entities.Album
+import com.aria.music.db.entities.LocalItem
+import com.aria.music.db.entities.Song
+import com.aria.music.db.entities.SpeedDialItem
+import com.aria.music.extensions.filterVideoSongs
+import com.aria.music.extensions.toEnum
+import com.aria.music.models.SimilarRecommendation
+import com.aria.music.utils.PodcastProgress
+import com.aria.music.utils.SyncUtils
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.filterQuickPickSongs
+import com.aria.music.utils.get
+import com.aria.music.utils.reportException
+import com.aria.music.utils.selectHeroCarouselSongs
+import com.aria.music.utils.toCarouselSong
 import javax.inject.Inject
 import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
@@ -196,7 +196,7 @@ constructor(
   val aiRecommendedPlaylist =
     database
       .playlistsByNameAsc()
-      .map { playlists -> playlists.find { it.playlist.name == "From your taste by Echo Music" } }
+      .map { playlists -> playlists.find { it.playlist.name == "From your taste by Aria" } }
       .flatMapLatest { playlist ->
         if (playlist != null && playlist.songCount > 0) {
           database.playlistSongs(playlist.playlist.id).map { playlistSongs ->
@@ -352,7 +352,7 @@ constructor(
   private fun isListenAgain(section: com.music.innertube.pages.HomePage.Section): Boolean {
     val label = section.label?.trim().orEmpty()
     if (label.isEmpty()) return false
-    val name = context.dataStore.get(echo.music.iad1tya.constants.AccountNameKey, "").trim()
+    val name = context.dataStore.get(com.aria.music.constants.AccountNameKey, "").trim()
     return name.isNotEmpty() && label.equals(name, ignoreCase = true)
   }
 

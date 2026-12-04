@@ -1,4 +1,4 @@
-package com.music.echo.cloud
+package com.aria.app.cloud
 
 enum class NavidromeAuthMethod {
   TOKEN,

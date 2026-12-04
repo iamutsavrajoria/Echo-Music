@@ -1,4 +1,4 @@
-package echo.music.iad1tya.playback
+package com.aria.music.playback
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -17,14 +17,14 @@ import androidx.documentfile.provider.DocumentFile
 import com.arthenica.ffmpegkit.FFmpegKit
 import com.arthenica.ffmpegkit.ReturnCode
 import com.music.innertube.YouTube
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.AudioQuality
-import echo.music.iad1tya.constants.ExportProgressKey
-import echo.music.iad1tya.constants.ExportedSongIdsKey
-import echo.music.iad1tya.constants.ExportingSongIdsKey
-import echo.music.iad1tya.utils.YTPlayerUtils
-import echo.music.iad1tya.utils.YTPlayerUtils.PlaybackData
-import echo.music.iad1tya.utils.dataStore
+import com.aria.music.R
+import com.aria.music.constants.AudioQuality
+import com.aria.music.constants.ExportProgressKey
+import com.aria.music.constants.ExportedSongIdsKey
+import com.aria.music.constants.ExportingSongIdsKey
+import com.aria.music.utils.YTPlayerUtils
+import com.aria.music.utils.YTPlayerUtils.PlaybackData
+import com.aria.music.utils.dataStore
 import java.io.File
 import java.io.OutputStream
 import java.nio.file.Files
@@ -433,7 +433,7 @@ class AudioExportService : Service() {
   companion object {
     private const val CHANNEL_ID = "music_export"
     private const val NOTIFICATION_ID = 889
-    private const val ACTION_CANCEL_ALL = "echo.music.iad1tya.CANCEL_EXPORTS"
+    private const val ACTION_CANCEL_ALL = "com.aria.music.CANCEL_EXPORTS"
     private const val EXTRA_SONG_ID = "extra_song_id"
     private const val EXTRA_SONG_TITLE = "extra_song_title"
     private const val EXTRA_SONG_ARTIST = "extra_song_artist"

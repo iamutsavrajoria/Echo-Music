@@ -1,9 +1,9 @@
-package echo.music.iad1tya.playback.queues
+package com.aria.music.playback.queues
 
 import androidx.media3.common.MediaItem
 import com.music.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_PODCAST_EPISODE
-import echo.music.iad1tya.extensions.metadata
-import echo.music.iad1tya.models.MediaMetadata
+import com.aria.music.extensions.metadata
+import com.aria.music.models.MediaMetadata
 
 interface Queue {
   val preloadItem: MediaMetadata?

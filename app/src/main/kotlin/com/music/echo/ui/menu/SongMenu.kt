@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.menu
+package com.aria.music.ui.menu
 
 import android.content.Intent
 import android.content.res.Configuration
@@ -59,41 +59,41 @@ import androidx.media3.exoplayer.offline.DownloadService
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.music.innertube.YouTube
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalDownloadUtil
-import echo.music.iad1tya.LocalListenTogetherManager
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.LocalSyncUtils
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.EnableExportAsMp3Key
-import echo.music.iad1tya.constants.ExportDirectoryUriKey
-import echo.music.iad1tya.constants.ExportedSongIdsKey
-import echo.music.iad1tya.constants.ExportingSongIdsKey
-import echo.music.iad1tya.constants.ListItemHeight
-import echo.music.iad1tya.constants.ListThumbnailSize
-import echo.music.iad1tya.db.entities.ArtistEntity
-import echo.music.iad1tya.db.entities.Event
-import echo.music.iad1tya.db.entities.PlaylistSong
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.db.entities.SpeedDialItem
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.generate.trackKeyOf
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.playback.ExoDownloadService
-import echo.music.iad1tya.playback.queues.YouTubeQueue
-import echo.music.iad1tya.ui.component.HeartBurstIcon
-import echo.music.iad1tya.ui.component.ListDialog
-import echo.music.iad1tya.ui.component.LocalBottomSheetPageState
-import echo.music.iad1tya.ui.component.Material3MenuGroup
-import echo.music.iad1tya.ui.component.Material3MenuItemData
-import echo.music.iad1tya.ui.component.NewAction
-import echo.music.iad1tya.ui.component.NewActionGrid
-import echo.music.iad1tya.ui.component.SongListItem
-import echo.music.iad1tya.ui.component.TextFieldDialog
-import echo.music.iad1tya.ui.utils.ShowMediaInfo
-import echo.music.iad1tya.utils.rememberPreference
-import echo.music.iad1tya.utils.shareLocalAudio
-import echo.music.iad1tya.viewmodels.CachePlaylistViewModel
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalDownloadUtil
+import com.aria.music.LocalListenTogetherManager
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.LocalSyncUtils
+import com.aria.music.R
+import com.aria.music.constants.EnableExportAsMp3Key
+import com.aria.music.constants.ExportDirectoryUriKey
+import com.aria.music.constants.ExportedSongIdsKey
+import com.aria.music.constants.ExportingSongIdsKey
+import com.aria.music.constants.ListItemHeight
+import com.aria.music.constants.ListThumbnailSize
+import com.aria.music.db.entities.ArtistEntity
+import com.aria.music.db.entities.Event
+import com.aria.music.db.entities.PlaylistSong
+import com.aria.music.db.entities.Song
+import com.aria.music.db.entities.SpeedDialItem
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.generate.trackKeyOf
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.playback.ExoDownloadService
+import com.aria.music.playback.queues.YouTubeQueue
+import com.aria.music.ui.component.HeartBurstIcon
+import com.aria.music.ui.component.ListDialog
+import com.aria.music.ui.component.LocalBottomSheetPageState
+import com.aria.music.ui.component.Material3MenuGroup
+import com.aria.music.ui.component.Material3MenuItemData
+import com.aria.music.ui.component.NewAction
+import com.aria.music.ui.component.NewActionGrid
+import com.aria.music.ui.component.SongListItem
+import com.aria.music.ui.component.TextFieldDialog
+import com.aria.music.ui.utils.ShowMediaInfo
+import com.aria.music.utils.rememberPreference
+import com.aria.music.utils.shareLocalAudio
+import com.aria.music.viewmodels.CachePlaylistViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -125,7 +125,7 @@ fun SongMenu(
   val (exportingSongIds) = rememberPreference(key = ExportingSongIdsKey, defaultValue = "")
   val (exportedSongIds) = rememberPreference(key = ExportedSongIdsKey, defaultValue = "")
   val (exportProgressRaw) =
-    rememberPreference(key = echo.music.iad1tya.constants.ExportProgressKey, defaultValue = "")
+    rememberPreference(key = com.aria.music.constants.ExportProgressKey, defaultValue = "")
 
   val isExporting =
     remember(exportingSongIds, song.id) { exportingSongIds.split(",").contains(song.id) }
@@ -162,7 +162,7 @@ fun SongMenu(
               onDismiss()
             } else {
               onDismiss()
-              echo.music.iad1tya.playback.AudioExportService.start(
+              com.aria.music.playback.AudioExportService.start(
                 context = context,
                 songId = song.id,
                 songTitle = song.song.title,
@@ -308,7 +308,7 @@ fun SongMenu(
 
   var showSelectArtistDialog by rememberSaveable { mutableStateOf(false) }
 
-  val ringtoneViewModel = echo.music.iad1tya.LocalRingtoneViewModel.current
+  val ringtoneViewModel = com.aria.music.LocalRingtoneViewModel.current
 
   if (showSelectArtistDialog) {
     ListDialog(
@@ -440,7 +440,7 @@ fun SongMenu(
                     Intent().apply {
                       action = Intent.ACTION_SEND
                       type = "text/plain"
-                      putExtra(Intent.EXTRA_TEXT, "https://share.echomusic.fun/watch?v=${song.id}")
+                      putExtra(Intent.EXTRA_TEXT, "https://music.youtube.com/watch?v=${song.id}")
                     }
                   context.startActivity(Intent.createChooser(intent, null))
                 }
@@ -483,7 +483,7 @@ fun SongMenu(
                   val durationMs =
                     if (song.song.duration > 0) song.song.duration.toLong() * 1000 else 180000L
                   val trackInfo =
-                    echo.music.iad1tya.listentogether.TrackInfo(
+                    com.aria.music.listentogether.TrackInfo(
                       id = song.id,
                       title = song.song.title,
                       artist = orderedArtists.joinToString(", ") { it.name },
@@ -679,7 +679,7 @@ fun SongMenu(
                       database.recommendationExclusionDao.delete(trackKey)
                     } else {
                       database.recommendationExclusionDao.upsert(
-                        echo.music.iad1tya.db.entities.RecommendationExclusionEntity(
+                        com.aria.music.db.entities.RecommendationExclusionEntity(
                           trackKey = trackKey,
                           excludedAtMillis = System.currentTimeMillis(),
                           trackName = song.song.title,
@@ -895,7 +895,7 @@ fun SongMenu(
                         onDismiss()
                       } else {
                         onDismiss()
-                        echo.music.iad1tya.playback.AudioExportService.start(
+                        com.aria.music.playback.AudioExportService.start(
                           context = context,
                           songId = song.id,
                           songTitle = song.song.title,
@@ -1007,15 +1007,15 @@ fun SongMenu(
                     cacheViewModel.removeSongFromCache(song.id)
                     androidx.media3.exoplayer.offline.DownloadService.sendRemoveDownload(
                       context,
-                      echo.music.iad1tya.playback.ExoDownloadService::class.java,
+                      com.aria.music.playback.ExoDownloadService::class.java,
                       song.id,
                       false,
                     )
                     val intent =
                       android.content
-                        .Intent(context, echo.music.iad1tya.playback.MusicService::class.java)
+                        .Intent(context, com.aria.music.playback.MusicService::class.java)
                         .apply {
-                          action = "echo.music.iad1tya.ACTION_CLEAR_SONG_CACHE"
+                          action = "com.aria.music.ACTION_CLEAR_SONG_CACHE"
                           putExtra("songId", song.id)
                         }
                     context.startService(intent)

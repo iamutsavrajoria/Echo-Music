@@ -1,4 +1,4 @@
-package echo.music.iad1tya.utils
+package com.aria.music.utils
 
 import java.net.URI
 import java.net.URLDecoder

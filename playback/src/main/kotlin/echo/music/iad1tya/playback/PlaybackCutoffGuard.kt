@@ -1,4 +1,4 @@
-package echo.music.iad1tya.playback
+package com.aria.music.playback
 
 sealed interface CutoffDecision {
   data object AllowEnd : CutoffDecision

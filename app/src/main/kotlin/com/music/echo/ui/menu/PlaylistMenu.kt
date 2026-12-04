@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.menu
+package com.aria.music.ui.menu
 
 import android.content.Intent
 import android.content.res.Configuration
@@ -46,33 +46,33 @@ import androidx.media3.exoplayer.offline.DownloadRequest
 import androidx.media3.exoplayer.offline.DownloadService
 import com.music.innertube.YouTube
 import com.music.innertube.utils.parseCookieString
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalDownloadUtil
-import echo.music.iad1tya.LocalListenTogetherManager
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.EnableExportAsMp3Key
-import echo.music.iad1tya.constants.ExportDirectoryUriKey
-import echo.music.iad1tya.constants.ExportedSongIdsKey
-import echo.music.iad1tya.constants.ExportingSongIdsKey
-import echo.music.iad1tya.constants.InnerTubeCookieKey
-import echo.music.iad1tya.db.entities.Playlist
-import echo.music.iad1tya.db.entities.PlaylistSong
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.db.entities.SpeedDialItem
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.playback.AudioExportService
-import echo.music.iad1tya.playback.ExoDownloadService
-import echo.music.iad1tya.playback.queues.ListQueue
-import echo.music.iad1tya.playback.queues.YouTubeQueue
-import echo.music.iad1tya.ui.component.DefaultDialog
-import echo.music.iad1tya.ui.component.Material3MenuGroup
-import echo.music.iad1tya.ui.component.Material3MenuItemData
-import echo.music.iad1tya.ui.component.NewAction
-import echo.music.iad1tya.ui.component.NewActionGrid
-import echo.music.iad1tya.ui.component.PlaylistListItem
-import echo.music.iad1tya.ui.component.TextFieldDialog
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalDownloadUtil
+import com.aria.music.LocalListenTogetherManager
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.EnableExportAsMp3Key
+import com.aria.music.constants.ExportDirectoryUriKey
+import com.aria.music.constants.ExportedSongIdsKey
+import com.aria.music.constants.ExportingSongIdsKey
+import com.aria.music.constants.InnerTubeCookieKey
+import com.aria.music.db.entities.Playlist
+import com.aria.music.db.entities.PlaylistSong
+import com.aria.music.db.entities.Song
+import com.aria.music.db.entities.SpeedDialItem
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.playback.AudioExportService
+import com.aria.music.playback.ExoDownloadService
+import com.aria.music.playback.queues.ListQueue
+import com.aria.music.playback.queues.YouTubeQueue
+import com.aria.music.ui.component.DefaultDialog
+import com.aria.music.ui.component.Material3MenuGroup
+import com.aria.music.ui.component.Material3MenuItemData
+import com.aria.music.ui.component.NewAction
+import com.aria.music.ui.component.NewActionGrid
+import com.aria.music.ui.component.PlaylistListItem
+import com.aria.music.ui.component.TextFieldDialog
+import com.aria.music.utils.rememberPreference
 import java.time.LocalDateTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -407,7 +407,7 @@ fun PlaylistMenu(
                     type = "text/plain"
                     putExtra(
                       Intent.EXTRA_TEXT,
-                      "https://share.echomusic.fun/playlist?list=${dbPlaylist?.playlist?.browseId}",
+                      "https://music.youtube.com/playlist?list=${dbPlaylist?.playlist?.browseId}",
                     )
                   }
                 context.startActivity(Intent.createChooser(intent, null))

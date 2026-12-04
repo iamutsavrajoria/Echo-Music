@@ -1,9 +1,9 @@
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import echo.music.iad1tya.BuildConfig
-import echo.music.iad1tya.R
+import com.aria.music.BuildConfig
+import com.aria.music.R
 
 data class SearchableSetting(
   val title: String,
@@ -1948,13 +1948,13 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
     ),
 
     // About Screen - Social & Support Links
-    SearchableSetting("Website", "Visit the Echo Music website", "About", "settings/about"),
-    SearchableSetting("Instagram", "Follow Echo Music on Instagram", "About", "settings/about"),
-    SearchableSetting("X (Twitter)", "Follow Echo Music on X", "About", "settings/about"),
+    SearchableSetting("Website", "Visit the Aria website", "About", "settings/about"),
+    SearchableSetting("Instagram", "Follow Aria on Instagram", "About", "settings/about"),
+    SearchableSetting("X (Twitter)", "Follow Aria on X", "About", "settings/about"),
     SearchableSetting("Buy Me a Coffee", "Support the developer", "About", "settings/about"),
     SearchableSetting("Patreon", "Support the developer on Patreon", "About", "settings/about"),
     SearchableSetting("UPI", "Support the developer via UPI", "About", "settings/about"),
-    SearchableSetting("Discord", "Join the Echo Music community", "About", "settings/about"),
+    SearchableSetting("Discord", "Join the Aria community", "About", "settings/about"),
   ) +
     listOf(
         SearchableSetting(
@@ -2436,7 +2436,7 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
           "settings/appearance/app_icon",
         ),
         SearchableSetting(
-          "Echo Cat Icon",
+          "Aria Cat Icon",
           "Playful cat launcher icon by Alarp_Svc",
           "Appearance",
           "settings/appearance/app_icon",
@@ -2621,7 +2621,7 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
           "settings/listening_summary",
         ),
         SearchableSetting(
-          "Echo Wrapped",
+          "Aria Wrapped",
           "View your personalized music journey and listening story",
           "Listening Summary",
           "wrapped",

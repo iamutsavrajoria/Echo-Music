@@ -1,7 +1,7 @@
-package echo.music.iad1tya.db.entities
+package com.aria.music.db.entities
 
-import com.music.echo.metadata.cleaner.MetadataCleaner
-import com.music.echo.metadata.models.CleanedMetadata
+import com.aria.app.metadata.cleaner.MetadataCleaner
+import com.aria.app.metadata.models.CleanedMetadata
 
 val SongEntity.cleanedMetadata: CleanedMetadata
   get() = MetadataCleaner.clean(title, "")

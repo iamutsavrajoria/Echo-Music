@@ -1,13 +1,13 @@
-package echo.music.iad1tya.viewmodels
+package com.aria.music.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.localmedia.LocalSongScanConfig
-import echo.music.iad1tya.localmedia.LocalSongScanSummary
-import echo.music.iad1tya.localmedia.LocalSongScanner
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.db.MusicDatabase
+import com.aria.music.localmedia.LocalSongScanConfig
+import com.aria.music.localmedia.LocalSongScanSummary
+import com.aria.music.localmedia.LocalSongScanner
+import com.aria.music.utils.reportException
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

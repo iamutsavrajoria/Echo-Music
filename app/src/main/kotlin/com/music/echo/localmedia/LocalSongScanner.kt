@@ -1,4 +1,4 @@
-package echo.music.iad1tya.localmedia
+package com.aria.music.localmedia
 
 import android.content.ContentUris
 import android.content.Context
@@ -6,16 +6,16 @@ import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.R
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.entities.AlbumArtistMap
-import echo.music.iad1tya.db.entities.AlbumEntity
-import echo.music.iad1tya.db.entities.ArtistEntity
-import echo.music.iad1tya.db.entities.FormatEntity
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.db.entities.SongAlbumMap
-import echo.music.iad1tya.db.entities.SongArtistMap
-import echo.music.iad1tya.db.entities.SongEntity
+import com.aria.music.R
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.entities.AlbumArtistMap
+import com.aria.music.db.entities.AlbumEntity
+import com.aria.music.db.entities.ArtistEntity
+import com.aria.music.db.entities.FormatEntity
+import com.aria.music.db.entities.Song
+import com.aria.music.db.entities.SongAlbumMap
+import com.aria.music.db.entities.SongArtistMap
+import com.aria.music.db.entities.SongEntity
 import java.nio.charset.StandardCharsets
 import java.time.Instant
 import java.time.LocalDateTime

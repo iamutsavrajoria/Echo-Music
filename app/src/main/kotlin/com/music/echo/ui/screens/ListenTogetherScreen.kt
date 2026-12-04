@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens
+package com.aria.music.ui.screens
 
 import android.content.Context
 import android.widget.Toast
@@ -80,23 +80,23 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import echo.music.iad1tya.LocalListenTogetherManager
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.AppBarHeight
-import echo.music.iad1tya.constants.ListenTogetherInTopBarKey
-import echo.music.iad1tya.constants.ListenTogetherUsernameKey
-import echo.music.iad1tya.listentogether.ConnectionState
-import echo.music.iad1tya.listentogether.JoinRequestPayload
-import echo.music.iad1tya.listentogether.ListenTogetherEvent
-import echo.music.iad1tya.listentogether.SuggestionReceivedPayload
-import echo.music.iad1tya.listentogether.UserInfo
-import echo.music.iad1tya.ui.component.DefaultDialog
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalListenTogetherManager
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.constants.AppBarHeight
+import com.aria.music.constants.ListenTogetherInTopBarKey
+import com.aria.music.constants.ListenTogetherUsernameKey
+import com.aria.music.listentogether.ConnectionState
+import com.aria.music.listentogether.JoinRequestPayload
+import com.aria.music.listentogether.ListenTogetherEvent
+import com.aria.music.listentogether.SuggestionReceivedPayload
+import com.aria.music.listentogether.UserInfo
+import com.aria.music.ui.component.DefaultDialog
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.utils.rememberPreference
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)

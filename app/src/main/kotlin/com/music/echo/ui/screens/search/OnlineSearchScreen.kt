@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.search
+package com.aria.music.ui.screens.search
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -55,22 +55,22 @@ import com.music.innertube.models.ArtistItem
 import com.music.innertube.models.PlaylistItem
 import com.music.innertube.models.SongItem
 import com.music.innertube.utils.YouTubeUrlParser
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.SuggestionItemHeight
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.playback.queues.YouTubeQueue
-import echo.music.iad1tya.ui.component.LocalMenuState
-import echo.music.iad1tya.ui.component.YouTubeListItem
-import echo.music.iad1tya.ui.menu.YouTubeAlbumMenu
-import echo.music.iad1tya.ui.menu.YouTubeArtistMenu
-import echo.music.iad1tya.ui.menu.YouTubePlaylistMenu
-import echo.music.iad1tya.ui.menu.YouTubeSongMenu
-import echo.music.iad1tya.utils.getGroupedShape
-import echo.music.iad1tya.utils.listItemShape
-import echo.music.iad1tya.viewmodels.OnlineSearchSuggestionViewModel
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.SuggestionItemHeight
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.playback.queues.YouTubeQueue
+import com.aria.music.ui.component.LocalMenuState
+import com.aria.music.ui.component.YouTubeListItem
+import com.aria.music.ui.menu.YouTubeAlbumMenu
+import com.aria.music.ui.menu.YouTubeArtistMenu
+import com.aria.music.ui.menu.YouTubePlaylistMenu
+import com.aria.music.ui.menu.YouTubeSongMenu
+import com.aria.music.utils.getGroupedShape
+import com.aria.music.utils.listItemShape
+import com.aria.music.viewmodels.OnlineSearchSuggestionViewModel
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.drop
 

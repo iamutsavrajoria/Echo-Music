@@ -1,4 +1,4 @@
-package echo.music.iad1tya.playback.crossfade
+package com.aria.music.playback.crossfade
 
 import kotlin.math.abs
 import org.junit.Assert.assertEquals

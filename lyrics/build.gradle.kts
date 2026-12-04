@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-  namespace = "com.music.echo.lyrics"
+  namespace = "com.aria.app.lyrics"
   compileSdk = 37
   defaultConfig { minSdk = 26 }
   compileOptions {

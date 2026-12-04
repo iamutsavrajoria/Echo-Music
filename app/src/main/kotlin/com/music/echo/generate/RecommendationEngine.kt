@@ -1,13 +1,13 @@
-package echo.music.iad1tya.generate
+package com.aria.music.generate
 
 import com.music.innertube.YouTube
 import com.music.innertube.models.SongItem
 import com.music.innertube.models.WatchEndpoint
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.daos.RecommendationExclusionDao
-import echo.music.iad1tya.db.daos.SongPlayStatsDao
-import echo.music.iad1tya.db.entities.SongPlayStatsEntity
-import echo.music.iad1tya.utils.lastfm.LastFmTasteApi
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.daos.RecommendationExclusionDao
+import com.aria.music.db.daos.SongPlayStatsDao
+import com.aria.music.db.entities.SongPlayStatsEntity
+import com.aria.music.utils.lastfm.LastFmTasteApi
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers

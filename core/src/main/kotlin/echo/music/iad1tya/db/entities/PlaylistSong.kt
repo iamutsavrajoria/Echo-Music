@@ -1,4 +1,4 @@
-package echo.music.iad1tya.db.entities
+package com.aria.music.db.entities
 
 import androidx.room.Embedded
 import androidx.room.Relation

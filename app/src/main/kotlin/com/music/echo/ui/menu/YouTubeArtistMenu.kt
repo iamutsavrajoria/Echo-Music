@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.menu
+package com.aria.music.ui.menu
 
 import android.content.Intent
 import android.content.res.Configuration
@@ -27,18 +27,18 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.music.innertube.models.ArtistItem
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalListenTogetherManager
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.db.entities.ArtistEntity
-import echo.music.iad1tya.db.entities.SpeedDialItem
-import echo.music.iad1tya.playback.queues.YouTubeQueue
-import echo.music.iad1tya.ui.component.Material3MenuGroup
-import echo.music.iad1tya.ui.component.Material3MenuItemData
-import echo.music.iad1tya.ui.component.NewAction
-import echo.music.iad1tya.ui.component.NewActionGrid
-import echo.music.iad1tya.ui.component.YouTubeListItem
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalListenTogetherManager
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.db.entities.ArtistEntity
+import com.aria.music.db.entities.SpeedDialItem
+import com.aria.music.playback.queues.YouTubeQueue
+import com.aria.music.ui.component.Material3MenuGroup
+import com.aria.music.ui.component.Material3MenuItemData
+import com.aria.music.ui.component.NewAction
+import com.aria.music.ui.component.NewActionGrid
+import com.aria.music.ui.component.YouTubeListItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 

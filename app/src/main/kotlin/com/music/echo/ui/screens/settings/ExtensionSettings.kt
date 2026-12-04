@@ -1,4 +1,4 @@
-package com.music.echo.ui.screens.settings
+package com.aria.app.ui.screens.settings
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
@@ -17,16 +17,16 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
-import com.music.echo.extensions.AddonEndpoint
-import com.music.echo.extensions.ExtensionManager
+import com.aria.app.extensions.AddonEndpoint
+import com.aria.app.extensions.ExtensionManager
 import dagger.hilt.android.lifecycle.HiltViewModel
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.PreferExtensionAudioKey
-import echo.music.iad1tya.constants.PreferredAudioAddonIdKey
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.R
+import com.aria.music.constants.PreferExtensionAudioKey
+import com.aria.music.constants.PreferredAudioAddonIdKey
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.utils.rememberPreference
 import java.util.UUID
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -93,14 +93,14 @@ fun ExtensionSettingsScreen(
 
   Column(
     Modifier.windowInsetsPadding(
-        echo.music.iad1tya.LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Horizontal),
+        com.aria.music.LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Horizontal),
       )
       .verticalScroll(scrollState)
       .padding(horizontal = 16.dp),
   ) {
     Spacer(
       Modifier.windowInsetsPadding(
-        echo.music.iad1tya.LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Top),
+        com.aria.music.LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Top),
       ),
     )
     Spacer(Modifier.height(16.dp))
@@ -228,7 +228,7 @@ fun ExtensionSettingsScreen(
                     Icon(
                       painter =
                         androidx.compose.ui.res.painterResource(
-                          echo.music.iad1tya.R.drawable.extension,
+                          com.aria.music.R.drawable.extension,
                         ),
                       contentDescription = null,
                       tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -238,7 +238,7 @@ fun ExtensionSettingsScreen(
                     Icon(
                       painter =
                         androidx.compose.ui.res.painterResource(
-                          echo.music.iad1tya.R.drawable.extension,
+                          com.aria.music.R.drawable.extension,
                         ),
                       contentDescription = null,
                       tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -296,7 +296,7 @@ fun ExtensionSettingsScreen(
       var name by remember { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue("")) }
       var url by remember { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue("")) }
 
-      echo.music.iad1tya.ui.component.TextFieldDialog(
+      com.aria.music.ui.component.TextFieldDialog(
         title = { Text("Add Extension") },
         textFields = listOf("Name" to name, "Server URL" to url),
         onTextFieldsChange = { index, value ->
@@ -319,12 +319,12 @@ fun ExtensionSettingsScreen(
     title = { Text("Extension Sources") },
     navigationIcon = {
       if (navController != null) {
-        echo.music.iad1tya.ui.component.IconButton(
+        com.aria.music.ui.component.IconButton(
           onClick = { navController.navigateUp() },
           onLongClick = navController::backToMain,
         ) {
           Icon(
-            painterResource(echo.music.iad1tya.R.drawable.arrow_back),
+            painterResource(com.aria.music.R.drawable.arrow_back),
             contentDescription = null,
           )
         }

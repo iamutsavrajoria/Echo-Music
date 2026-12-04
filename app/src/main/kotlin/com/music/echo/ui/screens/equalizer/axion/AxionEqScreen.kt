@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.equalizer.axion
+package com.aria.music.ui.screens.equalizer.axion
 
 import androidx.compose.animation.*
 import androidx.compose.foundation.background
@@ -29,10 +29,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import echo.music.dsp.core.models.SavedEQProfile
-import echo.music.iad1tya.R
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
+import com.aria.dsp.core.models.SavedEQProfile
+import com.aria.music.R
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
 import kotlin.math.abs
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 
@@ -48,7 +48,7 @@ fun AxionEqScreen(onBackClick: () -> Unit, viewModel: AxionEqViewModel = hiltVie
       TopAppBar(
         title = { Text(stringResource(R.string.echo_equalizer)) },
         navigationIcon = {
-          echo.music.iad1tya.ui.component.IconButton(onClick = onBackClick, onLongClick = {}) {
+          com.aria.music.ui.component.IconButton(onClick = onBackClick, onLongClick = {}) {
             Icon(
               painter = androidx.compose.ui.res.painterResource(R.drawable.arrow_back),
               contentDescription = null,

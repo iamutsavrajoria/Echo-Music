@@ -1,6 +1,6 @@
-package echo.music.iad1tya.utils.lastfm
+package com.aria.music.utils.lastfm
 
-import echo.music.iad1tya.BuildConfig
+import com.aria.music.BuildConfig
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter

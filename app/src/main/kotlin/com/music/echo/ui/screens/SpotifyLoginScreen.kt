@@ -1,5 +1,5 @@
 /*
- * EchoMusic (2026)
+ * AriaMusic (2026)
  * © Chartreux Westia — github.com/koiverse
  * GPL-3.0 License | Contributors: see git history
  * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
@@ -8,7 +8,7 @@
  * https://github.com/vivizzz007/vivi-music
  */
 
-package echo.music.iad1tya.ui.screens
+package com.aria.music.ui.screens
 
 import android.annotation.SuppressLint
 import android.webkit.CookieManager
@@ -33,11 +33,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.navigation.NavController
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.spotify.SpotifyAuth
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.utils.backToMain
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.spotify.SpotifyAuth
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.utils.backToMain
 
 private const val SPOTIFY_LOGIN_USER_AGENT =
   "Mozilla/5.0 (Linux; Android 14; SM-S921U; Build/UP1A.231005.007) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Mobile Safari/537.36"

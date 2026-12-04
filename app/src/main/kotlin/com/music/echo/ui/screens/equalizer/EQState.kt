@@ -1,6 +1,6 @@
-package echo.music.iad1tya.ui.screens.equalizer
+package com.aria.music.ui.screens.equalizer
 
-import echo.music.dsp.core.models.SavedEQProfile
+import com.aria.dsp.core.models.SavedEQProfile
 
 data class EQState(
   val profiles: List<SavedEQProfile> = emptyList(),

@@ -1,4 +1,4 @@
-package com.music.echo.ui.screens.settings.cloud
+package com.aria.app.ui.screens.settings.cloud
 
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -28,9 +28,9 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
-import com.music.echo.cloud.NavidromePlaylist
-import com.music.echo.cloud.NavidromeRepository
-import echo.music.iad1tya.R
+import com.aria.app.cloud.NavidromePlaylist
+import com.aria.app.cloud.NavidromeRepository
+import com.aria.music.R
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)

@@ -1,15 +1,15 @@
-package echo.music.iad1tya.ui.screens.equalizer.axion
+package com.aria.music.ui.screens.equalizer.axion
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.dsp.controller.DspController
-import echo.music.dsp.core.models.FilterType
-import echo.music.dsp.core.models.ParametricEQBand
-import echo.music.dsp.core.models.SavedEQProfile
-import echo.music.dsp.data.EQProfileRepository
+import com.aria.dsp.controller.DspController
+import com.aria.dsp.core.models.FilterType
+import com.aria.dsp.core.models.ParametricEQBand
+import com.aria.dsp.core.models.SavedEQProfile
+import com.aria.dsp.data.EQProfileRepository
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -150,7 +150,7 @@ constructor(
       val profile =
         SavedEQProfile(
           id = "echo_tuning",
-          name = "Echo Tuning",
+          name = "Aria Tuning",
           deviceModel = "Equalizer",
           bands = bands,
           preamp = 0.0,

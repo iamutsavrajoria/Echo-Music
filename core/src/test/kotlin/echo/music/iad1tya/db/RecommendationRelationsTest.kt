@@ -1,12 +1,12 @@
-package echo.music.iad1tya.db
+package com.aria.music.db
 
 import androidx.room.Room
-import echo.music.iad1tya.db.entities.ArtistEntity
-import echo.music.iad1tya.db.entities.Event
-import echo.music.iad1tya.db.entities.RelatedSongMap
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.db.entities.SongArtistMap
-import echo.music.iad1tya.db.entities.SongEntity
+import com.aria.music.db.entities.ArtistEntity
+import com.aria.music.db.entities.Event
+import com.aria.music.db.entities.RelatedSongMap
+import com.aria.music.db.entities.Song
+import com.aria.music.db.entities.SongArtistMap
+import com.aria.music.db.entities.SongEntity
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneOffset

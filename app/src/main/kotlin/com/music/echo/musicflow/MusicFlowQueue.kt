@@ -1,9 +1,9 @@
-package echo.music.iad1tya.musicflow
+package com.aria.music.musicflow
 
 import androidx.media3.common.MediaItem
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.playback.queues.Queue
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.models.MediaMetadata
+import com.aria.music.playback.queues.Queue
 
 /**
  * Feeds the shared MusicService queue from a [MusicFlowSession]. The service's own load-more

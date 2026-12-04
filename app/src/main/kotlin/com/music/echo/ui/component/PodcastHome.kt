@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.component
+package com.aria.music.ui.component
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,15 +24,15 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.music.innertube.models.SongItem
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.ThumbnailCornerRadius
-import echo.music.iad1tya.db.entities.Playlist
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.playback.queues.ListQueue
-import echo.music.iad1tya.utils.EpisodeProgress
-import echo.music.iad1tya.utils.listItemShape
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.ThumbnailCornerRadius
+import com.aria.music.db.entities.Playlist
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.playback.queues.ListQueue
+import com.aria.music.utils.EpisodeProgress
+import com.aria.music.utils.listItemShape
 
 /**
  * The top of the Podcast chip: followed shows, episodes in progress and the latest episodes of the

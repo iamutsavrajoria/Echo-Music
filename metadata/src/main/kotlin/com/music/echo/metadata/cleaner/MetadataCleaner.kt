@@ -1,7 +1,7 @@
-package com.music.echo.metadata.cleaner
+package com.aria.app.metadata.cleaner
 
-import com.music.echo.metadata.models.CleanedMetadata
-import com.music.echo.metadata.models.VersionInfo
+import com.aria.app.metadata.models.CleanedMetadata
+import com.aria.app.metadata.models.VersionInfo
 
 object MetadataCleaner {
 

@@ -3,19 +3,19 @@
  * Licensed under GPL-3.0 | See git history for contributors
  */
 
-package echo.music.iad1tya.spotify
+package com.aria.music.spotify
 
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.spotify.Spotify
-import echo.music.iad1tya.spotify.models.SpotifyArtist
-import echo.music.iad1tya.spotify.models.SpotifyImage
-import echo.music.iad1tya.spotify.models.SpotifyTrack
+import com.aria.music.db.MusicDatabase
+import com.aria.music.utils.dataStore
+import com.aria.music.spotify.Spotify
+import com.aria.music.spotify.models.SpotifyArtist
+import com.aria.music.spotify.models.SpotifyImage
+import com.aria.music.spotify.models.SpotifyTrack
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -488,7 +488,7 @@ object SpotifyProfileCache {
         // When tracks are completely empty, use local data as the sole source.
         if (database != null) {
             try {
-                // Echo's DAO takes epoch millis.
+                // Aria's DAO takes epoch millis.
                 val fromTimestamp =
                     LocalDateTime.now().minusMonths(3).toInstant(ZoneOffset.UTC).toEpochMilli()
                 val localSongs = database.mostPlayedSongs(fromTimestamp, limit = 100).first()
@@ -501,7 +501,7 @@ object SpotifyProfileCache {
                                 id = song.song.id,
                                 name = song.song.title,
                                 artists = song.artists.map {
-                                    echo.music.iad1tya.spotify.models.SpotifySimpleArtist(
+                                    com.aria.music.spotify.models.SpotifySimpleArtist(
                                         id = it.id,
                                         name = it.name,
                                     )

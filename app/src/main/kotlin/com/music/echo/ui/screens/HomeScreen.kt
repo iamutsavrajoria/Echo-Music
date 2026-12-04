@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens
+package com.aria.music.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -91,7 +91,7 @@ import coil3.compose.AsyncImage
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.crossfade
-import com.music.echo.utils.hapticScrollEdge
+import com.aria.app.utils.hapticScrollEdge
 import com.music.innertube.YouTube
 import com.music.innertube.models.AlbumItem
 import com.music.innertube.models.ArtistItem
@@ -101,71 +101,71 @@ import com.music.innertube.models.WatchEndpoint
 import com.music.innertube.models.YTItem
 import com.music.innertube.utils.completed
 import com.music.innertube.utils.parseCookieString
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.GridItemSize
-import echo.music.iad1tya.constants.GridItemsSizeKey
-import echo.music.iad1tya.constants.GridThumbnailHeight
-import echo.music.iad1tya.constants.InnerTubeCookieKey
-import echo.music.iad1tya.constants.ListItemHeight
-import echo.music.iad1tya.constants.ListThumbnailSize
-import echo.music.iad1tya.constants.RandomizeHomeOrderKey
-import echo.music.iad1tya.constants.ShowHomeCommunityKey
-import echo.music.iad1tya.constants.ShowHomeHeroCarouselKey
-import echo.music.iad1tya.constants.ShowHomeMoodAndGenresKey
-import echo.music.iad1tya.constants.ShowSpeedDialKey
-import echo.music.iad1tya.constants.SmallGridThumbnailHeight
-import echo.music.iad1tya.constants.ThumbnailCornerRadius
-import echo.music.iad1tya.db.entities.Album
-import echo.music.iad1tya.db.entities.Artist
-import echo.music.iad1tya.db.entities.LocalItem
-import echo.music.iad1tya.db.entities.Playlist
-import echo.music.iad1tya.db.entities.PlaylistEntity
-import echo.music.iad1tya.db.entities.PlaylistSongMap
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.playback.queues.ListQueue
-import echo.music.iad1tya.playback.queues.YouTubeQueue
-import echo.music.iad1tya.ui.component.AlbumGridItem
-import echo.music.iad1tya.ui.component.ArtistGridItem
-import echo.music.iad1tya.ui.component.ChipsRow
-import echo.music.iad1tya.ui.component.HomeShortcutTile
-import echo.music.iad1tya.ui.component.LocalBottomSheetPageState
-import echo.music.iad1tya.ui.component.LocalMenuState
-import echo.music.iad1tya.ui.component.NavigationTitle
-import echo.music.iad1tya.ui.component.PlaylistGridItem
-import echo.music.iad1tya.ui.component.SongGridItem
-import echo.music.iad1tya.ui.component.SongListItem
-import echo.music.iad1tya.ui.component.YouTubeGridItem
-import echo.music.iad1tya.ui.component.YouTubeListItem
-import echo.music.iad1tya.ui.component.podcastHome
-import echo.music.iad1tya.ui.component.rememberEpisodesInProgress
-import echo.music.iad1tya.ui.component.shimmer.GridItemPlaceHolder
-import echo.music.iad1tya.ui.component.shimmer.ShimmerHost
-import echo.music.iad1tya.ui.component.shimmer.TextPlaceholder
-import echo.music.iad1tya.ui.menu.AlbumMenu
-import echo.music.iad1tya.ui.menu.ArtistMenu
-import echo.music.iad1tya.ui.menu.SongMenu
-import echo.music.iad1tya.ui.menu.YouTubeAlbumMenu
-import echo.music.iad1tya.ui.menu.YouTubeArtistMenu
-import echo.music.iad1tya.ui.menu.YouTubePlaylistMenu
-import echo.music.iad1tya.ui.menu.YouTubeSongMenu
-import echo.music.iad1tya.ui.utils.SnapLayoutInfoProvider
-import echo.music.iad1tya.ui.utils.resize
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.utils.rememberPreference
-import echo.music.iad1tya.viewmodels.CommunityPlaylistItem
-import echo.music.iad1tya.viewmodels.HomeViewModel
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.GridItemSize
+import com.aria.music.constants.GridItemsSizeKey
+import com.aria.music.constants.GridThumbnailHeight
+import com.aria.music.constants.InnerTubeCookieKey
+import com.aria.music.constants.ListItemHeight
+import com.aria.music.constants.ListThumbnailSize
+import com.aria.music.constants.RandomizeHomeOrderKey
+import com.aria.music.constants.ShowHomeCommunityKey
+import com.aria.music.constants.ShowHomeHeroCarouselKey
+import com.aria.music.constants.ShowHomeMoodAndGenresKey
+import com.aria.music.constants.ShowSpeedDialKey
+import com.aria.music.constants.SmallGridThumbnailHeight
+import com.aria.music.constants.ThumbnailCornerRadius
+import com.aria.music.db.entities.Album
+import com.aria.music.db.entities.Artist
+import com.aria.music.db.entities.LocalItem
+import com.aria.music.db.entities.Playlist
+import com.aria.music.db.entities.PlaylistEntity
+import com.aria.music.db.entities.PlaylistSongMap
+import com.aria.music.db.entities.Song
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.playback.queues.ListQueue
+import com.aria.music.playback.queues.YouTubeQueue
+import com.aria.music.ui.component.AlbumGridItem
+import com.aria.music.ui.component.ArtistGridItem
+import com.aria.music.ui.component.ChipsRow
+import com.aria.music.ui.component.HomeShortcutTile
+import com.aria.music.ui.component.LocalBottomSheetPageState
+import com.aria.music.ui.component.LocalMenuState
+import com.aria.music.ui.component.NavigationTitle
+import com.aria.music.ui.component.PlaylistGridItem
+import com.aria.music.ui.component.SongGridItem
+import com.aria.music.ui.component.SongListItem
+import com.aria.music.ui.component.YouTubeGridItem
+import com.aria.music.ui.component.YouTubeListItem
+import com.aria.music.ui.component.podcastHome
+import com.aria.music.ui.component.rememberEpisodesInProgress
+import com.aria.music.ui.component.shimmer.GridItemPlaceHolder
+import com.aria.music.ui.component.shimmer.ShimmerHost
+import com.aria.music.ui.component.shimmer.TextPlaceholder
+import com.aria.music.ui.menu.AlbumMenu
+import com.aria.music.ui.menu.ArtistMenu
+import com.aria.music.ui.menu.SongMenu
+import com.aria.music.ui.menu.YouTubeAlbumMenu
+import com.aria.music.ui.menu.YouTubeArtistMenu
+import com.aria.music.ui.menu.YouTubePlaylistMenu
+import com.aria.music.ui.menu.YouTubeSongMenu
+import com.aria.music.ui.utils.SnapLayoutInfoProvider
+import com.aria.music.ui.utils.resize
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.utils.rememberPreference
+import com.aria.music.viewmodels.CommunityPlaylistItem
+import com.aria.music.viewmodels.HomeViewModel
 import android.net.Uri
-import echo.music.iad1tya.ui.component.SpotifyConnectCard
-import echo.music.iad1tya.ui.component.SpotifyHomeRowContent
-import echo.music.iad1tya.viewmodels.SpotifyHomeTile
-import echo.music.iad1tya.viewmodels.SpotifyHomeRow
-import echo.music.iad1tya.viewmodels.SpotifyHomeViewModel
-import echo.music.iad1tya.viewmodels.PodcastsViewModel
+import com.aria.music.ui.component.SpotifyConnectCard
+import com.aria.music.ui.component.SpotifyHomeRowContent
+import com.aria.music.viewmodels.SpotifyHomeTile
+import com.aria.music.viewmodels.SpotifyHomeRow
+import com.aria.music.viewmodels.SpotifyHomeViewModel
+import com.aria.music.viewmodels.PodcastsViewModel
 import kotlin.math.min
 import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
@@ -755,7 +755,7 @@ fun HomeScreen(
         if (spotifyActive) {
           spotifyRows.indices.forEach { i -> list.add(HomeSection.SpotifyRow(i)) }
         } else {
-          // Fallback when Spotify isn't connected or failed to load: Echo's YouTube rows.
+          // Fallback when Spotify isn't connected or failed to load: Aria's YouTube rows.
           if (spotifyLoggedIn == false) list.add(HomeSection.SpotifyConnect)
           if (accountPlaylists?.isNotEmpty() == true) list.add(HomeSection.AccountPlaylists)
           if (showCommunity && communityPlaylists?.isNotEmpty() == true)
@@ -814,8 +814,8 @@ fun HomeScreen(
       // As on YouTube Music, its first sections ("Listen again", "Quick picks", ...) come right
       // after the shortcuts; the personal sections follow, then the rest of YouTube Music's, which
       // keep loading as you scroll.
-      // Spotify rows interleave with Echo's own: Quick picks, Recommended, Spotify's mixes,
-      // Echo's Made for you, Top tracks, more Spotify feed, playlists, artists, releases...
+      // Spotify rows interleave with Aria's own: Quick picks, Recommended, Spotify's mixes,
+      // Aria's Made for you, Top tracks, more Spotify feed, playlists, artists, releases...
       fun spotifyWeight(index: Int): Int {
         val row = spotifyRows.getOrNull(index) ?: return 0
         val feedIndex =

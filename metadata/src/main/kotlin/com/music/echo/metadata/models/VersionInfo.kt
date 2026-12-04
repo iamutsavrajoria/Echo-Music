@@ -1,4 +1,4 @@
-package com.music.echo.metadata.models
+package com.aria.app.metadata.models
 
 data class VersionInfo(
   val type: VersionType,

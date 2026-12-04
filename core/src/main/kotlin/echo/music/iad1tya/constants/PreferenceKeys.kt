@@ -1,4 +1,4 @@
-package echo.music.iad1tya.constants
+package com.aria.music.constants
 
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.floatPreferencesKey
@@ -49,7 +49,7 @@ val IsMonochromeThemeKey = booleanPreferencesKey("is_monochrome_theme")
 val MiniPlayerOutlineKey = booleanPreferencesKey("miniPlayerOutline")
 val DensityScaleKey = floatPreferencesKey("density_scale_factor")
 val CustomDensityScaleKey = floatPreferencesKey("custom_density_scale_value")
-val EchoWrappedBannerDismissedKey = booleanPreferencesKey("echo_wrapped_banner_dismissed_2026")
+val AriaWrappedBannerDismissedKey = booleanPreferencesKey("echo_wrapped_banner_dismissed_2026")
 
 enum class DensityScale(val value: Float, val label: String) {
   NATIVE(1.0f, "Native (100%)"),

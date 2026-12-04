@@ -1,6 +1,6 @@
-package echo.music.dsp.core
+package com.aria.dsp.core
 
-import echo.music.dsp.core.models.FilterType
+import com.aria.dsp.core.models.FilterType
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.pow

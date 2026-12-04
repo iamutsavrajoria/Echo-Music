@@ -1,4 +1,4 @@
-package echo.music.usbaudio.model
+package com.aria.usbaudio.model
 
 /** Parsed DAC capabilities including UAC version, supported audio formats, and volume controls. */
 data class DacCapabilities(

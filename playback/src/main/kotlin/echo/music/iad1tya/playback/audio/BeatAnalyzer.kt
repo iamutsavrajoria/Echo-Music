@@ -1,4 +1,4 @@
-package echo.music.iad1tya.playback.audio
+package com.aria.music.playback.audio
 
 import android.content.Context
 import android.media.MediaCodec

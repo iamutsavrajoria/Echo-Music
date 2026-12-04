@@ -1,8 +1,8 @@
-package echo.music.iad1tya.extensions
+package com.aria.music.extensions
 
-import echo.music.iad1tya.db.entities.Album
-import echo.music.iad1tya.db.entities.Playlist
-import echo.music.iad1tya.db.entities.Song
+import com.aria.music.db.entities.Album
+import com.aria.music.db.entities.Playlist
+import com.aria.music.db.entities.Song
 
 fun <T> List<T>.reversed(reversed: Boolean) = if (reversed) asReversed() else this
 

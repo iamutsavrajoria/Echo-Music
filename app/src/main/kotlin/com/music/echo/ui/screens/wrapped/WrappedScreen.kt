@@ -1,4 +1,4 @@
-package com.music.echo.ui.screens.wrapped
+package com.aria.app.ui.screens.wrapped
 
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -35,11 +35,11 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.music.innertube.models.WatchEndpoint
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.playback.queues.YouTubeQueue
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.db.entities.Song
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.playback.queues.YouTubeQueue
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -64,7 +64,7 @@ data class SpotifySlideTheme(
 @Composable
 fun WrappedScreen(
   navController: NavController,
-  viewModel: EchoWrappedViewModel = hiltViewModel(),
+  viewModel: AriaWrappedViewModel = hiltViewModel(),
 ) {
   val context = LocalContext.current
   val uiState by viewModel.uiState.collectAsState()
@@ -338,7 +338,7 @@ fun WrappedScreen(
             }
           }
 
-          // Top Header: Echo Music Logo + Wordmark + Year Selector + Controls
+          // Top Header: Aria Logo + Wordmark + Year Selector + Controls
           Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -351,12 +351,12 @@ fun WrappedScreen(
             ) {
               Image(
                 painter = painterResource(R.drawable.ic_launcher_nobg),
-                contentDescription = "Echo Music Logo",
+                contentDescription = "Aria Logo",
                 colorFilter = ColorFilter.tint(currentTheme.logoTint),
                 modifier = Modifier.size(24.dp),
               )
               Text(
-                "Echo Music",
+                "Aria",
                 style =
                   MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Black,
@@ -643,7 +643,7 @@ private fun IntroSlideSpotify(
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
       Text(
         text =
-          "Every beat, replay, and late-night obsession that soundtracked your life on Echo Music.",
+          "Every beat, replay, and late-night obsession that soundtracked your life on Aria.",
         style =
           MaterialTheme.typography.bodyLarge.copy(
             fontSize = 16.sp,
@@ -2129,7 +2129,7 @@ private fun InsufficientDataView(
     ) {
       Image(
         painter = painterResource(R.drawable.ic_launcher_nobg),
-        contentDescription = "Echo Music",
+        contentDescription = "Aria",
         colorFilter = ColorFilter.tint(Color(0xFF00F5D4)),
         modifier = Modifier.size(64.dp),
       )
@@ -2163,7 +2163,7 @@ private fun InsufficientDataView(
 
       Text(
         text =
-          "You've played ${state.songsPlayed} songs so far. Listen to at least ${state.minSongsRequired} tracks to unlock your personalized Echo Wrapped story.",
+          "You've played ${state.songsPlayed} songs so far. Listen to at least ${state.minSongsRequired} tracks to unlock your personalized Aria Wrapped story.",
         style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 22.sp),
         color = Color.White.copy(alpha = 0.7f),
         textAlign = TextAlign.Center,

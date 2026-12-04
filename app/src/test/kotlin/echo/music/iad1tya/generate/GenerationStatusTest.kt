@@ -1,4 +1,4 @@
-package echo.music.iad1tya.generate
+package com.aria.music.generate
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

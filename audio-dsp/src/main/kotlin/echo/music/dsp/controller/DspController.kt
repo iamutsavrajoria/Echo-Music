@@ -1,10 +1,10 @@
-package echo.music.dsp.controller
+package com.aria.dsp.controller
 
 import androidx.media3.common.audio.AudioProcessor
-import echo.music.dsp.audio.AutomixDuckAudioProcessor
-import echo.music.dsp.audio.CustomEqualizerAudioProcessor
-import echo.music.dsp.audio.StereoWidenerAudioProcessor
-import echo.music.dsp.core.models.SavedEQProfile
+import com.aria.dsp.audio.AutomixDuckAudioProcessor
+import com.aria.dsp.audio.CustomEqualizerAudioProcessor
+import com.aria.dsp.audio.StereoWidenerAudioProcessor
+import com.aria.dsp.core.models.SavedEQProfile
 import kotlinx.coroutines.flow.StateFlow
 
 data class PlayerDspProcessors(

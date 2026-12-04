@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.menu
+package com.aria.music.ui.menu
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -53,38 +53,38 @@ import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.music.innertube.YouTube
 import com.music.innertube.models.SongItem
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalDownloadUtil
-import echo.music.iad1tya.LocalListenTogetherManager
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.LocalSyncUtils
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.EnableExportAsMp3Key
-import echo.music.iad1tya.constants.ExportDirectoryUriKey
-import echo.music.iad1tya.constants.ExportedSongIdsKey
-import echo.music.iad1tya.constants.ExportingSongIdsKey
-import echo.music.iad1tya.constants.ListItemHeight
-import echo.music.iad1tya.constants.ListThumbnailSize
-import echo.music.iad1tya.constants.ThumbnailCornerRadius
-import echo.music.iad1tya.db.entities.SongEntity
-import echo.music.iad1tya.db.entities.SpeedDialItem
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.models.toSongEntity
-import echo.music.iad1tya.playback.ExoDownloadService
-import echo.music.iad1tya.playback.queues.YouTubeQueue
-import echo.music.iad1tya.ui.component.ListDialog
-import echo.music.iad1tya.ui.component.LocalBottomSheetPageState
-import echo.music.iad1tya.ui.component.Material3MenuGroup
-import echo.music.iad1tya.ui.component.Material3MenuItemData
-import echo.music.iad1tya.ui.component.NewAction
-import echo.music.iad1tya.ui.component.NewActionGrid
-import echo.music.iad1tya.ui.utils.ShowMediaInfo
-import echo.music.iad1tya.ui.utils.resize
-import echo.music.iad1tya.utils.joinByBullet
-import echo.music.iad1tya.utils.makeTimeString
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalDownloadUtil
+import com.aria.music.LocalListenTogetherManager
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.LocalSyncUtils
+import com.aria.music.R
+import com.aria.music.constants.EnableExportAsMp3Key
+import com.aria.music.constants.ExportDirectoryUriKey
+import com.aria.music.constants.ExportedSongIdsKey
+import com.aria.music.constants.ExportingSongIdsKey
+import com.aria.music.constants.ListItemHeight
+import com.aria.music.constants.ListThumbnailSize
+import com.aria.music.constants.ThumbnailCornerRadius
+import com.aria.music.db.entities.SongEntity
+import com.aria.music.db.entities.SpeedDialItem
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.models.MediaMetadata
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.models.toSongEntity
+import com.aria.music.playback.ExoDownloadService
+import com.aria.music.playback.queues.YouTubeQueue
+import com.aria.music.ui.component.ListDialog
+import com.aria.music.ui.component.LocalBottomSheetPageState
+import com.aria.music.ui.component.Material3MenuGroup
+import com.aria.music.ui.component.Material3MenuItemData
+import com.aria.music.ui.component.NewAction
+import com.aria.music.ui.component.NewActionGrid
+import com.aria.music.ui.utils.ShowMediaInfo
+import com.aria.music.ui.utils.resize
+import com.aria.music.utils.joinByBullet
+import com.aria.music.utils.makeTimeString
+import com.aria.music.utils.rememberPreference
 import java.time.LocalDateTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -107,7 +107,7 @@ fun YouTubeSongMenu(
   val coroutineScope = rememberCoroutineScope()
   val syncUtils = LocalSyncUtils.current
   val listenTogetherManager = LocalListenTogetherManager.current
-  val ringtoneViewModel = echo.music.iad1tya.LocalRingtoneViewModel.current
+  val ringtoneViewModel = com.aria.music.LocalRingtoneViewModel.current
   val isPinned by database.speedDialDao.isPinned(song.id).collectAsState(initial = false)
   val artists = remember {
     song.artists.mapNotNull {
@@ -146,7 +146,7 @@ fun YouTubeSongMenu(
               onDismiss()
             } else {
               onDismiss()
-              echo.music.iad1tya.playback.AudioExportService.start(
+              com.aria.music.playback.AudioExportService.start(
                 context = context,
                 songId = song.id,
                 songTitle = song.title,
@@ -402,7 +402,7 @@ fun YouTubeSongMenu(
                     if (song.duration != null && song.duration!! > 0) song.duration!! * 1000L
                     else 180000L
                   val trackInfo =
-                    echo.music.iad1tya.listentogether.TrackInfo(
+                    com.aria.music.listentogether.TrackInfo(
                       id = song.id,
                       title = song.title,
                       artist = artists.joinToString(", ") { it.name },
@@ -667,7 +667,7 @@ fun YouTubeSongMenu(
                         onDismiss()
                       } else {
                         onDismiss()
-                        echo.music.iad1tya.playback.AudioExportService.start(
+                        com.aria.music.playback.AudioExportService.start(
                           context = context,
                           songId = song.id,
                           songTitle = song.title,

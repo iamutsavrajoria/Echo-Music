@@ -1,8 +1,8 @@
-package echo.music.iad1tya.viewmodels
+package com.aria.music.viewmodels
 
 import androidx.lifecycle.ViewModel
-import echo.music.iad1tya.ui.screens.settings.DarkMode
-import echo.music.iad1tya.ui.theme.DefaultThemeColor
+import com.aria.music.ui.screens.settings.DarkMode
+import com.aria.music.ui.theme.DefaultThemeColor
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

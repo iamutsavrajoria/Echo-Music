@@ -1,9 +1,9 @@
-package echo.music.iad1tya.generate
+package com.aria.music.generate
 
 import androidx.datastore.preferences.core.mutablePreferencesOf
-import echo.music.iad1tya.constants.LastFMUsernameKey
-import echo.music.iad1tya.db.entities.RecommendationExclusionEntity
-import echo.music.iad1tya.db.entities.SongPlayStatsEntity
+import com.aria.music.constants.LastFMUsernameKey
+import com.aria.music.db.entities.RecommendationExclusionEntity
+import com.aria.music.db.entities.SongPlayStatsEntity
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertTrue
 import org.junit.Before

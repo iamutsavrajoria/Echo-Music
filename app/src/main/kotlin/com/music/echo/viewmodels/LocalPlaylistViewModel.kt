@@ -1,4 +1,4 @@
-package echo.music.iad1tya.viewmodels
+package com.aria.music.viewmodels
 
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
@@ -9,18 +9,18 @@ import com.music.innertube.models.SongItem
 import com.music.innertube.models.WatchEndpoint
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.constants.HideVideoSongsKey
-import echo.music.iad1tya.constants.PlaylistSongSortDescendingKey
-import echo.music.iad1tya.constants.PlaylistSongSortType
-import echo.music.iad1tya.constants.PlaylistSongSortTypeKey
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.entities.PlaylistSong
-import echo.music.iad1tya.extensions.reversed
-import echo.music.iad1tya.extensions.toEnum
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.spotifyimport.SpotifyImportRepository
-import echo.music.iad1tya.utils.SyncUtils
-import echo.music.iad1tya.utils.dataStore
+import com.aria.music.constants.HideVideoSongsKey
+import com.aria.music.constants.PlaylistSongSortDescendingKey
+import com.aria.music.constants.PlaylistSongSortType
+import com.aria.music.constants.PlaylistSongSortTypeKey
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.entities.PlaylistSong
+import com.aria.music.extensions.reversed
+import com.aria.music.extensions.toEnum
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.spotifyimport.SpotifyImportRepository
+import com.aria.music.utils.SyncUtils
+import com.aria.music.utils.dataStore
 import java.text.Collator
 import java.util.Locale
 import javax.inject.Inject

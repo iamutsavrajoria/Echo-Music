@@ -1,9 +1,9 @@
-package echo.music.core.repository
+package com.aria.core.repository
 
-import echo.music.core.mapping.toDomain
-import echo.music.domain.models.Song as DomainSong
-import echo.music.domain.repositories.SongRepository
-import echo.music.iad1tya.db.MusicDatabase
+import com.aria.core.mapping.toDomain
+import com.aria.domain.models.Song as DomainSong
+import com.aria.domain.repositories.SongRepository
+import com.aria.music.db.MusicDatabase
 import java.time.LocalDateTime
 import javax.inject.Inject
 import javax.inject.Singleton

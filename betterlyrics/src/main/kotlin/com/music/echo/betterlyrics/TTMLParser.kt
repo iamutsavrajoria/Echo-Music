@@ -1,4 +1,4 @@
-package echo.music.iad1tya.betterlyrics
+package com.aria.music.betterlyrics
 
 import javax.xml.parsers.DocumentBuilderFactory
 import org.w3c.dom.Element

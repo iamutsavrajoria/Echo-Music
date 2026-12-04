@@ -1,9 +1,9 @@
-package echo.music.iad1tya.ui.screens
+package com.aria.music.ui.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
-import echo.music.iad1tya.utils.NetworkConnectivityObserver
+import com.aria.music.utils.NetworkConnectivityObserver
 
 @Composable
 fun NetworkReload(onReload: () -> Unit) {

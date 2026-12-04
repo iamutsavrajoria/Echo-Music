@@ -1,8 +1,8 @@
-package echo.music.usbaudio
+package com.aria.usbaudio
 
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
-import echo.music.usbaudio.model.DacCapabilities
+import com.aria.usbaudio.model.DacCapabilities
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

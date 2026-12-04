@@ -1,4 +1,4 @@
-package com.music.echo.ui.components
+package com.aria.app.ui.components
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -29,7 +29,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.music.echo.viewmodels.DayUsageData
+import com.aria.app.viewmodels.DayUsageData
 import java.time.DayOfWeek
 import java.time.LocalDate
 import kotlinx.coroutines.launch

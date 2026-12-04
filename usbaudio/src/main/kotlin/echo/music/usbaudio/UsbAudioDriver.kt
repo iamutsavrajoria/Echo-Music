@@ -1,6 +1,6 @@
-package echo.music.usbaudio
+package com.aria.usbaudio
 
-import echo.music.usbaudio.model.DacCapabilities
+import com.aria.usbaudio.model.DacCapabilities
 
 /**
  * JNI lifecycle wrapper for the native usbaudio_driver shared library.

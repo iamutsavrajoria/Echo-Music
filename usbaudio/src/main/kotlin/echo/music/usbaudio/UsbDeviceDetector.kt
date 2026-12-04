@@ -1,4 +1,4 @@
-package echo.music.usbaudio
+package com.aria.usbaudio
 
 import android.hardware.usb.UsbConstants
 import android.hardware.usb.UsbDevice

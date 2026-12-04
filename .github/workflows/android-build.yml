@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Build Signed APK
+    name: Build Aria APK
     runs-on: ubuntu-latest
 
     steps:
@@ -74,25 +74,16 @@ jobs:
         chmod +x gradlew
         ./gradlew assembleUniversalGmsRelease
 
-    - name: Build Debug APK (fork PR fallback without signing)
+    - name: Build Release APK (signed with the repo's persistent key)
       if: ${{ env.KEYSTORE_BASE64 == '' }}
       env:
         KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
       run: |
-        mkdir -p "$HOME/.android"
-        keytool -genkeypair \
-          -keystore "$HOME/.android/debug.keystore" \
-          -storepass android \
-          -alias androiddebugkey \
-          -keypass android \
-          -dname "CN=Android Debug,O=Android,C=US" \
-          -keyalg RSA \
-          -validity 10000
         chmod +x gradlew
-        ./gradlew assembleUniversalFossDebug
+        ./gradlew assembleUniversalFossRelease
 
     - name: Upload Universal APK
       uses: actions/upload-artifact@v7
       with:
-        name: Echo-Music-Universal-APK
-        path: app/build/outputs/apk/**/*.apk
+        name: Aria-APK
+        path: app/build/outputs/apk/**/release/*.apk

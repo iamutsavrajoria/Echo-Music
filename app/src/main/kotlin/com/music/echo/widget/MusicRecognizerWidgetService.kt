@@ -1,5 +1,5 @@
 /** Metrolist Project (C) 2026 Licensed under GPL-3.0 | See git history for contributors */
-package echo.music.iad1tya.widget
+package com.aria.music.widget
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -25,11 +25,11 @@ import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
-import echo.music.iad1tya.MainActivity
-import echo.music.iad1tya.R
-import echo.music.iad1tya.db.DatabaseDao
-import echo.music.iad1tya.db.entities.RecognitionHistory
-import echo.music.iad1tya.recognition.MusicRecognitionService
+import com.aria.music.MainActivity
+import com.aria.music.R
+import com.aria.music.db.DatabaseDao
+import com.aria.music.db.entities.RecognitionHistory
+import com.aria.music.recognition.MusicRecognitionService
 import java.io.File
 import java.io.FileOutputStream
 import java.time.LocalDateTime
@@ -340,8 +340,8 @@ class MusicRecognizerWidgetService : Service() {
   // ─── Constants ────────────────────────────────────────────────────────────
 
   companion object {
-    const val ACTION_START_RECOGNITION = "com.music.echo.widget.recognizer.START"
-    const val ACTION_STOP_RECOGNITION = "com.music.echo.widget.recognizer.STOP"
+    const val ACTION_START_RECOGNITION = "com.aria.app.widget.recognizer.START"
+    const val ACTION_STOP_RECOGNITION = "com.aria.app.widget.recognizer.STOP"
 
     const val PREFS_NAME = "recognizer_widget_prefs"
     const val PREF_STATE = "state"

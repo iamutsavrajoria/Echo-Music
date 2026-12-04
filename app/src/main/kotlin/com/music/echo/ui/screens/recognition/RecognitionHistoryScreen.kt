@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.recognition
+package com.aria.music.ui.screens.recognition
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -54,16 +54,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.ThumbnailCornerRadius
-import echo.music.iad1tya.db.entities.RecognitionHistory
-import echo.music.iad1tya.ui.component.DefaultDialog
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.LocalMenuState
-import echo.music.iad1tya.ui.component.NavigationTitle
-import echo.music.iad1tya.ui.utils.backToMain
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.constants.ThumbnailCornerRadius
+import com.aria.music.db.entities.RecognitionHistory
+import com.aria.music.ui.component.DefaultDialog
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.LocalMenuState
+import com.aria.music.ui.component.NavigationTitle
+import com.aria.music.ui.utils.backToMain
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.Dispatchers

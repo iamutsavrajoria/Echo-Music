@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.component.musicflow
+package com.aria.music.ui.component.musicflow
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -24,11 +24,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import echo.music.iad1tya.R
-import echo.music.iad1tya.musicflow.MusicFlowItem
-import echo.music.iad1tya.musicflow.MusicFlowUiState
-import echo.music.iad1tya.ui.component.Material3MenuGroup
-import echo.music.iad1tya.ui.component.Material3MenuItemData
+import com.aria.music.R
+import com.aria.music.musicflow.MusicFlowItem
+import com.aria.music.musicflow.MusicFlowUiState
+import com.aria.music.ui.component.Material3MenuGroup
+import com.aria.music.ui.component.Material3MenuItemData
 
 @Composable
 fun MusicFlowTopMenu(

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.artist
+package com.aria.music.ui.screens.artist
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -40,20 +40,20 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.CONTENT_TYPE_ALBUM
-import echo.music.iad1tya.constants.CONTENT_TYPE_HEADER
-import echo.music.iad1tya.constants.GridItemSize
-import echo.music.iad1tya.constants.GridItemsSizeKey
-import echo.music.iad1tya.constants.GridThumbnailHeight
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.LibraryAlbumGridItem
-import echo.music.iad1tya.ui.component.LocalMenuState
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.viewmodels.ArtistAlbumsViewModel
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.CONTENT_TYPE_ALBUM
+import com.aria.music.constants.CONTENT_TYPE_HEADER
+import com.aria.music.constants.GridItemSize
+import com.aria.music.constants.GridItemsSizeKey
+import com.aria.music.constants.GridThumbnailHeight
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.LibraryAlbumGridItem
+import com.aria.music.ui.component.LocalMenuState
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.viewmodels.ArtistAlbumsViewModel
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @Composable

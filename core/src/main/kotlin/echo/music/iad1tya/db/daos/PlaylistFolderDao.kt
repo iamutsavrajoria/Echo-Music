@@ -1,12 +1,12 @@
-package echo.music.iad1tya.db.daos
+package com.aria.music.db.daos
 
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
-import echo.music.iad1tya.db.entities.PlaylistFolderEntity
-import echo.music.iad1tya.db.entities.PlaylistFolderMap
+import com.aria.music.db.entities.PlaylistFolderEntity
+import com.aria.music.db.entities.PlaylistFolderMap
 import kotlinx.coroutines.flow.Flow
 
 @Dao

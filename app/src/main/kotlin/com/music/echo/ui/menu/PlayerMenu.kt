@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.menu
+package com.aria.music.ui.menu
 
 import android.content.Context
 import android.content.res.Configuration
@@ -79,35 +79,35 @@ import androidx.media3.exoplayer.offline.Download
 import androidx.media3.exoplayer.offline.DownloadRequest
 import androidx.media3.exoplayer.offline.DownloadService
 import androidx.navigation.NavController
-import com.music.echo.ui.component.SongDnaBottomSheet
+import com.aria.app.ui.component.SongDnaBottomSheet
 import com.music.innertube.models.PODCAST_BROWSE_PREFIX
 import com.music.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_PODCAST_EPISODE
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalDownloadUtil
-import echo.music.iad1tya.LocalListenTogetherManager
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.EnableExportAsMp3Key
-import echo.music.iad1tya.constants.ExportDirectoryUriKey
-import echo.music.iad1tya.constants.ExportedSongIdsKey
-import echo.music.iad1tya.constants.ExportingSongIdsKey
-import echo.music.iad1tya.constants.ListItemHeight
-import echo.music.iad1tya.constants.QueueEditLockKey
-import echo.music.iad1tya.constants.ShowLyricsOnPlayerKey
-import echo.music.iad1tya.constants.VarispeedKey
-import echo.music.iad1tya.listentogether.ConnectionState
-import echo.music.iad1tya.listentogether.ListenTogetherEvent
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.playback.ExoDownloadService
-import echo.music.iad1tya.ui.component.BottomSheetState
-import echo.music.iad1tya.ui.component.DefaultDialog
-import echo.music.iad1tya.ui.component.ListDialog
-import echo.music.iad1tya.ui.component.Material3MenuGroup
-import echo.music.iad1tya.ui.component.Material3MenuItemData
-import echo.music.iad1tya.ui.component.NewAction
-import echo.music.iad1tya.ui.component.NewActionGrid
-import echo.music.iad1tya.utils.PodcastProgress
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalDownloadUtil
+import com.aria.music.LocalListenTogetherManager
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.EnableExportAsMp3Key
+import com.aria.music.constants.ExportDirectoryUriKey
+import com.aria.music.constants.ExportedSongIdsKey
+import com.aria.music.constants.ExportingSongIdsKey
+import com.aria.music.constants.ListItemHeight
+import com.aria.music.constants.QueueEditLockKey
+import com.aria.music.constants.ShowLyricsOnPlayerKey
+import com.aria.music.constants.VarispeedKey
+import com.aria.music.listentogether.ConnectionState
+import com.aria.music.listentogether.ListenTogetherEvent
+import com.aria.music.models.MediaMetadata
+import com.aria.music.playback.ExoDownloadService
+import com.aria.music.ui.component.BottomSheetState
+import com.aria.music.ui.component.DefaultDialog
+import com.aria.music.ui.component.ListDialog
+import com.aria.music.ui.component.Material3MenuGroup
+import com.aria.music.ui.component.Material3MenuItemData
+import com.aria.music.ui.component.NewAction
+import com.aria.music.ui.component.NewActionGrid
+import com.aria.music.utils.PodcastProgress
+import com.aria.music.utils.rememberPreference
 import kotlin.math.log2
 import kotlin.math.pow
 import kotlin.math.round
@@ -208,7 +208,7 @@ fun PlayerMenu(
     rememberPreference(key = ShowLyricsOnPlayerKey, defaultValue = false)
 
   val (exportProgressString) =
-    rememberPreference(key = echo.music.iad1tya.constants.ExportProgressKey, defaultValue = "")
+    rememberPreference(key = com.aria.music.constants.ExportProgressKey, defaultValue = "")
   val exportProgress =
     remember(exportProgressString, mediaMetadata.id) {
       exportProgressString
@@ -249,7 +249,7 @@ fun PlayerMenu(
               onDismiss()
             } else {
               onDismiss()
-              echo.music.iad1tya.playback.AudioExportService.start(
+              com.aria.music.playback.AudioExportService.start(
                 context = context,
                 songId = mediaMetadata.id,
                 songTitle = mediaMetadata.title,
@@ -274,7 +274,7 @@ fun PlayerMenu(
 
   var showAudioDeviceBottomSheet by rememberSaveable { mutableStateOf(false) }
   if (showAudioDeviceBottomSheet) {
-    echo.music.iad1tya.echomusic.AudioDeviceBottomSheet(
+    com.aria.music.echomusic.AudioDeviceBottomSheet(
       onDismiss = { showAudioDeviceBottomSheet = false },
     )
   }
@@ -317,7 +317,7 @@ fun PlayerMenu(
   var showListenTogetherDialog by rememberSaveable { mutableStateOf(false) }
 
   val listenTogetherManager = LocalListenTogetherManager.current
-  val ringtoneViewModel = echo.music.iad1tya.LocalRingtoneViewModel.current
+  val ringtoneViewModel = com.aria.music.LocalRingtoneViewModel.current
   val isListenTogetherGuest by
     listenTogetherManager?.guestPlaybackRestricted?.collectAsState(initial = false)
       ?: remember { mutableStateOf(false) }
@@ -488,7 +488,7 @@ fun PlayerMenu(
                     type = "text/plain"
                     putExtra(
                       android.content.Intent.EXTRA_TEXT,
-                      "https://share.echomusic.fun/watch?v=${mediaMetadata.id}",
+                      "https://music.youtube.com/watch?v=${mediaMetadata.id}",
                     )
                   }
                 context.startActivity(android.content.Intent.createChooser(intent, null))
@@ -596,7 +596,7 @@ fun PlayerMenu(
             )
             add(
               Material3MenuItemData(
-                title = { Text(text = "Echo Connect") },
+                title = { Text(text = "Aria Connect") },
                 icon = {
                   Icon(
                     painter = painterResource(R.drawable.ic_echo_connect),
@@ -636,7 +636,7 @@ fun PlayerMenu(
             add(
               Material3MenuItemData(
                 customComposable = {
-                  echo.music.iad1tya.ui.component.CastButton(asMenuItem = true)
+                  com.aria.music.ui.component.CastButton(asMenuItem = true)
                 },
               ),
             )
@@ -848,7 +848,7 @@ fun PlayerMenu(
                         onDismiss()
                       } else {
                         onDismiss()
-                        echo.music.iad1tya.playback.AudioExportService.start(
+                        com.aria.music.playback.AudioExportService.start(
                           context = context,
                           songId = mediaMetadata.id,
                           songTitle = mediaMetadata.title,
@@ -1032,7 +1032,7 @@ fun TempoPitchDialog(onDismiss: () -> Unit) {
     playerConnection.player.playbackParameters =
       PlaybackParameters(tempo, 2f.pow(transposeValue.toFloat() / 12))
   }
-  val listenTogetherManager = echo.music.iad1tya.LocalListenTogetherManager.current
+  val listenTogetherManager = com.aria.music.LocalListenTogetherManager.current
   val isInRoom = listenTogetherManager?.isInRoom ?: false
 
   androidx.compose.ui.window.Dialog(
@@ -1193,7 +1193,7 @@ fun ListenTogetherDialog(visible: Boolean, mediaMetadata: MediaMetadata?, onDism
   if (!visible) return
 
   val context = LocalContext.current
-  val listenTogetherManager = echo.music.iad1tya.LocalListenTogetherManager.current
+  val listenTogetherManager = com.aria.music.LocalListenTogetherManager.current
 
   if (listenTogetherManager == null) {
     ListDialog(onDismiss = onDismiss) {
@@ -1243,7 +1243,7 @@ fun ListenTogetherDialog(visible: Boolean, mediaMetadata: MediaMetadata?, onDism
   val pendingSuggestions by listenTogetherManager.pendingSuggestions.collectAsState()
 
   var savedUsername by
-    rememberPreference(echo.music.iad1tya.constants.ListenTogetherUsernameKey, "")
+    rememberPreference(com.aria.music.constants.ListenTogetherUsernameKey, "")
   var roomCodeInput by rememberSaveable { mutableStateOf("") }
   var usernameInput by rememberSaveable { mutableStateOf(savedUsername) }
 
@@ -2268,7 +2268,7 @@ fun SpeedDialog(onDismiss: () -> Unit) {
   val updatePlaybackParameters = {
     playerConnection.player.playbackParameters = PlaybackParameters(speed, speed)
   }
-  val listenTogetherManager = echo.music.iad1tya.LocalListenTogetherManager.current
+  val listenTogetherManager = com.aria.music.LocalListenTogetherManager.current
   val isInRoom = listenTogetherManager?.isInRoom ?: false
 
   androidx.compose.ui.window.Dialog(

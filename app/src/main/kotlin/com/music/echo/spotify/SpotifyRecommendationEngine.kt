@@ -3,13 +3,13 @@
  * Licensed under GPL-3.0 | See git history for contributors
  */
 
-package echo.music.iad1tya.spotify
+package com.aria.music.spotify
 
 import android.content.Context
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.spotify.Spotify
-import echo.music.iad1tya.spotify.models.SpotifyArtist
-import echo.music.iad1tya.spotify.models.SpotifyTrack
+import com.aria.music.db.MusicDatabase
+import com.aria.music.spotify.Spotify
+import com.aria.music.spotify.models.SpotifyArtist
+import com.aria.music.spotify.models.SpotifyTrack
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

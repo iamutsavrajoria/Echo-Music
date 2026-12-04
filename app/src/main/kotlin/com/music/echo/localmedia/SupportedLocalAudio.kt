@@ -1,4 +1,4 @@
-package echo.music.iad1tya.localmedia
+package com.aria.music.localmedia
 
 import java.util.Locale
 

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.equalizer
+package com.aria.music.ui.screens.equalizer
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -48,10 +48,10 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
-import echo.music.dsp.core.models.SavedEQProfile
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.utils.launchSafely
+import com.aria.dsp.core.models.SavedEQProfile
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.utils.launchSafely
 import timber.log.Timber
 
 @SuppressLint("LocalContextGetResourceValueCall")

@@ -1,5 +1,5 @@
-/** Echo Music Project (C) 2026 Licensed under GPL-3.0 | See git history for contributors */
-package echo.music.iad1tya.ui.screens
+/** Aria Project (C) 2026 Licensed under GPL-3.0 | See git history for contributors */
+package com.aria.music.ui.screens
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
@@ -35,7 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import echo.music.iad1tya.R
+import com.aria.music.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

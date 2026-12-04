@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.playlist
+package com.aria.music.ui.screens.playlist
 
 import android.content.Intent
 import android.widget.Toast
@@ -87,23 +87,23 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.AppBarHeight
-import echo.music.iad1tya.constants.ListThumbnailSize
-import echo.music.iad1tya.constants.ThumbnailCornerRadius
-import echo.music.iad1tya.spotify.SpotifyMapper
-import echo.music.iad1tya.spotify.models.SpotifyTrack
-import echo.music.iad1tya.ui.component.EmptyPlaceholder
-import echo.music.iad1tya.ui.component.ListItem
-import echo.music.iad1tya.ui.component.LocalMenuState
-import echo.music.iad1tya.ui.menu.YouTubeSongMenu
-import echo.music.iad1tya.ui.component.OnlineBlur
-import echo.music.iad1tya.ui.component.PlayingIndicator
-import echo.music.iad1tya.utils.joinByBullet
-import echo.music.iad1tya.utils.listItemShape
-import echo.music.iad1tya.utils.makeTimeString
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.AppBarHeight
+import com.aria.music.constants.ListThumbnailSize
+import com.aria.music.constants.ThumbnailCornerRadius
+import com.aria.music.spotify.SpotifyMapper
+import com.aria.music.spotify.models.SpotifyTrack
+import com.aria.music.ui.component.EmptyPlaceholder
+import com.aria.music.ui.component.ListItem
+import com.aria.music.ui.component.LocalMenuState
+import com.aria.music.ui.menu.YouTubeSongMenu
+import com.aria.music.ui.component.OnlineBlur
+import com.aria.music.ui.component.PlayingIndicator
+import com.aria.music.utils.joinByBullet
+import com.aria.music.utils.listItemShape
+import com.aria.music.utils.makeTimeString
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)

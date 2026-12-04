@@ -1,4 +1,4 @@
-package echo.music.iad1tya.utils
+package com.aria.music.utils
 
 import android.content.Context
 import androidx.core.content.edit
@@ -7,8 +7,8 @@ import com.music.innertube.models.PODCAST_BROWSE_PREFIX
 import com.music.innertube.models.SongItem
 import com.music.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_PODCAST_EPISODE
 import com.music.innertube.pages.HomePage
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.models.MediaMetadata
+import com.aria.music.db.MusicDatabase
+import com.aria.music.models.MediaMetadata
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -265,7 +265,7 @@ object PodcastProgress {
     save(existing.copy(positionMs = 0L, finished = true, updatedAt = System.currentTimeMillis()))
   }
 
-  /** Merges podcast progress received from a LAN peer (e.g. Echo Music Desktop). */
+  /** Merges podcast progress received from a LAN peer (e.g. Aria Desktop). */
   fun mergeLanEpisode(
     id: String,
     positionMs: Long,

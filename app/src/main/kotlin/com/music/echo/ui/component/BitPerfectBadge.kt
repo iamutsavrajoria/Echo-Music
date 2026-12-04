@@ -1,4 +1,4 @@
-package com.music.echo.ui.component
+package com.aria.app.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

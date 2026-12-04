@@ -1,4 +1,4 @@
-package echo.music.iad1tya.playback
+package com.aria.music.playback
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf

@@ -1,9 +1,9 @@
-package echo.music.iad1tya.db.daos
+package com.aria.music.db.daos
 
 import androidx.room.Dao
 import androidx.room.Query
 import androidx.room.Upsert
-import echo.music.iad1tya.db.entities.RecommendationExclusionEntity
+import com.aria.music.db.entities.RecommendationExclusionEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao

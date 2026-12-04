@@ -1,4 +1,4 @@
-package echo.music.iad1tya.playback
+package com.aria.music.playback
 
 import android.content.ContentResolver
 import android.content.Context
@@ -41,30 +41,30 @@ import com.music.innertube.pages.HomePage
 import com.music.innertube.pages.PlaylistPage
 import com.music.innertube.pages.PodcastPage
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.AutoplayOnAutomotiveConnectKey
-import echo.music.iad1tya.constants.DataSyncIdKey
-import echo.music.iad1tya.constants.HideExplicitKey
-import echo.music.iad1tya.constants.HideVideoSongsKey
-import echo.music.iad1tya.constants.MediaSessionConstants
-import echo.music.iad1tya.constants.PodcastHidePlayedKey
-import echo.music.iad1tya.constants.SongSortType
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.entities.PlaylistEntity
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.extensions.toggleRepeatMode
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.playback.queues.Queue
-import echo.music.iad1tya.playback.queues.YouTubeQueue
-import echo.music.iad1tya.ui.component.toSongItem
-import echo.music.iad1tya.utils.AutomotiveArtwork.withAutomotiveArtworkUri
-import echo.music.iad1tya.utils.EpisodeDates
-import echo.music.iad1tya.utils.PodcastProgress
-import echo.music.iad1tya.utils.PodcastShowStore
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.get
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.R
+import com.aria.music.constants.AutoplayOnAutomotiveConnectKey
+import com.aria.music.constants.DataSyncIdKey
+import com.aria.music.constants.HideExplicitKey
+import com.aria.music.constants.HideVideoSongsKey
+import com.aria.music.constants.MediaSessionConstants
+import com.aria.music.constants.PodcastHidePlayedKey
+import com.aria.music.constants.SongSortType
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.entities.PlaylistEntity
+import com.aria.music.db.entities.Song
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.extensions.toggleRepeatMode
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.playback.queues.Queue
+import com.aria.music.playback.queues.YouTubeQueue
+import com.aria.music.ui.component.toSongItem
+import com.aria.music.utils.AutomotiveArtwork.withAutomotiveArtworkUri
+import com.aria.music.utils.EpisodeDates
+import com.aria.music.utils.PodcastProgress
+import com.aria.music.utils.PodcastShowStore
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.get
+import com.aria.music.utils.reportException
 import java.io.IOException
 import java.security.MessageDigest
 import java.text.Normalizer
@@ -428,7 +428,7 @@ constructor(
    * Handles playback resumption requests (Android Auto / Automotive OS reconnect).
    *
    * Previously this always returned a never-completing future, so opening Android Auto never
-   * started Echo and the user had to open the app manually. Now, when the
+   * started Aria and the user had to open the app manually. Now, when the
    * [AutoplayOnAutomotiveConnectKey] setting is on and the caller is an automotive controller, the
    * current player queue (restored from disk with playWhenReady=false) is offered back so Auto can
    * resume it without manual taps. Every other case keeps the old never-completing behavior so
@@ -702,7 +702,7 @@ constructor(
                       ?.filterVideoSongs(
                         context.dataStore.get(HideVideoSongsKey, false) ||
                           context.dataStore.get(
-                            echo.music.iad1tya.constants.DataSaverEnabledKey,
+                            com.aria.music.constants.DataSaverEnabledKey,
                             false,
                           ),
                       ) ?: emptyList()
@@ -727,7 +727,7 @@ constructor(
 
   /**
    * Points each item's artwork at
-   * [AutomotiveArtworkProvider][echo.music.iad1tya.utils.AutomotiveArtworkProvider]. Android Auto
+   * [AutomotiveArtworkProvider][com.aria.music.utils.AutomotiveArtworkProvider]. Android Auto
    * ignores `https://` icon URIs, and embedding the bytes only fit a bounded part of each page, so
    * covers were missing on later items and on some surfaces. A `content://` URI lets every surface
    * load every cover lazily.
@@ -871,7 +871,7 @@ constructor(
     filterExplicit(context.dataStore.get(HideExplicitKey, false))
       .filterVideoSongs(
         context.dataStore.get(HideVideoSongsKey, false) ||
-          context.dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false),
+          context.dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false),
       )
 
   /** [search] again when its first answer is empty: the first request after a start can be. */
@@ -960,7 +960,7 @@ constructor(
     val hideExplicit = context.dataStore.get(HideExplicitKey, false)
     val hideVideos =
       context.dataStore.get(HideVideoSongsKey, false) ||
-        context.dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false)
+        context.dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false)
     return database
       .allSongs()
       .first()
@@ -1111,7 +1111,7 @@ constructor(
   }
 
   /**
-   * The request without "… on Echo Music": the assistant can leave the app's name, and the short
+   * The request without "… on Aria": the assistant can leave the app's name, and the short
    * word before it, in the text it passes. The name is the app's own label, so this needs no word
    * list; the word before it is dropped only when it is short, as prepositions are.
    */
@@ -1858,7 +1858,7 @@ constructor(
           ?.filterExplicit(context.dataStore.get(HideExplicitKey, false))
           ?.filterVideoSongs(
             context.dataStore.get(HideVideoSongsKey, false) ||
-              context.dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false),
+              context.dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false),
           )
       home?.sections.orEmpty().flatMap { section ->
         val parentId = "${MusicService.HOME_SECTION}/${homeSectionKey(section)}"
@@ -1923,7 +1923,7 @@ constructor(
   private fun isListenAgain(section: HomePage.Section): Boolean {
     val label = section.label?.trim().orEmpty()
     if (label.isEmpty()) return false
-    val name = context.dataStore.get(echo.music.iad1tya.constants.AccountNameKey, "").trim()
+    val name = context.dataStore.get(com.aria.music.constants.AccountNameKey, "").trim()
     return name.isNotEmpty() && label.equals(name, ignoreCase = true)
   }
 
@@ -2198,7 +2198,7 @@ constructor(
           ?.filterExplicit(context.dataStore.get(HideExplicitKey, false))
           ?.filterVideoSongs(
             context.dataStore.get(HideVideoSongsKey, false) ||
-              context.dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false),
+              context.dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false),
           ) ?: return emptyList()
       home.sections.mapNotNull { section ->
         val artwork = sectionArtwork(section)
@@ -2244,7 +2244,7 @@ constructor(
       val hideExplicit = context.dataStore.get(HideExplicitKey, false)
       val hideVideos =
         context.dataStore.get(HideVideoSongsKey, false) ||
-          context.dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false)
+          context.dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false)
       // Filter video songs on the YTItem list (same predicate as elsewhere);
       // filtering MediaItems afterwards would be a no-op.
       section.items
@@ -2278,7 +2278,7 @@ constructor(
           ?.filterExplicit(context.dataStore.get(HideExplicitKey, false))
           ?.filterVideoSongs(
             context.dataStore.get(HideVideoSongsKey, false) ||
-              context.dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false),
+              context.dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false),
           ) ?: return emptyList()
       val songs = home.sections.flatMap { it.items }.filterIsInstance<SongItem>().take(50)
       songs.forEach { item ->
@@ -2510,7 +2510,7 @@ constructor(
       singleItemStyle = MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_CATEGORY_LIST_ITEM,
     )
 
-  private fun echo.music.iad1tya.db.entities.Playlist.toBrowsableMediaItem() =
+  private fun com.aria.music.db.entities.Playlist.toBrowsableMediaItem() =
     browsableMediaItem(
       "${MusicService.PLAYLIST}/$id",
       playlist.name,

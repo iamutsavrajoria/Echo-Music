@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens
+package com.aria.music.ui.screens
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -57,25 +57,25 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.music.innertube.models.SongItem
 import com.music.innertube.models.WatchEndpoint
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.ListItemHeight
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.playback.queues.YouTubeQueue
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.LocalMenuState
-import echo.music.iad1tya.ui.component.NavigationTitle
-import echo.music.iad1tya.ui.component.YouTubeGridItem
-import echo.music.iad1tya.ui.component.YouTubeListItem
-import echo.music.iad1tya.ui.component.shimmer.GridItemPlaceHolder
-import echo.music.iad1tya.ui.component.shimmer.ShimmerHost
-import echo.music.iad1tya.ui.component.shimmer.TextPlaceholder
-import echo.music.iad1tya.ui.menu.YouTubeSongMenu
-import echo.music.iad1tya.ui.utils.SnapLayoutInfoProvider
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.utils.listItemShape
-import echo.music.iad1tya.viewmodels.ChartsViewModel
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.ListItemHeight
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.playback.queues.YouTubeQueue
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.LocalMenuState
+import com.aria.music.ui.component.NavigationTitle
+import com.aria.music.ui.component.YouTubeGridItem
+import com.aria.music.ui.component.YouTubeListItem
+import com.aria.music.ui.component.shimmer.GridItemPlaceHolder
+import com.aria.music.ui.component.shimmer.ShimmerHost
+import com.aria.music.ui.component.shimmer.TextPlaceholder
+import com.aria.music.ui.menu.YouTubeSongMenu
+import com.aria.music.ui.utils.SnapLayoutInfoProvider
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.utils.listItemShape
+import com.aria.music.viewmodels.ChartsViewModel
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,16 +34,16 @@ import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.music.innertube.YouTube
 import com.music.innertube.utils.parseCookieString
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.*
-import echo.music.iad1tya.constants.SavedAccountsKey
-import echo.music.iad1tya.models.AccountData
-import echo.music.iad1tya.ui.component.*
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.utils.rememberPreference
-import echo.music.iad1tya.viewmodels.AccountSettingsViewModel
-import echo.music.iad1tya.viewmodels.HomeViewModel
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.constants.*
+import com.aria.music.constants.SavedAccountsKey
+import com.aria.music.models.AccountData
+import com.aria.music.ui.component.*
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.utils.rememberPreference
+import com.aria.music.viewmodels.AccountSettingsViewModel
+import com.aria.music.viewmodels.HomeViewModel
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -84,7 +84,7 @@ fun AccountSettingsScreen(
   val cloudEntryPoint = remember {
     dagger.hilt.android.EntryPointAccessors.fromApplication(
       context.applicationContext,
-      com.music.echo.cloud.CloudEntryPoint::class.java,
+      com.aria.app.cloud.CloudEntryPoint::class.java,
     )
   }
   val navidromeRepo = remember { cloudEntryPoint.navidromeRepository() }

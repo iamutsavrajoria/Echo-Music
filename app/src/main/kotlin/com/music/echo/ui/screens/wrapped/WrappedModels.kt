@@ -1,10 +1,10 @@
-package com.music.echo.ui.screens.wrapped
+package com.aria.app.ui.screens.wrapped
 
 import androidx.compose.runtime.Immutable
-import echo.music.iad1tya.db.entities.Album
-import echo.music.iad1tya.db.entities.Artist
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.db.entities.SongWithStats
+import com.aria.music.db.entities.Album
+import com.aria.music.db.entities.Artist
+import com.aria.music.db.entities.Song
+import com.aria.music.db.entities.SongWithStats
 
 enum class WrappedTimeRange(val label: String) {
   THIS_YEAR("This Year"),

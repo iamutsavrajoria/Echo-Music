@@ -1,9 +1,9 @@
-package echo.music.iad1tya.utils
+package com.aria.music.utils
 
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
-import echo.music.iad1tya.MainActivity
+import com.aria.music.MainActivity
 
 /**
  * Launcher icons the user can pick from. Each entry is an <activity-alias> in the manifest

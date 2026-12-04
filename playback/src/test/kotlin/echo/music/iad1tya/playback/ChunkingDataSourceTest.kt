@@ -1,4 +1,4 @@
-package echo.music.iad1tya.playback
+package com.aria.music.playback
 
 import android.net.Uri
 import androidx.media3.common.C

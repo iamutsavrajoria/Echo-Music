@@ -141,7 +141,7 @@
                 <data android:host="listen" />
             </intent-filter>
 
-            <!-- Echo Music Share Links -->
+            <!-- Aria Share Links -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
 
@@ -361,9 +361,9 @@
             android:label="@string/widget_music_player">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="echo.music.iad1tya.widget.PLAY_PAUSE" />
-                <action android:name="echo.music.iad1tya.widget.LIKE" />
-                <action android:name="echo.music.iad1tya.widget.UPDATE_WIDGET" />
+                <action android:name="com.aria.music.widget.PLAY_PAUSE" />
+                <action android:name="com.aria.music.widget.LIKE" />
+                <action android:name="com.aria.music.widget.UPDATE_WIDGET" />
             </intent-filter>
 
             <meta-data
@@ -378,9 +378,9 @@
             android:label="@string/widget_turntable">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="echo.music.iad1tya.widget.TURNTABLE_PLAY_PAUSE" />
-                <action android:name="echo.music.iad1tya.widget.TURNTABLE_LIKE" />
-                <action android:name="echo.music.iad1tya.widget.UPDATE_TURNTABLE_WIDGET" />
+                <action android:name="com.aria.music.widget.TURNTABLE_PLAY_PAUSE" />
+                <action android:name="com.aria.music.widget.TURNTABLE_LIKE" />
+                <action android:name="com.aria.music.widget.UPDATE_TURNTABLE_WIDGET" />
             </intent-filter>
 
             <meta-data
@@ -391,7 +391,7 @@
         <!-- Google Cast Options Provider -->
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
-            android:value="echo.music.iad1tya.cast.CastOptionsProvider" />
+            android:value="com.aria.music.cast.CastOptionsProvider" />
         <!-- Google Cast Reconnection Service (required by setEnableReconnectionService(true)) -->
         <service
             android:name="com.google.android.gms.cast.framework.ReconnectionService"
@@ -410,129 +410,129 @@
                 android:resource="@xml/playlist_widget_info" />
         </receiver>
 
-        <!-- Echo Modern Widget (4x2) -->
+        <!-- Aria Modern Widget (4x2) -->
         <receiver
-            android:name=".widget.EchoModernWidgetReceiver"
+            android:name=".widget.AriaModernWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_modern_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="echo.music.iad1tya.widget.PLAY_PAUSE" />
-                <action android:name="echo.music.iad1tya.widget.LIKE" />
-                <action android:name="echo.music.iad1tya.widget.NEXT" />
-                <action android:name="echo.music.iad1tya.widget.PREVIOUS" />
-                <action android:name="echo.music.iad1tya.widget.UPDATE_WIDGET" />
+                <action android:name="com.aria.music.widget.PLAY_PAUSE" />
+                <action android:name="com.aria.music.widget.LIKE" />
+                <action android:name="com.aria.music.widget.NEXT" />
+                <action android:name="com.aria.music.widget.PREVIOUS" />
+                <action android:name="com.aria.music.widget.UPDATE_WIDGET" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/echo_modern_widget_info" />
         </receiver>
 
-        <!-- Echo Compact Glow Widget (2x2) -->
+        <!-- Aria Compact Glow Widget (2x2) -->
         <receiver
-            android:name=".widget.EchoSquareWidgetReceiver"
+            android:name=".widget.AriaSquareWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_square_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="echo.music.iad1tya.widget.PLAY_PAUSE" />
-                <action android:name="echo.music.iad1tya.widget.LIKE" />
-                <action android:name="echo.music.iad1tya.widget.NEXT" />
-                <action android:name="echo.music.iad1tya.widget.PREVIOUS" />
-                <action android:name="echo.music.iad1tya.widget.UPDATE_WIDGET" />
+                <action android:name="com.aria.music.widget.PLAY_PAUSE" />
+                <action android:name="com.aria.music.widget.LIKE" />
+                <action android:name="com.aria.music.widget.NEXT" />
+                <action android:name="com.aria.music.widget.PREVIOUS" />
+                <action android:name="com.aria.music.widget.UPDATE_WIDGET" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/echo_square_widget_info" />
         </receiver>
 
-        <!-- Echo Showcase Card Widget (4x4) -->
+        <!-- Aria Showcase Card Widget (4x4) -->
         <receiver
-            android:name=".widget.EchoShowcaseWidgetReceiver"
+            android:name=".widget.AriaShowcaseWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_showcase_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="echo.music.iad1tya.widget.PLAY_PAUSE" />
-                <action android:name="echo.music.iad1tya.widget.LIKE" />
-                <action android:name="echo.music.iad1tya.widget.NEXT" />
-                <action android:name="echo.music.iad1tya.widget.PREVIOUS" />
-                <action android:name="echo.music.iad1tya.widget.UPDATE_WIDGET" />
+                <action android:name="com.aria.music.widget.PLAY_PAUSE" />
+                <action android:name="com.aria.music.widget.LIKE" />
+                <action android:name="com.aria.music.widget.NEXT" />
+                <action android:name="com.aria.music.widget.PREVIOUS" />
+                <action android:name="com.aria.music.widget.UPDATE_WIDGET" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/echo_showcase_widget_info" />
         </receiver>
 
-        <!-- Echo Slim Pill Strip Widget (4x1) -->
+        <!-- Aria Slim Pill Strip Widget (4x1) -->
         <receiver
-            android:name=".widget.EchoSlimWidgetReceiver"
+            android:name=".widget.AriaSlimWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_slim_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="echo.music.iad1tya.widget.PLAY_PAUSE" />
-                <action android:name="echo.music.iad1tya.widget.LIKE" />
-                <action android:name="echo.music.iad1tya.widget.NEXT" />
-                <action android:name="echo.music.iad1tya.widget.PREVIOUS" />
-                <action android:name="echo.music.iad1tya.widget.UPDATE_WIDGET" />
+                <action android:name="com.aria.music.widget.PLAY_PAUSE" />
+                <action android:name="com.aria.music.widget.LIKE" />
+                <action android:name="com.aria.music.widget.NEXT" />
+                <action android:name="com.aria.music.widget.PREVIOUS" />
+                <action android:name="com.aria.music.widget.UPDATE_WIDGET" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/echo_slim_widget_info" />
         </receiver>
 
-        <!-- Echo Vinyl Square Turntable Widget (2x2/3x3) -->
+        <!-- Aria Vinyl Square Turntable Widget (2x2/3x3) -->
         <receiver
-            android:name=".widget.EchoVinylWidgetReceiver"
+            android:name=".widget.AriaVinylWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_vinyl_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="echo.music.iad1tya.widget.PLAY_PAUSE" />
-                <action android:name="echo.music.iad1tya.widget.LIKE" />
-                <action android:name="echo.music.iad1tya.widget.NEXT" />
-                <action android:name="echo.music.iad1tya.widget.PREVIOUS" />
-                <action android:name="echo.music.iad1tya.widget.UPDATE_WIDGET" />
+                <action android:name="com.aria.music.widget.PLAY_PAUSE" />
+                <action android:name="com.aria.music.widget.LIKE" />
+                <action android:name="com.aria.music.widget.NEXT" />
+                <action android:name="com.aria.music.widget.PREVIOUS" />
+                <action android:name="com.aria.music.widget.UPDATE_WIDGET" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/echo_vinyl_widget_info" />
         </receiver>
 
-        <!-- Echo Vintage Cream Turntable Widget (4x2) -->
+        <!-- Aria Vintage Cream Turntable Widget (4x2) -->
         <receiver
-            android:name=".widget.EchoVintageWidgetReceiver"
+            android:name=".widget.AriaVintageWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_vintage_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="echo.music.iad1tya.widget.PLAY_PAUSE" />
-                <action android:name="echo.music.iad1tya.widget.LIKE" />
-                <action android:name="echo.music.iad1tya.widget.NEXT" />
-                <action android:name="echo.music.iad1tya.widget.PREVIOUS" />
-                <action android:name="echo.music.iad1tya.widget.UPDATE_WIDGET" />
+                <action android:name="com.aria.music.widget.PLAY_PAUSE" />
+                <action android:name="com.aria.music.widget.LIKE" />
+                <action android:name="com.aria.music.widget.NEXT" />
+                <action android:name="com.aria.music.widget.PREVIOUS" />
+                <action android:name="com.aria.music.widget.UPDATE_WIDGET" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/echo_vintage_widget_info" />
         </receiver>
 
-        <!-- Echo Adaptive Player Widget (2-in-1 Compact / Expanded Queue) -->
+        <!-- Aria Adaptive Player Widget (2-in-1 Compact / Expanded Queue) -->
         <receiver
-            android:name=".widget.EchoAdaptiveWidgetReceiver"
+            android:name=".widget.AriaAdaptiveWidgetReceiver"
             android:exported="true"
             android:label="@string/widget_adaptive_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="echo.music.iad1tya.widget.PLAY_PAUSE" />
-                <action android:name="echo.music.iad1tya.widget.NEXT" />
-                <action android:name="echo.music.iad1tya.widget.PREVIOUS" />
-                <action android:name="echo.music.iad1tya.widget.SHUFFLE" />
-                <action android:name="echo.music.iad1tya.widget.REPEAT" />
-                <action android:name="echo.music.iad1tya.widget.SKIP_TO_QUEUE_ITEM" />
-                <action android:name="com.music.echo.widget.SKIP_TO_QUEUE_ITEM" />
-                <action android:name="echo.music.iad1tya.widget.UPDATE_WIDGET" />
+                <action android:name="com.aria.music.widget.PLAY_PAUSE" />
+                <action android:name="com.aria.music.widget.NEXT" />
+                <action android:name="com.aria.music.widget.PREVIOUS" />
+                <action android:name="com.aria.music.widget.SHUFFLE" />
+                <action android:name="com.aria.music.widget.REPEAT" />
+                <action android:name="com.aria.music.widget.SKIP_TO_QUEUE_ITEM" />
+                <action android:name="com.aria.app.widget.SKIP_TO_QUEUE_ITEM" />
+                <action android:name="com.aria.music.widget.UPDATE_WIDGET" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -547,7 +547,7 @@
 
 
         <activity
-            android:name="com.music.echo.discord.DiscordOAuthCallbackActivity"
+            android:name="com.aria.app.discord.DiscordOAuthCallbackActivity"
             android:exported="true"
             android:launchMode="singleTop"
             android:noHistory="true">
@@ -574,9 +574,9 @@
             android:label="@string/widget_recognizer_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="echo.music.iad1tya.widget.recognizer.TAP_MIC" />
-                <action android:name="echo.music.iad1tya.widget.recognizer.UPDATE" />
-                <action android:name="echo.music.iad1tya.widget.recognizer.RESET" />
+                <action android:name="com.aria.music.widget.recognizer.TAP_MIC" />
+                <action android:name="com.aria.music.widget.recognizer.UPDATE" />
+                <action android:name="com.aria.music.widget.recognizer.RESET" />
             </intent-filter>
 
             <meta-data

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import android.content.Intent
 import android.widget.Toast
@@ -41,24 +41,24 @@ import coil3.SingletonImageLoader
 import coil3.annotation.DelicateCoilApi
 import coil3.annotation.ExperimentalCoilApi
 import coil3.imageLoader
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.ExportDirectoryUriKey
-import echo.music.iad1tya.constants.ExportingSongIdsKey
-import echo.music.iad1tya.constants.MaxImageCacheSizeKey
-import echo.music.iad1tya.constants.MaxSongCacheSizeKey
-import echo.music.iad1tya.extensions.tryOrNull
-import echo.music.iad1tya.playback.AudioExportService
-import echo.music.iad1tya.ui.component.ActionPromptDialog
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.ui.utils.formatFileSize
-import echo.music.iad1tya.utils.launchSafely
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.ExportDirectoryUriKey
+import com.aria.music.constants.ExportingSongIdsKey
+import com.aria.music.constants.MaxImageCacheSizeKey
+import com.aria.music.constants.MaxSongCacheSizeKey
+import com.aria.music.extensions.tryOrNull
+import com.aria.music.playback.AudioExportService
+import com.aria.music.ui.component.ActionPromptDialog
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.ui.utils.formatFileSize
+import com.aria.music.utils.launchSafely
+import com.aria.music.utils.rememberPreference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -208,7 +208,7 @@ fun StorageSettings(
       onConfirm = {
         androidx.media3.exoplayer.offline.DownloadService.sendRemoveAllDownloads(
           context,
-          echo.music.iad1tya.playback.ExoDownloadService::class.java,
+          com.aria.music.playback.ExoDownloadService::class.java,
           false,
         )
         clearDownloads = false

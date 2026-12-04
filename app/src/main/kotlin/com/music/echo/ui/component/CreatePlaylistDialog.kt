@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.component
+package com.aria.music.ui.component
 
 import android.widget.Toast
 import androidx.compose.foundation.clickable
@@ -22,12 +22,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.music.innertube.YouTube
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.InnerTubeCookieKey
-import echo.music.iad1tya.db.entities.PlaylistEntity
-import echo.music.iad1tya.extensions.isSyncEnabled
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalDatabase
+import com.aria.music.R
+import com.aria.music.constants.InnerTubeCookieKey
+import com.aria.music.db.entities.PlaylistEntity
+import com.aria.music.extensions.isSyncEnabled
+import com.aria.music.utils.rememberPreference
 import java.time.LocalDateTime
 import java.util.logging.Logger
 import kotlinx.coroutines.Dispatchers

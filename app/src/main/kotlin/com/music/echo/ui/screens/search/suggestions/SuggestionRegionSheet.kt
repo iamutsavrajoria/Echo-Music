@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.search.suggestions
+package com.aria.music.ui.screens.search.suggestions
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.clickable
@@ -19,7 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import echo.music.iad1tya.constants.SuggestionRegionSlugToName
+import com.aria.music.constants.SuggestionRegionSlugToName
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)

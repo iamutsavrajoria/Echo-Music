@@ -1,4 +1,4 @@
-package echo.music.iad1tya.db.entities
+package com.aria.music.db.entities
 
 import androidx.compose.runtime.Immutable
 import androidx.room.ColumnInfo

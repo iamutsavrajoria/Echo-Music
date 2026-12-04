@@ -1,7 +1,7 @@
-package echo.music.domain.repositories
+package com.aria.domain.repositories
 
-import echo.music.domain.models.Playlist
-import echo.music.domain.models.Song
+import com.aria.domain.models.Playlist
+import com.aria.domain.models.Song
 import kotlinx.coroutines.flow.Flow
 
 interface PlaylistRepository {

@@ -1,9 +1,9 @@
-package echo.music.iad1tya.generate
+package com.aria.music.generate
 
-import echo.music.iad1tya.db.daos.RecommendationExclusionDao
-import echo.music.iad1tya.db.entities.RecommendationExclusionEntity
-import echo.music.iad1tya.viewmodels.GenerateUiState
-import echo.music.iad1tya.viewmodels.GenerateViewModel
+import com.aria.music.db.daos.RecommendationExclusionDao
+import com.aria.music.db.entities.RecommendationExclusionEntity
+import com.aria.music.viewmodels.GenerateUiState
+import com.aria.music.viewmodels.GenerateViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow

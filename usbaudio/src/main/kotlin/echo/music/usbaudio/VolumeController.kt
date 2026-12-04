@@ -1,6 +1,6 @@
-package echo.music.usbaudio
+package com.aria.usbaudio
 
-import echo.music.usbaudio.model.VolumeMode
+import com.aria.usbaudio.model.VolumeMode
 import kotlin.math.log10
 import kotlin.math.pow
 

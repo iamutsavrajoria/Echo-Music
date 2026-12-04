@@ -1,6 +1,6 @@
-package echo.music.iad1tya.lyrics
+package com.aria.music.lyrics
 
-import echo.music.iad1tya.constants.PreferredLyricsProvider
+import com.aria.music.constants.PreferredLyricsProvider
 
 object LyricsProviderRegistry {
   private val providerMap =

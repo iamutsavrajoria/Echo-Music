@@ -1,4 +1,4 @@
-package echo.music.iad1tya.playback
+package com.aria.music.playback
 
 import androidx.media3.common.Player
 import org.junit.Assert.assertFalse

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.playback
+package com.aria.music.playback
 
 import android.content.Context
 import androidx.media3.common.MediaItem
@@ -11,21 +11,21 @@ import androidx.media3.common.Player.REPEAT_MODE_OFF
 import androidx.media3.common.Player.STATE_ENDED
 import androidx.media3.common.Timeline
 import androidx.media3.exoplayer.ExoPlayer
-import echo.music.iad1tya.constants.SponsorBlockEnabledKey
-import echo.music.iad1tya.data.SponsorBlockRepository
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.extensions.currentMetadata
-import echo.music.iad1tya.extensions.getCurrentQueueIndex
-import echo.music.iad1tya.extensions.getQueueWindows
-import echo.music.iad1tya.extensions.metadata
-import echo.music.iad1tya.extensions.togglePlayPause
-import echo.music.iad1tya.models.SponsorBlockSegment
-import echo.music.iad1tya.playback.MusicService.MusicBinder
-import echo.music.iad1tya.playback.queues.Queue
-import echo.music.iad1tya.utils.PlaybackLogLevel
-import echo.music.iad1tya.utils.PlaybackLogManager
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.constants.SponsorBlockEnabledKey
+import com.aria.music.data.SponsorBlockRepository
+import com.aria.music.db.MusicDatabase
+import com.aria.music.extensions.currentMetadata
+import com.aria.music.extensions.getCurrentQueueIndex
+import com.aria.music.extensions.getQueueWindows
+import com.aria.music.extensions.metadata
+import com.aria.music.extensions.togglePlayPause
+import com.aria.music.models.SponsorBlockSegment
+import com.aria.music.playback.MusicService.MusicBinder
+import com.aria.music.playback.queues.Queue
+import com.aria.music.utils.PlaybackLogLevel
+import com.aria.music.utils.PlaybackLogManager
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.reportException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -117,8 +117,8 @@ class PlayerConnection(
     Timber.tag(TAG).d("PlayerConnection state flows initialized successfully")
   }
 
-  val lanSync: echo.music.iad1tya.lansync.LanSyncManager by lazy {
-    echo.music.iad1tya.lansync.LanSyncManager.getInstance(this.context)
+  val lanSync: com.aria.music.lansync.LanSyncManager by lazy {
+    com.aria.music.lansync.LanSyncManager.getInstance(this.context)
   }
 
   val isEffectivelyPlaying =
@@ -158,7 +158,7 @@ class PlayerConnection(
           } catch (_: Exception) {
             androidx.media3.common.C.TIME_UNSET
           }
-        echo.music.iad1tya.playback.PlaybackCutoffGuard.computeEffectiveDuration(
+        com.aria.music.playback.PlaybackCutoffGuard.computeEffectiveDuration(
           meta?.duration,
           playerDur,
         )

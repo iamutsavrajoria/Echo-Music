@@ -1,15 +1,15 @@
-package com.music.echo.di
+package com.aria.app.di
 
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import echo.music.core.repository.PlaylistRepositoryImpl
-import echo.music.core.repository.SongRepositoryImpl
-import echo.music.domain.repositories.PlaylistRepository
-import echo.music.domain.repositories.SongRepository
-import echo.music.iad1tya.musicflow.MusicFlowFeedSource
-import echo.music.iad1tya.musicflow.MusicFlowRepository
+import com.aria.core.repository.PlaylistRepositoryImpl
+import com.aria.core.repository.SongRepositoryImpl
+import com.aria.domain.repositories.PlaylistRepository
+import com.aria.domain.repositories.SongRepository
+import com.aria.music.musicflow.MusicFlowFeedSource
+import com.aria.music.musicflow.MusicFlowRepository
 import javax.inject.Singleton
 
 @Module

@@ -1,10 +1,10 @@
-package echo.music.iad1tya.lyrics
+package com.aria.music.lyrics
 
 import android.content.Context
 import com.music.paxsenix.Paxsenix
-import echo.music.iad1tya.constants.EnablePaxsenixKey
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.get
+import com.aria.music.constants.EnablePaxsenixKey
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.get
 import timber.log.Timber
 
 object PaxSenixLyricsProvider : LyricsProvider {

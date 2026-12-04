@@ -1,16 +1,16 @@
-package echo.music.iad1tya.discord
+package com.aria.music.discord
 
 import android.content.Context
 import android.net.Uri
 import androidx.datastore.preferences.core.edit
-import echo.music.iad1tya.BuildConfig
-import echo.music.iad1tya.constants.DiscordAvatarUrlKey
-import echo.music.iad1tya.constants.DiscordNameKey
-import echo.music.iad1tya.constants.DiscordRefreshTokenKey
-import echo.music.iad1tya.constants.DiscordTokenExpiresAtKey
-import echo.music.iad1tya.constants.DiscordTokenKey
-import echo.music.iad1tya.constants.DiscordUsernameKey
-import echo.music.iad1tya.utils.dataStore
+import com.aria.music.BuildConfig
+import com.aria.music.constants.DiscordAvatarUrlKey
+import com.aria.music.constants.DiscordNameKey
+import com.aria.music.constants.DiscordRefreshTokenKey
+import com.aria.music.constants.DiscordTokenExpiresAtKey
+import com.aria.music.constants.DiscordTokenKey
+import com.aria.music.constants.DiscordUsernameKey
+import com.aria.music.utils.dataStore
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL

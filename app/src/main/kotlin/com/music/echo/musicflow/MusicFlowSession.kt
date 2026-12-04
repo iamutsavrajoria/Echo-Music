@@ -1,4 +1,4 @@
-package echo.music.iad1tya.musicflow
+package com.aria.music.musicflow
 
 import javax.inject.Inject
 import javax.inject.Singleton

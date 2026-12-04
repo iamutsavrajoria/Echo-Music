@@ -1,4 +1,4 @@
-package echo.music.iad1tya.viewmodels
+package com.aria.music.viewmodels
 
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
@@ -13,13 +13,13 @@ import com.music.innertube.models.filterVideoSongs
 import com.music.innertube.pages.PodcastPage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.constants.HideVideoSongsKey
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.utils.PodcastProgress
-import echo.music.iad1tya.utils.PodcastShowStore
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.get
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.constants.HideVideoSongsKey
+import com.aria.music.db.MusicDatabase
+import com.aria.music.utils.PodcastProgress
+import com.aria.music.utils.PodcastShowStore
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.get
+import com.aria.music.utils.reportException
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

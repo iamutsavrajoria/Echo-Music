@@ -1,4 +1,4 @@
-package echo.music.iad1tya.canvas
+package com.aria.music.canvas
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

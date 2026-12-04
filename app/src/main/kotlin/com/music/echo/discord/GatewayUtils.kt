@@ -1,4 +1,4 @@
-package echo.music.iad1tya.discord
+package com.aria.music.discord
 
 object GatewayOp {
   const val DISPATCH = 0

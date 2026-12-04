@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
@@ -38,11 +38,11 @@ import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.edit
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.DislikedSongsKey
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalDatabase
+import com.aria.music.R
+import com.aria.music.constants.DislikedSongsKey
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.rememberPreference
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 

@@ -1,4 +1,4 @@
-package echo.music.domain.models
+package com.aria.domain.models
 
 data class Song(
   val id: String,

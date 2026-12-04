@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens
+package com.aria.music.ui.screens
 
 import android.app.Activity
 import androidx.compose.animation.core.tween
@@ -20,57 +20,57 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.dialog
 import androidx.navigation.navArgument
 import com.music.innertube.pages.PodcastPage
-import echo.music.iad1tya.constants.DarkModeKey
-import echo.music.iad1tya.constants.PureBlackKey
-import echo.music.iad1tya.echomusic.changelog.ChangelogScreen
-import echo.music.iad1tya.echomusic.commitscreen.CommitScreen
-import echo.music.iad1tya.echomusic.updater.UpdateScreen
-import echo.music.iad1tya.ui.screens.ambient.AmbientModeScreen
-import echo.music.iad1tya.ui.screens.artist.ArtistAlbumsScreen
-import echo.music.iad1tya.ui.screens.artist.ArtistItemsScreen
-import echo.music.iad1tya.ui.screens.artist.ArtistScreen
-import echo.music.iad1tya.ui.screens.artist.ArtistSongsScreen
-import echo.music.iad1tya.ui.screens.equalizer.EqScreen
-import echo.music.iad1tya.ui.screens.equalizer.axion.AxionEqScreen
-import echo.music.iad1tya.ui.screens.generate.GenerateScreen
-import echo.music.iad1tya.ui.screens.library.LibraryScreen
-import echo.music.iad1tya.ui.screens.library.PlaylistFolderScreen
-import echo.music.iad1tya.ui.screens.library.LocalSongScreen
-import echo.music.iad1tya.ui.screens.musicflow.MusicFlowScreen
-import echo.music.iad1tya.ui.screens.playlist.AutoPlaylistScreen
-import echo.music.iad1tya.ui.screens.playlist.BottomPlaylistScreen
-import echo.music.iad1tya.ui.screens.playlist.CachePlaylistScreen
-import echo.music.iad1tya.ui.screens.playlist.LocalPlaylistScreen
-import echo.music.iad1tya.ui.screens.playlist.OnlinePlaylistScreen
-import echo.music.iad1tya.ui.screens.playlist.SpotifyPlaylistDetailScreen
-import echo.music.iad1tya.ui.screens.playlist.TopPlaylistScreen
-import echo.music.iad1tya.ui.screens.recognition.RecognitionHistoryScreen
-import echo.music.iad1tya.ui.screens.recognition.RecognitionScreen
-import echo.music.iad1tya.ui.screens.search.OnlineSearchResult
-import echo.music.iad1tya.ui.screens.search.SearchScreen
-import echo.music.iad1tya.ui.screens.settings.AboutScreen
-import echo.music.iad1tya.ui.screens.settings.AccountSettingsScreen
-import echo.music.iad1tya.ui.screens.settings.AiSettings
-import echo.music.iad1tya.ui.screens.settings.AppIconSettingsScreen
-import echo.music.iad1tya.ui.screens.settings.AppearanceSettings
-import echo.music.iad1tya.ui.screens.settings.BackupAndRestore
-import echo.music.iad1tya.ui.screens.settings.BlockedArtistsScreen
-import echo.music.iad1tya.ui.screens.settings.ContentSettings
-import echo.music.iad1tya.ui.screens.settings.DarkMode
-import echo.music.iad1tya.ui.screens.settings.DislikedSongsScreen
-import echo.music.iad1tya.ui.screens.settings.EchoConnectSettingsScreen
-import echo.music.iad1tya.ui.screens.settings.GlassEffectSettings
-import echo.music.iad1tya.ui.screens.settings.MusicFlowSettings
-import echo.music.iad1tya.ui.screens.settings.PlayerSettings
-import echo.music.iad1tya.ui.screens.settings.PrivacySettings
-import echo.music.iad1tya.ui.screens.settings.SettingsScreen
-import echo.music.iad1tya.ui.screens.settings.StorageSettings
-import echo.music.iad1tya.ui.screens.settings.ThemeScreen
-import echo.music.iad1tya.ui.screens.settings.UpdateSettings
-import echo.music.iad1tya.ui.screens.settings.UptimeScreen
-import echo.music.iad1tya.ui.screens.settings.integrations.ListenTogetherSettings
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.constants.DarkModeKey
+import com.aria.music.constants.PureBlackKey
+import com.aria.music.echomusic.changelog.ChangelogScreen
+import com.aria.music.echomusic.commitscreen.CommitScreen
+import com.aria.music.echomusic.updater.UpdateScreen
+import com.aria.music.ui.screens.ambient.AmbientModeScreen
+import com.aria.music.ui.screens.artist.ArtistAlbumsScreen
+import com.aria.music.ui.screens.artist.ArtistItemsScreen
+import com.aria.music.ui.screens.artist.ArtistScreen
+import com.aria.music.ui.screens.artist.ArtistSongsScreen
+import com.aria.music.ui.screens.equalizer.EqScreen
+import com.aria.music.ui.screens.equalizer.axion.AxionEqScreen
+import com.aria.music.ui.screens.generate.GenerateScreen
+import com.aria.music.ui.screens.library.LibraryScreen
+import com.aria.music.ui.screens.library.PlaylistFolderScreen
+import com.aria.music.ui.screens.library.LocalSongScreen
+import com.aria.music.ui.screens.musicflow.MusicFlowScreen
+import com.aria.music.ui.screens.playlist.AutoPlaylistScreen
+import com.aria.music.ui.screens.playlist.BottomPlaylistScreen
+import com.aria.music.ui.screens.playlist.CachePlaylistScreen
+import com.aria.music.ui.screens.playlist.LocalPlaylistScreen
+import com.aria.music.ui.screens.playlist.OnlinePlaylistScreen
+import com.aria.music.ui.screens.playlist.SpotifyPlaylistDetailScreen
+import com.aria.music.ui.screens.playlist.TopPlaylistScreen
+import com.aria.music.ui.screens.recognition.RecognitionHistoryScreen
+import com.aria.music.ui.screens.recognition.RecognitionScreen
+import com.aria.music.ui.screens.search.OnlineSearchResult
+import com.aria.music.ui.screens.search.SearchScreen
+import com.aria.music.ui.screens.settings.AboutScreen
+import com.aria.music.ui.screens.settings.AccountSettingsScreen
+import com.aria.music.ui.screens.settings.AiSettings
+import com.aria.music.ui.screens.settings.AppIconSettingsScreen
+import com.aria.music.ui.screens.settings.AppearanceSettings
+import com.aria.music.ui.screens.settings.BackupAndRestore
+import com.aria.music.ui.screens.settings.BlockedArtistsScreen
+import com.aria.music.ui.screens.settings.ContentSettings
+import com.aria.music.ui.screens.settings.DarkMode
+import com.aria.music.ui.screens.settings.DislikedSongsScreen
+import com.aria.music.ui.screens.settings.AriaConnectSettingsScreen
+import com.aria.music.ui.screens.settings.GlassEffectSettings
+import com.aria.music.ui.screens.settings.MusicFlowSettings
+import com.aria.music.ui.screens.settings.PlayerSettings
+import com.aria.music.ui.screens.settings.PrivacySettings
+import com.aria.music.ui.screens.settings.SettingsScreen
+import com.aria.music.ui.screens.settings.StorageSettings
+import com.aria.music.ui.screens.settings.ThemeScreen
+import com.aria.music.ui.screens.settings.UpdateSettings
+import com.aria.music.ui.screens.settings.UptimeScreen
+import com.aria.music.ui.screens.settings.integrations.ListenTogetherSettings
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.utils.rememberPreference
 
 @OptIn(ExperimentalMaterial3Api::class)
 fun NavGraphBuilder.navigationBuilder(
@@ -84,7 +84,7 @@ fun NavGraphBuilder.navigationBuilder(
   }
 
   composable(Screens.Podcast.route) {
-    echo.music.iad1tya.ui.screens.podcast.PodcastsScreen(navController = navController)
+    com.aria.music.ui.screens.podcast.PodcastsScreen(navController = navController)
   }
 
   composable(Screens.Search.route) {
@@ -124,14 +124,14 @@ fun NavGraphBuilder.navigationBuilder(
     popEnterTransition = { fadeIn(tween(300)) },
     popExitTransition = { fadeOut(tween(300)) },
   ) {
-    echo.music.iad1tya.ui.screens.podcast.PodcastVideoScreen(navController)
+    com.aria.music.ui.screens.podcast.PodcastVideoScreen(navController)
   }
 
   composable("local_songs") { LocalSongScreen(navController) }
 
   composable("stats") { StatsScreen(navController) }
 
-  composable("wrapped") { com.music.echo.ui.screens.wrapped.WrappedScreen(navController) }
+  composable("wrapped") { com.aria.app.ui.screens.wrapped.WrappedScreen(navController) }
 
   composable("mood_and_genres") { MoodAndGenresScreen(navController, scrollBehavior) }
 
@@ -345,7 +345,7 @@ fun NavGraphBuilder.navigationBuilder(
   composable(
     route = "settings/echo_connect",
   ) {
-    EchoConnectSettingsScreen(navController, scrollBehavior)
+    AriaConnectSettingsScreen(navController, scrollBehavior)
   }
 
   composable(
@@ -383,10 +383,10 @@ fun NavGraphBuilder.navigationBuilder(
   }
 
   composable("ambient_settings") {
-    echo.music.iad1tya.ui.screens.settings.AmbientSettingsScreen(navController)
+    com.aria.music.ui.screens.settings.AmbientSettingsScreen(navController)
   }
   composable("settings/ambient") {
-    echo.music.iad1tya.ui.screens.settings.AmbientSettingsScreen(navController)
+    com.aria.music.ui.screens.settings.AmbientSettingsScreen(navController)
   }
 
   composable(
@@ -420,7 +420,7 @@ fun NavGraphBuilder.navigationBuilder(
         },
       ),
   ) { backStackEntry ->
-    echo.music.iad1tya.ui.screens.settings.HapticsSettings(
+    com.aria.music.ui.screens.settings.HapticsSettings(
       navController = navController,
       scrollBehavior = scrollBehavior,
       activity = activity,
@@ -434,18 +434,18 @@ fun NavGraphBuilder.navigationBuilder(
   }
 
   composable("settings/appearance/font") {
-    com.music.echo.ui.screens.settings.FontSelectionScreen(navController, scrollBehavior)
+    com.aria.app.ui.screens.settings.FontSelectionScreen(navController, scrollBehavior)
   }
 
   composable("settings/listening_summary") {
-    com.music.echo.ui.screens.ListeningSummaryScreen(navController)
+    com.aria.app.ui.screens.ListeningSummaryScreen(navController)
   }
 
   composable(
     route = "detailed_listening_history/{startTimestamp}",
     arguments = listOf(navArgument("startTimestamp") { type = NavType.StringType }),
   ) {
-    echo.music.iad1tya.ui.screens.DetailedListeningHistoryScreen(navController)
+    com.aria.music.ui.screens.DetailedListeningHistoryScreen(navController)
   }
 
   composable("settings/appearance/liquidglass") {
@@ -566,21 +566,21 @@ fun NavGraphBuilder.navigationBuilder(
   }
 
   composable("settings/extensions") {
-    com.music.echo.ui.screens.settings.ExtensionSettingsScreen(
+    com.aria.app.ui.screens.settings.ExtensionSettingsScreen(
       navController = navController,
       scrollBehavior = scrollBehavior,
     )
   }
   composable("settings/discord") {
-    echo.music.iad1tya.ui.screens.settings.DiscordSettings(navController, scrollBehavior)
+    com.aria.music.ui.screens.settings.DiscordSettings(navController, scrollBehavior)
   }
 
   composable("settings/lastfm") {
-    echo.music.iad1tya.ui.screens.settings.LastFMSettingsScreen(navController)
+    com.aria.music.ui.screens.settings.LastFMSettingsScreen(navController)
   }
 
   composable("settings/discord/experimental") {
-    echo.music.iad1tya.ui.screens.settings.DiscordExperimental(navController)
+    com.aria.music.ui.screens.settings.DiscordExperimental(navController)
   }
 
   composable("settings/spotify_import") { SpotifyImportScreen(navController) }
@@ -590,7 +590,7 @@ fun NavGraphBuilder.navigationBuilder(
       remember(backStackEntry) {
         runCatching { navController.getBackStackEntry("settings/spotify_import") }.getOrNull()
       }
-    val viewModel: echo.music.iad1tya.spotifyimport.SpotifyImportViewModel =
+    val viewModel: com.aria.music.spotifyimport.SpotifyImportViewModel =
       if (parentEntry != null) {
         androidx.hilt.navigation.compose.hiltViewModel(parentEntry)
       } else {
@@ -643,9 +643,9 @@ fun NavGraphBuilder.navigationBuilder(
     val entryPoint =
       dagger.hilt.android.EntryPointAccessors.fromApplication(
         context.applicationContext,
-        com.music.echo.cloud.CloudEntryPoint::class.java,
+        com.aria.app.cloud.CloudEntryPoint::class.java,
       )
-    com.music.echo.ui.screens.settings.cloud.NavidromeLoginScreen(
+    com.aria.app.ui.screens.settings.cloud.NavidromeLoginScreen(
       navController,
       entryPoint.navidromeRepository(),
     )
@@ -656,9 +656,9 @@ fun NavGraphBuilder.navigationBuilder(
     val entryPoint =
       dagger.hilt.android.EntryPointAccessors.fromApplication(
         context.applicationContext,
-        com.music.echo.cloud.CloudEntryPoint::class.java,
+        com.aria.app.cloud.CloudEntryPoint::class.java,
       )
-    com.music.echo.ui.screens.settings.cloud.NavidromeDashboardScreen(
+    com.aria.app.ui.screens.settings.cloud.NavidromeDashboardScreen(
       navController,
       entryPoint.navidromeRepository(),
     )
@@ -669,9 +669,9 @@ fun NavGraphBuilder.navigationBuilder(
     val entryPoint =
       dagger.hilt.android.EntryPointAccessors.fromApplication(
         context.applicationContext,
-        com.music.echo.cloud.CloudEntryPoint::class.java,
+        com.aria.app.cloud.CloudEntryPoint::class.java,
       )
-    com.music.echo.ui.screens.settings.cloud.JellyfinLoginScreen(
+    com.aria.app.ui.screens.settings.cloud.JellyfinLoginScreen(
       navController,
       entryPoint.jellyfinRepository(),
     )
@@ -682,9 +682,9 @@ fun NavGraphBuilder.navigationBuilder(
     val entryPoint =
       dagger.hilt.android.EntryPointAccessors.fromApplication(
         context.applicationContext,
-        com.music.echo.cloud.CloudEntryPoint::class.java,
+        com.aria.app.cloud.CloudEntryPoint::class.java,
       )
-    com.music.echo.ui.screens.settings.cloud.JellyfinDashboardScreen(
+    com.aria.app.ui.screens.settings.cloud.JellyfinDashboardScreen(
       navController,
       entryPoint.jellyfinRepository(),
     )

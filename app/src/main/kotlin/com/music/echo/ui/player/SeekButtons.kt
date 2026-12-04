@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.player
+package com.aria.music.ui.player
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -14,7 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
-import echo.music.iad1tya.R
+import com.aria.music.R
 
 @Composable
 fun SeekButtons(enabled: Boolean, color: Color, onSeek: (Long) -> Unit) {

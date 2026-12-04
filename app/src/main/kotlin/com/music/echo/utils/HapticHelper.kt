@@ -1,4 +1,4 @@
-package com.music.echo.utils
+package com.aria.app.utils
 
 import android.content.Context
 import android.os.Build
@@ -20,14 +20,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import echo.music.iad1tya.constants.EnableClickHapticsKey
-import echo.music.iad1tya.constants.EnableHapticsKey
-import echo.music.iad1tya.constants.EnableLongPressHapticsKey
-import echo.music.iad1tya.constants.EnableScrollEdgeHapticsKey
-import echo.music.iad1tya.constants.EnableSliderHapticsKey
-import echo.music.iad1tya.constants.HapticIntensity
-import echo.music.iad1tya.constants.HapticIntensityKey
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.constants.EnableClickHapticsKey
+import com.aria.music.constants.EnableHapticsKey
+import com.aria.music.constants.EnableLongPressHapticsKey
+import com.aria.music.constants.EnableScrollEdgeHapticsKey
+import com.aria.music.constants.EnableSliderHapticsKey
+import com.aria.music.constants.HapticIntensity
+import com.aria.music.constants.HapticIntensityKey
+import com.aria.music.utils.rememberPreference
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 enum class HapticType {

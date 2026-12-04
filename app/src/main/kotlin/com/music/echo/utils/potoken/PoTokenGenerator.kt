@@ -1,7 +1,7 @@
-package echo.music.iad1tya.utils.potoken
+package com.aria.music.utils.potoken
 
 import android.webkit.CookieManager
-import echo.music.iad1tya.utils.cipher.CipherDeobfuscator
+import com.aria.music.utils.cipher.CipherDeobfuscator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.TimeoutCancellationException

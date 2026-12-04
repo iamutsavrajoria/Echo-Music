@@ -1,4 +1,4 @@
-package echo.music.iad1tya.canvas
+package com.aria.music.canvas
 
 import com.music.innertube.NewPipeExtractor
 import com.music.innertube.YouTube

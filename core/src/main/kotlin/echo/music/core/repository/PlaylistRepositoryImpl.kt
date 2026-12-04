@@ -1,11 +1,11 @@
-package echo.music.core.repository
+package com.aria.core.repository
 
-import echo.music.core.mapping.toDomain
-import echo.music.domain.models.Playlist as DomainPlaylist
-import echo.music.domain.models.Song as DomainSong
-import echo.music.domain.repositories.PlaylistRepository
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.entities.PlaylistSongMap
+import com.aria.core.mapping.toDomain
+import com.aria.domain.models.Playlist as DomainPlaylist
+import com.aria.domain.models.Song as DomainSong
+import com.aria.domain.repositories.PlaylistRepository
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.entities.PlaylistSongMap
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow

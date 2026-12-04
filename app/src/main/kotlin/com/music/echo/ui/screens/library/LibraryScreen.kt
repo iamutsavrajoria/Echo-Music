@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.library
+package com.aria.music.ui.screens.library
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -55,17 +55,17 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.ChipSortTypeKey
-import echo.music.iad1tya.constants.LibraryFilter
-import echo.music.iad1tya.ui.component.ChipsRow
-import echo.music.iad1tya.ui.component.DefaultDialog
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.utils.onlinePlaylistIdFromUrl
-import echo.music.iad1tya.utils.onlinePlaylistRoute
-import echo.music.iad1tya.utils.rememberEnumPreference
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.constants.ChipSortTypeKey
+import com.aria.music.constants.LibraryFilter
+import com.aria.music.ui.component.ChipsRow
+import com.aria.music.ui.component.DefaultDialog
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.utils.onlinePlaylistIdFromUrl
+import com.aria.music.utils.onlinePlaylistRoute
+import com.aria.music.utils.rememberEnumPreference
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
@@ -367,7 +367,7 @@ fun LibraryScreen(navController: NavController) {
   if (showYoutubeImportDialog) {
     var url by remember { mutableStateOf(TextFieldValue("")) }
     val invalidUrlMessage = stringResource(R.string.invalid_playlist_url)
-    echo.music.iad1tya.ui.component.TextFieldDialog(
+    com.aria.music.ui.component.TextFieldDialog(
       icon = { Icon(painter = painterResource(R.drawable.link), contentDescription = null) },
       title = {
         Column {
@@ -401,7 +401,7 @@ fun LibraryScreen(navController: NavController) {
   }
 
   if (showCreatePlaylistDialog) {
-    echo.music.iad1tya.ui.component.CreatePlaylistDialog(
+    com.aria.music.ui.component.CreatePlaylistDialog(
       onDismiss = { showCreatePlaylistDialog = false },
       initialTextFieldValue = null,
       allowSyncing = true,
@@ -426,7 +426,7 @@ fun LibraryScreen(navController: NavController) {
           color = MaterialTheme.colorScheme.surfaceContainerHighest,
           modifier = Modifier.fillMaxWidth(),
         ) {
-          echo.music.iad1tya.ui.component.PreferenceEntry(
+          com.aria.music.ui.component.PreferenceEntry(
             icon = { Icon(painter = painterResource(R.drawable.add), contentDescription = null) },
             title = { Text(stringResource(R.string.create_playlist_normally)) },
             description = "Standard playlist creation",
@@ -442,7 +442,7 @@ fun LibraryScreen(navController: NavController) {
           color = MaterialTheme.colorScheme.surfaceContainerHighest,
           modifier = Modifier.fillMaxWidth(),
         ) {
-          echo.music.iad1tya.ui.component.PreferenceEntry(
+          com.aria.music.ui.component.PreferenceEntry(
             icon = {
               androidx.compose.foundation.Image(
                 painter = painterResource(R.drawable.ai_pfp),
@@ -463,7 +463,7 @@ fun LibraryScreen(navController: NavController) {
   }
 
   if (showAiPlaylistDialog) {
-    echo.music.iad1tya.ui.component.CreateAiPlaylistDialog(
+    com.aria.music.ui.component.CreateAiPlaylistDialog(
       onDismiss = { showAiPlaylistDialog = false },
       onPlaylistCreated = { playlistId ->
         showAiPlaylistDialog = false
@@ -473,7 +473,7 @@ fun LibraryScreen(navController: NavController) {
   }
 
   if (showTasteGenerationDialog) {
-    echo.music.iad1tya.ui.component.CreateFromTasteDialog(
+    com.aria.music.ui.component.CreateFromTasteDialog(
       onDismiss = { showTasteGenerationDialog = false },
       onPlaylistCreated = { playlistId ->
         showTasteGenerationDialog = false

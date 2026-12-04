@@ -1,8 +1,8 @@
-package com.music.echo.unison
+package com.aria.app.unison
 
-import com.music.echo.unison.models.UnisonEntry
-import com.music.echo.unison.models.UnisonResponse
-import com.music.echo.unison.models.UnisonSearchResponse
+import com.aria.app.unison.models.UnisonEntry
+import com.aria.app.unison.models.UnisonResponse
+import com.aria.app.unison.models.UnisonSearchResponse
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
@@ -62,7 +62,7 @@ object Unison {
     }
 
     val (cleanTitle, cleanArtist) =
-      com.music.echo.metadata.cleaner.MetadataCleaner.clean(title, artist).toSearchQuery()
+      com.aria.app.metadata.cleaner.MetadataCleaner.clean(title, artist).toSearchQuery()
     if (cleanTitle.isBlank() || cleanArtist.isBlank()) return null
 
     return fetchByMetadata(cleanTitle, cleanArtist, album?.trim(), durationSeconds)
@@ -119,7 +119,7 @@ object Unison {
     durationSeconds: Int,
   ): List<UnisonEntry> {
     val (cleanTitle, cleanArtist) =
-      com.music.echo.metadata.cleaner.MetadataCleaner.clean(title, artist).toSearchQuery()
+      com.aria.app.metadata.cleaner.MetadataCleaner.clean(title, artist).toSearchQuery()
     if (cleanTitle.isBlank() || cleanArtist.isBlank()) return emptyList()
 
     logger?.invoke("Searching Unison lyrics: title=$cleanTitle, artist=$cleanArtist")

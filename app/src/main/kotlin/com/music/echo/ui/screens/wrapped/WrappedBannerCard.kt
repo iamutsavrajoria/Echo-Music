@@ -1,4 +1,4 @@
-package com.music.echo.ui.screens.wrapped
+package com.aria.app.ui.screens.wrapped
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -20,10 +20,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import echo.music.iad1tya.R
+import com.aria.music.R
 
 /**
- * Clean, minimal, Pixel UI / Material You inspired banner card for Echo Wrapped. Adapts to Monet
+ * Clean, minimal, Pixel UI / Material You inspired banner card for Aria Wrapped. Adapts to Monet
  * dynamic color and provides a dismissible cross button.
  */
 @Composable

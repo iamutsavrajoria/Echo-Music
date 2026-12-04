@@ -1,4 +1,4 @@
-package com.music.echo.ui.screens.wrapped
+package com.aria.app.ui.screens.wrapped
 
 import android.content.Context
 import android.content.Intent
@@ -19,9 +19,9 @@ import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.request.allowHardware
 import coil3.toBitmap
-import echo.music.iad1tya.R
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.utils.ComposeToImage
+import com.aria.music.R
+import com.aria.music.db.entities.Song
+import com.aria.music.utils.ComposeToImage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -195,7 +195,7 @@ object WrappedShareHelper {
           color = 0x24FFFFFF.toInt()
         }
 
-      // 2. Header: Echo Music Logo + Wordmark + 2026 WRAPPED
+      // 2. Header: Aria Logo + Wordmark + 2026 WRAPPED
       try {
         val logoDrawable =
           androidx.core.content.ContextCompat.getDrawable(context, R.drawable.ic_launcher_nobg)
@@ -218,7 +218,7 @@ object WrappedShareHelper {
           letterSpacing = -0.04f
           typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
-      canvas.drawText("Echo Music", marginX + 70f, 156f, wordmarkPaint)
+      canvas.drawText("Aria", marginX + 70f, 156f, wordmarkPaint)
 
       val yearPaint =
         Paint().apply {
@@ -529,7 +529,7 @@ object WrappedShareHelper {
         trioY,
         statTrioPaint,
       )
-      canvas.drawText("ECHO MUSIC", marginX + 710f, trioY, statTrioAccentPaint)
+      canvas.drawText("ARIA", marginX + 710f, trioY, statTrioAccentPaint)
 
       // 8. Watermark Footer
       val footerPaint =
@@ -542,7 +542,7 @@ object WrappedShareHelper {
           typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         }
       canvas.drawText(
-        "CRAFTED WITH ECHO MUSIC • ${data.yearLabel} REPLAY • echomusic.app/wrapped",
+        "CRAFTED WITH ARIA • ${data.yearLabel} REPLAY",
         width / 2f,
         1750f,
         footerPaint,
@@ -555,12 +555,12 @@ object WrappedShareHelper {
             ComposeToImage.saveBitmapAsFile(
               context = context,
               bitmap = bitmap,
-              fileName = "Echo_Wrapped_${data.yearLabel}_${System.currentTimeMillis()}",
+              fileName = "Aria_Wrapped_${data.yearLabel}_${System.currentTimeMillis()}",
             )
           } catch (_: Exception) {
             val cachePath = java.io.File(context.cacheDir, "images").apply { mkdirs() }
             val imageFile =
-              java.io.File(cachePath, "Echo_Wrapped_${System.currentTimeMillis()}.png")
+              java.io.File(cachePath, "Aria_Wrapped_${System.currentTimeMillis()}.png")
             java.io.FileOutputStream(imageFile).use { out ->
               bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
             }
@@ -577,12 +577,12 @@ object WrappedShareHelper {
             putExtra(Intent.EXTRA_STREAM, uri)
             putExtra(
               Intent.EXTRA_TEXT,
-              "Here is my ${data.yearLabel} Wrapped on Echo Music! 🎵\nTop Song: ${data.topSong?.title ?: "Various"}\nTop Artist: ${data.topArtist?.title ?: "Various"}\nPersona: ${data.dominantVibe}",
+              "Here is my ${data.yearLabel} Wrapped on Aria! 🎵\nTop Song: ${data.topSong?.title ?: "Various"}\nTop Artist: ${data.topArtist?.title ?: "Various"}\nPersona: ${data.dominantVibe}",
             )
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
           }
         val chooser =
-          Intent.createChooser(intent, "Share Echo Wrapped").apply {
+          Intent.createChooser(intent, "Share Aria Wrapped").apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
           }
         context.startActivity(chooser)

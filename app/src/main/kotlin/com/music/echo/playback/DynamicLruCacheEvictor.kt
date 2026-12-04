@@ -1,4 +1,4 @@
-package com.music.echo.playback
+package com.aria.app.playback
 
 import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi

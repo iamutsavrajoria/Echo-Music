@@ -1,7 +1,7 @@
-package echo.music.domain.usecase
+package com.aria.domain.usecase
 
-import echo.music.domain.models.Song
-import echo.music.domain.repositories.SongRepository
+import com.aria.domain.models.Song
+import com.aria.domain.repositories.SongRepository
 import kotlinx.coroutines.flow.first
 
 class ResolveLocalMixUseCase(

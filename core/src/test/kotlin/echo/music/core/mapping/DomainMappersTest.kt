@@ -1,11 +1,11 @@
-package echo.music.core.mapping
+package com.aria.core.mapping
 
-import echo.music.iad1tya.db.entities.AlbumEntity
-import echo.music.iad1tya.db.entities.ArtistEntity
-import echo.music.iad1tya.db.entities.Playlist as DbPlaylist
-import echo.music.iad1tya.db.entities.PlaylistEntity
-import echo.music.iad1tya.db.entities.Song as DbSong
-import echo.music.iad1tya.db.entities.SongEntity
+import com.aria.music.db.entities.AlbumEntity
+import com.aria.music.db.entities.ArtistEntity
+import com.aria.music.db.entities.Playlist as DbPlaylist
+import com.aria.music.db.entities.PlaylistEntity
+import com.aria.music.db.entities.Song as DbSong
+import com.aria.music.db.entities.SongEntity
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

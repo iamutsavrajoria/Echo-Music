@@ -1,4 +1,4 @@
-package echo.music.iad1tya.echomusic.updater
+package com.aria.music.echomusic.updater
 
 import android.content.Context
 import android.content.Intent
@@ -73,23 +73,23 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.workDataOf
 import coil3.compose.AsyncImage
-import echo.music.iad1tya.BuildConfig
-import echo.music.iad1tya.R
-import echo.music.iad1tya.echomusic.updater.downloadmanager.DownloadNotificationManager
-import echo.music.iad1tya.echomusic.updater.downloadmanager.UpdateDownloadWorker
-import echo.music.iad1tya.ui.component.AnimatedActionButton
-import echo.music.iad1tya.ui.component.ChangelogItem
-import echo.music.iad1tya.ui.component.DefaultDialog
-import echo.music.iad1tya.ui.component.ErrorSnackbar
-import echo.music.iad1tya.ui.component.ExpressiveIconButton
-import echo.music.iad1tya.ui.component.detachedItemShape
-import echo.music.iad1tya.ui.component.endItemShape
-import echo.music.iad1tya.ui.component.leadingItemShape
-import echo.music.iad1tya.ui.component.middleItemShape
-import echo.music.iad1tya.ui.component.parseMarkdown
-import echo.music.iad1tya.ui.utils.parseMarkdownToSections
-import echo.music.iad1tya.ui.utils.parseSimpleMarkdown
-import echo.music.iad1tya.ui.utils.safeOpenUri
+import com.aria.music.BuildConfig
+import com.aria.music.R
+import com.aria.music.echomusic.updater.downloadmanager.DownloadNotificationManager
+import com.aria.music.echomusic.updater.downloadmanager.UpdateDownloadWorker
+import com.aria.music.ui.component.AnimatedActionButton
+import com.aria.music.ui.component.ChangelogItem
+import com.aria.music.ui.component.DefaultDialog
+import com.aria.music.ui.component.ErrorSnackbar
+import com.aria.music.ui.component.ExpressiveIconButton
+import com.aria.music.ui.component.detachedItemShape
+import com.aria.music.ui.component.endItemShape
+import com.aria.music.ui.component.leadingItemShape
+import com.aria.music.ui.component.middleItemShape
+import com.aria.music.ui.component.parseMarkdown
+import com.aria.music.ui.utils.parseMarkdownToSections
+import com.aria.music.ui.utils.parseSimpleMarkdown
+import com.aria.music.ui.utils.safeOpenUri
 import java.io.File
 import java.net.URL
 import java.time.LocalDateTime
@@ -102,12 +102,15 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
+/** Off in Aria until the updater points at Aria's own releases. */
+const val UPDATE_CHECKS_ENABLED = false
+
 data class ChangelogSection(val title: String, val items: List<String>)
 
-sealed class EchoUpdateStatus {
-  object Idle : EchoUpdateStatus()
+sealed class AriaUpdateStatus {
+  object Idle : AriaUpdateStatus()
 
-  object Checking : EchoUpdateStatus()
+  object Checking : AriaUpdateStatus()
 
   data class Available(
     val version: String,
@@ -117,11 +120,11 @@ sealed class EchoUpdateStatus {
     val description: String?,
     val imageUrl: String?,
     val apkUrl: String?,
-  ) : EchoUpdateStatus()
+  ) : AriaUpdateStatus()
 
-  data class NoUpdate(val version: String) : EchoUpdateStatus()
+  data class NoUpdate(val version: String) : AriaUpdateStatus()
 
-  data class Error(val message: String) : EchoUpdateStatus()
+  data class Error(val message: String) : AriaUpdateStatus()
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -130,7 +133,7 @@ fun UpdateScreen(navController: NavHostController) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
   var status by remember {
-    mutableStateOf<EchoUpdateStatus>(EchoUpdateStatus.NoUpdate(BuildConfig.VERSION_NAME))
+    mutableStateOf<AriaUpdateStatus>(AriaUpdateStatus.NoUpdate(BuildConfig.VERSION_NAME))
   }
   var isDownloading by remember { mutableStateOf(false) }
   var downloadProgress by remember { mutableStateOf(0f) }
@@ -188,7 +191,7 @@ fun UpdateScreen(navController: NavHostController) {
   }
 
   fun triggerUpdateCheck() {
-    status = EchoUpdateStatus.Checking
+    status = AriaUpdateStatus.Checking
     scope.launch {
       delay(1000L)
       checkForUpdate(
@@ -201,7 +204,7 @@ fun UpdateScreen(navController: NavHostController) {
           saveUpdateAvailableState(context, isAvailable)
           status =
             if (isAvailable) {
-              EchoUpdateStatus.Available(
+              AriaUpdateStatus.Available(
                 version = tag,
                 changelog = changelog,
                 size = size,
@@ -211,11 +214,11 @@ fun UpdateScreen(navController: NavHostController) {
                 apkUrl = apkUrl,
               )
             } else {
-              EchoUpdateStatus.NoUpdate(tag)
+              AriaUpdateStatus.NoUpdate(tag)
             }
         },
         onError = {
-          status = EchoUpdateStatus.Error(context.getString(R.string.cant_check_updates))
+          status = AriaUpdateStatus.Error(context.getString(R.string.cant_check_updates))
         },
       )
     }
@@ -234,7 +237,7 @@ fun UpdateScreen(navController: NavHostController) {
       LargeTopAppBar(
         title = {
           val titleText =
-            if (status is EchoUpdateStatus.Available) {
+            if (status is AriaUpdateStatus.Available) {
               buildAnnotatedString {
                 append(stringResource(R.string.new_update) + " ")
                 withStyle(
@@ -243,7 +246,7 @@ fun UpdateScreen(navController: NavHostController) {
                     fontWeight = FontWeight.Bold,
                   ),
                 ) {
-                  append((status as EchoUpdateStatus.Available).version)
+                  append((status as AriaUpdateStatus.Available).version)
                 }
               }
             } else {
@@ -281,18 +284,18 @@ fun UpdateScreen(navController: NavHostController) {
           horizontalAlignment = Alignment.CenterHorizontally,
         ) {
           when (val currentStatus = status) {
-            is EchoUpdateStatus.Idle,
-            is EchoUpdateStatus.Checking,
-            is EchoUpdateStatus.NoUpdate,
-            is EchoUpdateStatus.Error -> {
+            is AriaUpdateStatus.Idle,
+            is AriaUpdateStatus.Checking,
+            is AriaUpdateStatus.NoUpdate,
+            is AriaUpdateStatus.Error -> {
               AnimatedActionButton(
                 text = stringResource(R.string.check_for_update),
                 onClick = { triggerUpdateCheck() },
-                enabled = currentStatus !is EchoUpdateStatus.Checking && !isDownloading,
+                enabled = currentStatus !is AriaUpdateStatus.Checking && !isDownloading,
                 modifier = Modifier.fillMaxWidth(),
               )
             }
-            is EchoUpdateStatus.Available -> {
+            is AriaUpdateStatus.Available -> {
               Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -400,7 +403,7 @@ fun UpdateScreen(navController: NavHostController) {
       ) {
         item {
           val contentModifier =
-            if (status is EchoUpdateStatus.Available) {
+            if (status is AriaUpdateStatus.Available) {
               Modifier.fillMaxWidth()
             } else {
               Modifier.fillParentMaxSize()
@@ -408,12 +411,12 @@ fun UpdateScreen(navController: NavHostController) {
 
           Box(modifier = contentModifier, contentAlignment = Alignment.Center) {
             when (val currentStatus = status) {
-              is EchoUpdateStatus.Checking -> {
+              is AriaUpdateStatus.Checking -> {
                 androidx.compose.material3.ContainedLoadingIndicator(
                   modifier = Modifier.size(64.dp),
                 )
               }
-              is EchoUpdateStatus.NoUpdate -> {
+              is AriaUpdateStatus.NoUpdate -> {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                   Icon(
                     painter = painterResource(R.drawable.deployed_app_update),
@@ -438,7 +441,7 @@ fun UpdateScreen(navController: NavHostController) {
                   )
                 }
               }
-              is EchoUpdateStatus.Error -> {
+              is AriaUpdateStatus.Error -> {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                   Icon(
                     painter = painterResource(R.drawable.error),
@@ -456,7 +459,7 @@ fun UpdateScreen(navController: NavHostController) {
                   )
                 }
               }
-              is EchoUpdateStatus.Available -> {
+              is AriaUpdateStatus.Available -> {
                 Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.Start) {
                   Spacer(modifier = Modifier.height(12.dp))
                   Text(
@@ -672,6 +675,11 @@ suspend fun checkForUpdate(
     ) -> Unit,
   onError: () -> Unit,
 ) {
+  // Aria: updates are not fetched from the upstream project. Report "up to date".
+  if (!UPDATE_CHECKS_ENABLED) {
+    onSuccess(BuildConfig.VERSION_NAME, false, emptyList(), "", "", null, null, null)
+    return
+  }
   withContext(Dispatchers.IO) {
     try {
       val url = URL("https://api.github.com/repos/EchoMusicApp/Echo-Music/releases/latest")
@@ -810,7 +818,8 @@ private fun openTimedStream(url: String): java.io.InputStream =
  * changelog, mirroring the parsing [checkForUpdate] does for the newest release.
  */
 suspend fun fetchChangelogForVersion(currentVersion: String): WhatsNewInfo? =
-  withContext(Dispatchers.IO) {
+  if (!UPDATE_CHECKS_ENABLED) null
+  else withContext(Dispatchers.IO) {
     try {
       val cleanCurrent = currentVersion.removePrefix("b").removePrefix("v").trim()
       val releasesJson =

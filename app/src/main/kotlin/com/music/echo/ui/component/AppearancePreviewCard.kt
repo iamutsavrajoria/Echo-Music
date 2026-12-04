@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.component
+package com.aria.music.ui.component
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -70,11 +70,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.PlayerBackgroundStyle
-import echo.music.iad1tya.constants.PlayerButtonsStyle
-import echo.music.iad1tya.constants.SliderStyle
-import echo.music.iad1tya.ui.theme.PlayerSliderColors
+import com.aria.music.R
+import com.aria.music.constants.PlayerBackgroundStyle
+import com.aria.music.constants.PlayerButtonsStyle
+import com.aria.music.constants.SliderStyle
+import com.aria.music.ui.theme.PlayerSliderColors
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -100,7 +100,7 @@ fun playerButtonsStyleLabel(style: PlayerButtonsStyle): String {
   }
 }
 
-/** Reusable mock component accurately representing Echo Music's expanded Now Playing screen. */
+/** Reusable mock component accurately representing Aria's expanded Now Playing screen. */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun FullPlayerPreview(

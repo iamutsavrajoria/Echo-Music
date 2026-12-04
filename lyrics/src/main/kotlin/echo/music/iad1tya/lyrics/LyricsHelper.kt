@@ -1,16 +1,16 @@
-package echo.music.iad1tya.lyrics
+package com.aria.music.lyrics
 
 import android.content.Context
 import android.util.LruCache
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.constants.LyricsProviderOrderKey
-import echo.music.iad1tya.db.entities.LyricsEntity.Companion.LYRICS_NOT_FOUND
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.playback.LyricsWithProvider
-import echo.music.iad1tya.utils.NetworkConnectivityObserver
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.get
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.constants.LyricsProviderOrderKey
+import com.aria.music.db.entities.LyricsEntity.Companion.LYRICS_NOT_FOUND
+import com.aria.music.models.MediaMetadata
+import com.aria.music.playback.LyricsWithProvider
+import com.aria.music.utils.NetworkConnectivityObserver
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.get
+import com.aria.music.utils.reportException
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException

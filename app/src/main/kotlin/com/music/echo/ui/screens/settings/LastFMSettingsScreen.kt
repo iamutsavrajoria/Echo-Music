@@ -1,5 +1,5 @@
 /** Metrolist Project (C) 2026 Licensed under GPL-3.0 | See git history for contributors */
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -51,25 +51,25 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.navigation.NavController
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.EnableLastFMScrobblingKey
-import echo.music.iad1tya.constants.LastFMSessionKey
-import echo.music.iad1tya.constants.LastFMUseNowPlaying
-import echo.music.iad1tya.constants.LastFMUseSendLikes
-import echo.music.iad1tya.constants.LastFMUsernameKey
-import echo.music.iad1tya.constants.ScrobbleDelayPercentKey
-import echo.music.iad1tya.constants.ScrobbleDelaySecondsKey
-import echo.music.iad1tya.constants.ScrobbleMinSongDurationKey
-import echo.music.iad1tya.ui.component.DefaultDialog
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.utils.lastfm.LastFM
-import echo.music.iad1tya.utils.makeTimeString
-import echo.music.iad1tya.utils.rememberPreference
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.constants.EnableLastFMScrobblingKey
+import com.aria.music.constants.LastFMSessionKey
+import com.aria.music.constants.LastFMUseNowPlaying
+import com.aria.music.constants.LastFMUseSendLikes
+import com.aria.music.constants.LastFMUsernameKey
+import com.aria.music.constants.ScrobbleDelayPercentKey
+import com.aria.music.constants.ScrobbleDelaySecondsKey
+import com.aria.music.constants.ScrobbleMinSongDurationKey
+import com.aria.music.ui.component.DefaultDialog
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.utils.lastfm.LastFM
+import com.aria.music.utils.makeTimeString
+import com.aria.music.utils.rememberPreference
+import com.aria.music.utils.reportException
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -269,16 +269,16 @@ fun LastFMSettingsScreen(navController: NavController) {
       androidx.compose.material3.TopAppBar(
         title = {
           androidx.compose.material3.Text(
-            androidx.compose.ui.res.stringResource(echo.music.iad1tya.R.string.lastfm_integration),
+            androidx.compose.ui.res.stringResource(com.aria.music.R.string.lastfm_integration),
           )
         },
         navigationIcon = {
-          echo.music.iad1tya.ui.component.IconButton(
+          com.aria.music.ui.component.IconButton(
             onClick = navController::navigateUp,
             onLongClick = navController::backToMain,
           ) {
             androidx.compose.material3.Icon(
-              androidx.compose.ui.res.painterResource(echo.music.iad1tya.R.drawable.arrow_back),
+              androidx.compose.ui.res.painterResource(com.aria.music.R.drawable.arrow_back),
               contentDescription = null,
             )
           }

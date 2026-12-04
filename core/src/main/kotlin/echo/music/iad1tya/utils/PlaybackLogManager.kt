@@ -1,4 +1,4 @@
-package echo.music.iad1tya.utils
+package com.aria.music.utils
 
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter

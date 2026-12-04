@@ -1,9 +1,9 @@
-package com.music.echo.playback
+package com.aria.app.playback
 
 import androidx.media3.common.C
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.playback.CutoffDecision
-import echo.music.iad1tya.playback.PlaybackCutoffGuard
+import com.aria.music.models.MediaMetadata
+import com.aria.music.playback.CutoffDecision
+import com.aria.music.playback.PlaybackCutoffGuard
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

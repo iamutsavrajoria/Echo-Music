@@ -1,4 +1,4 @@
-package echo.music.dsp.core.models
+package com.aria.dsp.core.models
 
 import kotlinx.serialization.Serializable
 

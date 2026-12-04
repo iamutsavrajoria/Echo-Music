@@ -1,4 +1,4 @@
-package echo.music.iad1tya.echomusic.component
+package com.aria.music.echomusic.component
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -13,11 +13,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import echo.music.iad1tya.R
-import echo.music.iad1tya.echomusic.updater.ChangelogSection
-import echo.music.iad1tya.ui.utils.parseMarkdownToSections
-import echo.music.iad1tya.ui.utils.parseSimpleMarkdown
-import echo.music.iad1tya.ui.utils.safeOpenUri
+import com.aria.music.R
+import com.aria.music.echomusic.updater.ChangelogSection
+import com.aria.music.ui.utils.parseMarkdownToSections
+import com.aria.music.ui.utils.parseSimpleMarkdown
+import com.aria.music.ui.utils.safeOpenUri
 import racra.compose.smooth_corner_rect_library.AbsoluteSmoothCornerShape
 
 /**

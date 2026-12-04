@@ -1,4 +1,4 @@
-package echo.music.iad1tya.viewmodels
+package com.aria.music.viewmodels
 
 import android.content.Context
 import androidx.compose.runtime.getValue
@@ -15,13 +15,13 @@ import com.music.innertube.models.filterYoutubeShorts
 import com.music.innertube.pages.SearchSummaryPage
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.constants.HideExplicitKey
-import echo.music.iad1tya.constants.HideVideoSongsKey
-import echo.music.iad1tya.constants.HideYoutubeShortsKey
-import echo.music.iad1tya.models.ItemsPage
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.get
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.constants.HideExplicitKey
+import com.aria.music.constants.HideVideoSongsKey
+import com.aria.music.constants.HideYoutubeShortsKey
+import com.aria.music.models.ItemsPage
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.get
+import com.aria.music.utils.reportException
 import java.net.URLDecoder
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,7 +33,7 @@ class OnlineSearchViewModel
 constructor(
   @ApplicationContext val context: Context,
   savedStateHandle: SavedStateHandle,
-  val extensionManager: com.music.echo.extensions.ExtensionManager,
+  val extensionManager: com.aria.app.extensions.ExtensionManager,
 ) : ViewModel() {
   val query =
     try {

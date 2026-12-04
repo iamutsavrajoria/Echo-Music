@@ -1,10 +1,10 @@
-package com.music.echo.spotify
+package com.aria.app.spotify
 
 import com.music.innertube.models.Artist
 import com.music.innertube.models.SongItem
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.spotify.models.SpotifySimpleArtist
-import echo.music.iad1tya.spotify.models.SpotifyTrack
+import com.aria.music.models.MediaMetadata
+import com.aria.music.spotify.models.SpotifySimpleArtist
+import com.aria.music.spotify.models.SpotifyTrack
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull

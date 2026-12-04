@@ -1,4 +1,4 @@
-package echo.music.iad1tya
+package com.aria.music
 
 import android.app.Application
 import android.app.NotificationChannel
@@ -23,17 +23,17 @@ import com.music.innertube.models.IpVersion
 import com.music.innertube.models.YouTubeLocale
 import com.music.kugou.KuGou
 import dagger.hilt.android.HiltAndroidApp
-import echo.music.iad1tya.constants.*
-import echo.music.iad1tya.di.ApplicationScope
-import echo.music.iad1tya.extensions.toEnum
-import echo.music.iad1tya.extensions.toInetSocketAddress
-import echo.music.iad1tya.utils.AppContextHolder
-import echo.music.iad1tya.utils.CrashHandler
-import echo.music.iad1tya.utils.LocalAlbumArtFetcher
-import echo.music.iad1tya.utils.NewEpisodesWorker
-import echo.music.iad1tya.utils.YouTubeThumbnailFallbackInterceptor
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.constants.*
+import com.aria.music.di.ApplicationScope
+import com.aria.music.extensions.toEnum
+import com.aria.music.extensions.toInetSocketAddress
+import com.aria.music.utils.AppContextHolder
+import com.aria.music.utils.CrashHandler
+import com.aria.music.utils.LocalAlbumArtFetcher
+import com.aria.music.utils.NewEpisodesWorker
+import com.aria.music.utils.YouTubeThumbnailFallbackInterceptor
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.reportException
 import java.net.Authenticator
 import java.net.PasswordAuthentication
 import java.net.Proxy
@@ -116,8 +116,8 @@ class App : Application(), SingletonImageLoader.Factory, Configuration.Provider 
 
     AppContextHolder.initialize(this)
     NewEpisodesWorker.schedule(this)
-    echo.music.iad1tya.utils.cipher.CipherDeobfuscator.initialize(this)
-    echo.music.iad1tya.utils.YTPlayerUtils.initialize()
+    com.aria.music.utils.cipher.CipherDeobfuscator.initialize(this)
+    com.aria.music.utils.YTPlayerUtils.initialize()
 
     if (BuildConfig.DEBUG) {
       Timber.plant(Timber.DebugTree())
@@ -149,7 +149,7 @@ class App : Application(), SingletonImageLoader.Factory, Configuration.Provider 
     applicationScope.launch {
       initializeSettings()
 
-      echo.music.iad1tya.utils.InnerTubeXResolver.init(this@App)
+      com.aria.music.utils.InnerTubeXResolver.init(this@App)
       observeSettingsChanges()
     }
   }
@@ -214,13 +214,13 @@ class App : Application(), SingletonImageLoader.Factory, Configuration.Provider 
       settings[IpVersionKey]?.toEnum(defaultValue = IpVersion.AUTO) ?: IpVersion.AUTO
 
     // Set playback engine preference
-    val engineName = settings[echo.music.iad1tya.constants.PlaybackEngineKey]
-    echo.music.iad1tya.utils.YTPlayerUtils.playbackEngine =
+    val engineName = settings[com.aria.music.constants.PlaybackEngineKey]
+    com.aria.music.utils.YTPlayerUtils.playbackEngine =
       try {
-        if (engineName != null) echo.music.iad1tya.constants.PlaybackEngine.valueOf(engineName)
-        else echo.music.iad1tya.constants.PlaybackEngine.AUTO
+        if (engineName != null) com.aria.music.constants.PlaybackEngine.valueOf(engineName)
+        else com.aria.music.constants.PlaybackEngine.AUTO
       } catch (_: Exception) {
-        echo.music.iad1tya.constants.PlaybackEngine.AUTO
+        com.aria.music.constants.PlaybackEngine.AUTO
       }
 
     val channel =
@@ -254,7 +254,7 @@ class App : Application(), SingletonImageLoader.Factory, Configuration.Provider 
         }
     }
 
-    echo.music.iad1tya.utils.lastfm.LastFM.initialize(
+    com.aria.music.utils.lastfm.LastFM.initialize(
       apiKey = BuildConfig.LASTFM_API_KEY.takeIf { it.isNotEmpty() } ?: "",
       secret = BuildConfig.LASTFM_SECRET.takeIf { it.isNotEmpty() } ?: "",
     )
@@ -420,7 +420,7 @@ class App : Application(), SingletonImageLoader.Factory, Configuration.Provider 
       YouTube.cookie = null
       YouTube.visitorData = null
       YouTube.dataSyncId = null
-      echo.music.iad1tya.utils.InnerTubeXResolver.onSessionChanged()
+      com.aria.music.utils.InnerTubeXResolver.onSessionChanged()
       Timber.d(
         "forgetAccount: After - cookie=${YouTube.cookie}, visitorData=${YouTube.visitorData}, dataSyncId=${YouTube.dataSyncId}",
       )

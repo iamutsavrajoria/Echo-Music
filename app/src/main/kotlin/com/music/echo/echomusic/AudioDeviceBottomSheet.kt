@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 
-package echo.music.iad1tya.echomusic
+package com.aria.music.echomusic
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -108,15 +108,15 @@ import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.music.echo.ui.screens.settings.ExtensionSettingsViewModel
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.AudioQuality
-import echo.music.iad1tya.constants.AudioQualityKey
-import echo.music.iad1tya.constants.PreferredAudioAddonIdKey
-import echo.music.iad1tya.echomusic.shapes.RoundedStarShape
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.app.ui.screens.settings.ExtensionSettingsViewModel
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.AudioQuality
+import com.aria.music.constants.AudioQualityKey
+import com.aria.music.constants.PreferredAudioAddonIdKey
+import com.aria.music.echomusic.shapes.RoundedStarShape
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.utils.rememberPreference
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -379,7 +379,7 @@ fun AudioDeviceBottomSheet(onDismiss: () -> Unit, modifier: Modifier = Modifier)
         Spacer(modifier = Modifier.height(24.dp))
       }
 
-      EchoConnectQuickSwitcher(onDismiss = onDismiss)
+      AriaConnectQuickSwitcher(onDismiss = onDismiss)
 
       when {
         isLoading -> {
@@ -923,8 +923,8 @@ fun DownloadQualitySelector() {
   val context = LocalContext.current
   val (downloadQuality, onDownloadQualityChange) =
     rememberEnumPreference(
-      key = echo.music.iad1tya.constants.DownloadQualityKey,
-      defaultValue = echo.music.iad1tya.constants.DownloadQuality.YOUTUBE,
+      key = com.aria.music.constants.DownloadQualityKey,
+      defaultValue = com.aria.music.constants.DownloadQuality.YOUTUBE,
     )
 
   Column(modifier = Modifier.fillMaxWidth()) {
@@ -938,7 +938,7 @@ fun DownloadQualitySelector() {
     val options = listOf("Opus")
     val selectedIndex =
       when (downloadQuality) {
-        echo.music.iad1tya.constants.DownloadQuality.YOUTUBE -> 0
+        com.aria.music.constants.DownloadQuality.YOUTUBE -> 0
         else -> 0
       }
 
@@ -953,8 +953,8 @@ fun DownloadQualitySelector() {
           onCheckedChange = {
             val newQuality =
               when (index) {
-                0 -> echo.music.iad1tya.constants.DownloadQuality.YOUTUBE
-                else -> echo.music.iad1tya.constants.DownloadQuality.YOUTUBE
+                0 -> com.aria.music.constants.DownloadQuality.YOUTUBE
+                else -> com.aria.music.constants.DownloadQuality.YOUTUBE
               }
             onDownloadQualityChange(newQuality)
           },
@@ -1335,7 +1335,7 @@ fun DeviceSelector(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ExtensionAudioSourceSelector(
-  addons: List<com.music.echo.extensions.AddonEndpoint>,
+  addons: List<com.aria.app.extensions.AddonEndpoint>,
   preferredAddonId: String,
   onPreferredAddonChange: (String) -> Unit,
 ) {
@@ -1379,10 +1379,10 @@ private fun ExtensionAudioSourceSelector(
 }
 
 @Composable
-private fun EchoConnectQuickSwitcher(onDismiss: () -> Unit) {
+private fun AriaConnectQuickSwitcher(onDismiss: () -> Unit) {
   val context = LocalContext.current
   val lanManager =
-    remember(context) { echo.music.iad1tya.lansync.LanSyncManager.getInstance(context) }
+    remember(context) { com.aria.music.lansync.LanSyncManager.getInstance(context) }
   val peers by lanManager.peers.collectAsState()
   val pairedPeerId by lanManager.pairedPeerId.collectAsState()
   val activeRemotePeer by lanManager.activeRemotePeer.collectAsState()
@@ -1398,7 +1398,7 @@ private fun EchoConnectQuickSwitcher(onDismiss: () -> Unit) {
 
   Column(modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
     Text(
-      text = "Echo Connect",
+      text = "Aria Connect",
       style = MaterialTheme.typography.titleMedium,
       color = MaterialTheme.colorScheme.onSurface,
       modifier = Modifier.padding(bottom = 10.dp),
@@ -1484,14 +1484,14 @@ private fun EchoConnectQuickSwitcher(onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun EchoConnectLanSection(onDismiss: () -> Unit) {
+private fun AriaConnectLanSection(onDismiss: () -> Unit) {
   val context = LocalContext.current
   val (lanSyncEnabled) =
-    rememberPreference(echo.music.iad1tya.constants.LanSyncEnabledKey, defaultValue = true)
+    rememberPreference(com.aria.music.constants.LanSyncEnabledKey, defaultValue = true)
   if (!lanSyncEnabled) return
 
   val lanManager =
-    remember(context) { echo.music.iad1tya.lansync.LanSyncManager.getInstance(context) }
+    remember(context) { com.aria.music.lansync.LanSyncManager.getInstance(context) }
   val peers by lanManager.peers.collectAsState()
   val remoteStates by lanManager.remoteStates.collectAsState()
   val statusMessage by lanManager.statusMessage.collectAsState()
@@ -1506,7 +1506,7 @@ private fun EchoConnectLanSection(onDismiss: () -> Unit) {
 
   Column(modifier = Modifier.fillMaxWidth()) {
     Text(
-      text = "Echo Connect",
+      text = "Aria Connect",
       style = MaterialTheme.typography.titleMedium,
       fontWeight = FontWeight.SemiBold,
       color = MaterialTheme.colorScheme.onSurface,
@@ -1546,7 +1546,7 @@ private fun EchoConnectLanSection(onDismiss: () -> Unit) {
             modifier = Modifier.size(20.dp),
           )
           Text(
-            text = "Searching for Echo Music Desktop on your Wi-Fi...",
+            text = "Searching for Aria Desktop on your Wi-Fi...",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )

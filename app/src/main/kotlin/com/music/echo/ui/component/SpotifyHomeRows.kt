@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.component
+package com.aria.music.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -38,11 +38,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.GridThumbnailHeight
-import echo.music.iad1tya.constants.ThumbnailCornerRadius
-import echo.music.iad1tya.viewmodels.SpotifyHomeRow
-import echo.music.iad1tya.viewmodels.SpotifyHomeTile
+import com.aria.music.R
+import com.aria.music.constants.GridThumbnailHeight
+import com.aria.music.constants.ThumbnailCornerRadius
+import com.aria.music.viewmodels.SpotifyHomeRow
+import com.aria.music.viewmodels.SpotifyHomeTile
 
 /**
  * Body of one Spotify Home row (the title is drawn by the caller with NavigationTitle).

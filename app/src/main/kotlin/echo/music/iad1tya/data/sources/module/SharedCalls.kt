@@ -1,4 +1,4 @@
-package echo.music.iad1tya.data.sources.module
+package com.aria.music.data.sources.module
 
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope

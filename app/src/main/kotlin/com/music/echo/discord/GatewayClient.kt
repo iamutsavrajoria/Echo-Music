@@ -1,4 +1,4 @@
-package echo.music.iad1tya.discord
+package com.aria.music.discord
 
 import kotlin.random.Random
 import kotlinx.coroutines.*
@@ -303,9 +303,9 @@ class GatewayClient {
     d.put("token", token)
     val properties = JSONObject()
     properties.put("os", "Android")
-    properties.put("browser", "Echo Music")
+    properties.put("browser", "Aria")
     properties.put("device", "Android")
-    properties.put("browser_user_agent", "Echo Music")
+    properties.put("browser_user_agent", "Aria")
     properties.put("browser_version", "1.0")
     properties.put("client_version", "1.0")
     properties.put("client_build_number", 1)

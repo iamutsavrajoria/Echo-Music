@@ -1,15 +1,15 @@
-package echo.music.iad1tya.playback
+package com.aria.music.playback
 
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.models.PersistQueue
-import echo.music.iad1tya.models.QueueData
-import echo.music.iad1tya.models.QueueType
-import echo.music.iad1tya.playback.queues.ListQueue
-import echo.music.iad1tya.playback.queues.LocalAlbumRadio
-import echo.music.iad1tya.playback.queues.Queue
-import echo.music.iad1tya.playback.queues.YouTubeAlbumRadio
-import echo.music.iad1tya.playback.queues.YouTubeQueue
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.models.MediaMetadata
+import com.aria.music.models.PersistQueue
+import com.aria.music.models.QueueData
+import com.aria.music.models.QueueType
+import com.aria.music.playback.queues.ListQueue
+import com.aria.music.playback.queues.LocalAlbumRadio
+import com.aria.music.playback.queues.Queue
+import com.aria.music.playback.queues.YouTubeAlbumRadio
+import com.aria.music.playback.queues.YouTubeQueue
 
 fun Queue.toPersistQueue(
   title: String?,

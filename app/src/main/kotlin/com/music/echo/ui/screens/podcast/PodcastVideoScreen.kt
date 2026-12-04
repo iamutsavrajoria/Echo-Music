@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.podcast
+package com.aria.music.ui.screens.podcast
 
 import android.app.Activity
 import android.content.Context
@@ -83,12 +83,12 @@ import com.music.innertube.YouTube
 import com.music.innertube.models.PODCAST_BROWSE_PREFIX
 import com.music.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_ATV
 import com.music.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_PODCAST_EPISODE
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.podcast.PodcastVideoProvider
-import echo.music.iad1tya.podcast.VideoTrackOption
-import echo.music.iad1tya.utils.PodcastProgress
-import echo.music.iad1tya.utils.makeTimeString
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.podcast.PodcastVideoProvider
+import com.aria.music.podcast.VideoTrackOption
+import com.aria.music.utils.PodcastProgress
+import com.aria.music.utils.makeTimeString
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import okhttp3.OkHttpClient
@@ -100,7 +100,7 @@ private fun buildMediaSource(
 ): MediaSource {
   val okHttpFactory = OkHttpDataSource.Factory(okHttpClient)
   val chunkedFactory =
-    com.music.echo.playback.ChunkedDataSource.Factory(okHttpFactory, 1024 * 1024L)
+    com.aria.app.playback.ChunkedDataSource.Factory(okHttpFactory, 1024 * 1024L)
   val upstreamFactory = DefaultDataSource.Factory(context, chunkedFactory)
   val mediaSourceFactory = DefaultMediaSourceFactory(upstreamFactory)
 
@@ -241,8 +241,8 @@ fun PodcastVideoScreen(navController: NavController) {
 
         val url = request.url.toString()
         val extraHeaders =
-          echo.music.iad1tya.utils.InnerTubeXResolver.headersFor(url)
-            ?: echo.music.iad1tya.utils.PlayerClient.forStreamUrl(url).mediaHeaders()
+          com.aria.music.utils.InnerTubeXResolver.headersFor(url)
+            ?: com.aria.music.utils.PlayerClient.forStreamUrl(url).mediaHeaders()
 
         val builder = request.newBuilder()
         for ((k, v) in extraHeaders) {

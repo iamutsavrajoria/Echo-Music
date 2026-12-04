@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens
+package com.aria.music.ui.screens
 
 import android.content.Intent
 import android.net.Uri
@@ -34,12 +34,12 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import echo.music.iad1tya.LocalListenTogetherManager
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.listentogether.ChatMessagePayload
-import echo.music.iad1tya.listentogether.RepliedMessage
-import echo.music.iad1tya.ui.utils.safeOpenUri
+import com.aria.music.LocalListenTogetherManager
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.listentogether.ChatMessagePayload
+import com.aria.music.listentogether.RepliedMessage
+import com.aria.music.ui.utils.safeOpenUri
 import java.text.SimpleDateFormat
 import java.util.*
 

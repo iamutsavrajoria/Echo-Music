@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.component
+package com.aria.music.ui.component
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -35,10 +35,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import echo.music.iad1tya.constants.LyricsRomanizeAsMainKey
-import echo.music.iad1tya.lyrics.LyricsEntry
-import echo.music.iad1tya.ui.screens.settings.LyricsPosition
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.constants.LyricsRomanizeAsMainKey
+import com.aria.music.lyrics.LyricsEntry
+import com.aria.music.ui.screens.settings.LyricsPosition
+import com.aria.music.utils.rememberPreference
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -77,7 +77,7 @@ fun echomusicLyricsLine(
 
   val wordData =
     remember(entry.text, entry.words, activeDuration) {
-      val isHindiText = echo.music.iad1tya.lyrics.LyricsUtils.isHindi(entry.text)
+      val isHindiText = com.aria.music.lyrics.LyricsUtils.isHindi(entry.text)
       if (!isHindiText && entry.words?.isNotEmpty() == true) {
 
         entry.words!!.mapIndexed { index, word ->
@@ -216,7 +216,7 @@ fun echomusicLyricsLine(
       ) {
         val lineRelTime = (effectivePlaybackPosition - entry.time).coerceAtLeast(0L)
         wordData.forEachIndexed { index, (wordText, startRelative, endRelative) ->
-          EchoMusicWord(
+          AriaMusicWord(
             wordText = wordText,
             startRelative = startRelative,
             endRelative = endRelative,
@@ -272,7 +272,7 @@ fun echomusicLyricsLine(
 }
 
 @Composable
-private fun EchoMusicWord(
+private fun AriaMusicWord(
   wordText: String,
   startRelative: Long,
   endRelative: Long,

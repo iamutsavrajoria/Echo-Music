@@ -1,4 +1,4 @@
-package echo.music.iad1tya.listentogether
+package com.aria.music.listentogether
 
 import android.content.Context
 import androidx.media3.common.MediaItem
@@ -6,18 +6,18 @@ import androidx.media3.common.Player
 import com.music.innertube.YouTube
 import com.music.innertube.models.WatchEndpoint
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.constants.ListenTogetherSmartResyncKey
-import echo.music.iad1tya.constants.ListenTogetherSyncVolumeKey
-import echo.music.iad1tya.extensions.currentMetadata
-import echo.music.iad1tya.extensions.metadata
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.models.MediaMetadata.Album
-import echo.music.iad1tya.models.MediaMetadata.Artist
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.playback.PlayerConnection
-import echo.music.iad1tya.playback.queues.YouTubeQueue
-import echo.music.iad1tya.utils.dataStore
+import com.aria.music.constants.ListenTogetherSmartResyncKey
+import com.aria.music.constants.ListenTogetherSyncVolumeKey
+import com.aria.music.extensions.currentMetadata
+import com.aria.music.extensions.metadata
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.models.MediaMetadata
+import com.aria.music.models.MediaMetadata.Album
+import com.aria.music.models.MediaMetadata.Artist
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.playback.PlayerConnection
+import com.aria.music.playback.queues.YouTubeQueue
+import com.aria.music.utils.dataStore
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope

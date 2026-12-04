@@ -1,4 +1,4 @@
-package echo.music.iad1tya.echomusic.changelog
+package com.aria.music.echomusic.changelog
 
 import android.content.Context
 import android.util.Log
@@ -65,10 +65,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
-import echo.music.iad1tya.BuildConfig
-import echo.music.iad1tya.R
-import echo.music.iad1tya.ui.component.parseMarkdown
-import echo.music.iad1tya.ui.utils.safeOpenUri
+import com.aria.music.BuildConfig
+import com.aria.music.R
+import com.aria.music.ui.component.parseMarkdown
+import com.aria.music.ui.utils.safeOpenUri
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL

@@ -1,6 +1,6 @@
-package echo.music.dsp.core
+package com.aria.dsp.core
 
-import echo.music.dsp.core.models.FilterType
+import com.aria.dsp.core.models.FilterType
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

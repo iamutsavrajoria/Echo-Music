@@ -1,4 +1,4 @@
-package echo.music.iad1tya.extensions
+package com.aria.music.extensions
 
 import android.net.Uri
 import android.os.Bundle
@@ -6,10 +6,10 @@ import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata.MEDIA_TYPE_MUSIC
 import com.music.innertube.models.SongItem
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.ui.utils.resize
+import com.aria.music.db.entities.Song
+import com.aria.music.models.MediaMetadata
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.ui.utils.resize
 import java.util.Locale
 
 val MediaItem.metadata: MediaMetadata?

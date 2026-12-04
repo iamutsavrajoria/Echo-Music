@@ -11,7 +11,9 @@
     "Grid/list toggle on the Playlists library tab",
     "Details button in the top row of song menus",
     "Spotify Home: Spotify's personalized mixes (Daily Mix, Discover Weekly, Release Radar), Recommended for you, top tracks and artists, Spotify playlists and new releases, interleaved with Quick picks and Made for you",
-    "Spotify recommendation engine ported from Meld, replacing the shut-down Spotify recommendations endpoint"
+    "Spotify recommendation engine ported from Meld, replacing the shut-down Spotify recommendations endpoint",
+    "App renamed to Aria with its own package (com.aria.music) and icon",
+    "Release builds from CI"
   ],
   "bug_fixes": [
     "Queue: fix snackbar saying a song was removed from the playlist when swiping it out of the playback queue (#866)",

@@ -1,6 +1,6 @@
 package com.music.innertube.pages
 
-import com.music.echo.metadata.cleaner.ApiText
+import com.aria.app.metadata.cleaner.ApiText
 import com.music.innertube.models.AlbumItem
 import com.music.innertube.models.MusicTwoRowItemRenderer
 

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens
+package com.aria.music.ui.screens
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -33,20 +33,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.music.innertube.utils.parseCookieString
-import echo.music.iad1tya.BuildConfig
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.AccountEmailKey
-import echo.music.iad1tya.constants.AudioQuality
-import echo.music.iad1tya.constants.AudioQualityKey
-import echo.music.iad1tya.constants.DismissDesktopReleaseBannerKey
-import echo.music.iad1tya.constants.InnerTubeCookieKey
-import echo.music.iad1tya.constants.UseLoginForBrowse
-import echo.music.iad1tya.constants.YtmSyncKey
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.utils.rememberPreference
-import echo.music.iad1tya.viewmodels.HomeViewModel
+import com.aria.music.BuildConfig
+import com.aria.music.R
+import com.aria.music.constants.AccountEmailKey
+import com.aria.music.constants.AudioQuality
+import com.aria.music.constants.AudioQualityKey
+import com.aria.music.constants.DismissDesktopReleaseBannerKey
+import com.aria.music.constants.InnerTubeCookieKey
+import com.aria.music.constants.UseLoginForBrowse
+import com.aria.music.constants.YtmSyncKey
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.utils.rememberPreference
+import com.aria.music.viewmodels.HomeViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -91,7 +91,7 @@ fun SettingDialoge(
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
       // New Release Section
-      if (!dismissDesktopBanner) {
+      if (false && !dismissDesktopBanner) {
         Column(modifier = Modifier.fillMaxWidth()) {
           Text(
             text = "NEW RELEASE",
@@ -166,7 +166,7 @@ fun SettingDialoge(
                 title = { Text("Extensions") },
                 description = { Text("Manage third-party content plugins") },
                 icon =
-                  androidx.compose.ui.res.painterResource(echo.music.iad1tya.R.drawable.extension),
+                  androidx.compose.ui.res.painterResource(com.aria.music.R.drawable.extension),
                 onClick = {
                   onDismissRequest()
                   onNavigate("settings/extensions")
@@ -177,7 +177,7 @@ fun SettingDialoge(
               Material3SettingsItem(
                 title = {
                   Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Echo Wrapped")
+                    Text("Aria Wrapped")
                     Spacer(Modifier.width(8.dp))
                     Surface(
                       color = MaterialTheme.colorScheme.primaryContainer,
@@ -422,7 +422,7 @@ private fun DesktopReleaseBannerCard(
           }
           Spacer(Modifier.height(2.dp))
           Text(
-            text = "Echo Music for your desktop",
+            text = "Aria for your desktop",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )

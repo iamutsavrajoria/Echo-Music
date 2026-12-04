@@ -1,8 +1,8 @@
-package echo.music.iad1tya.playback
+package com.aria.music.playback
 
 import androidx.media3.exoplayer.audio.AudioSink
-import echo.music.usbaudio.UsbAudioDriver
-import echo.music.usbaudio.UsbDacAudioSink
+import com.aria.usbaudio.UsbAudioDriver
+import com.aria.usbaudio.UsbDacAudioSink
 import java.lang.reflect.Proxy
 import org.junit.Assert.assertTrue
 import org.junit.Test

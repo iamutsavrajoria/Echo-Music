@@ -1,8 +1,8 @@
-package echo.music.iad1tya.playback
+package com.aria.music.playback
 
 import androidx.media3.datasource.DataSpec
 import com.music.innertube.models.response.PlayerResponse
-import echo.music.iad1tya.utils.YTPlayerUtils.PlaybackData
+import com.aria.music.utils.YTPlayerUtils.PlaybackData
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith

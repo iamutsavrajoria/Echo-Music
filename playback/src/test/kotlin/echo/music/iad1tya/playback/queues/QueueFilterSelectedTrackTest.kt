@@ -1,7 +1,7 @@
-package echo.music.iad1tya.playback.queues
+package com.aria.music.playback.queues
 
 import androidx.media3.common.MediaItem
-import echo.music.iad1tya.models.MediaMetadata
+import com.aria.music.models.MediaMetadata
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

@@ -1,5 +1,5 @@
 /*
- * EchoMusic (2026)
+ * AriaMusic (2026)
  * © Chartreux Westia — github.com/koiverse
  * GPL-3.0 License | Contributors: see git history
  * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
@@ -8,20 +8,20 @@
  * https://github.com/vivizzz007/vivi-music
  */
 
-package echo.music.iad1tya.spotify
+package com.aria.music.spotify
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
-import echo.music.iad1tya.constants.SpotifyAccessTokenExpiresAtKey
-import echo.music.iad1tya.constants.SpotifyAccessTokenKey
-import echo.music.iad1tya.constants.SpotifyAccountAvatarUrlKey
-import echo.music.iad1tya.constants.SpotifyAccountNameKey
-import echo.music.iad1tya.constants.SpotifySpDcKey
-import echo.music.iad1tya.constants.SpotifySpKeyKey
-import echo.music.iad1tya.spotify.models.SpotifySession
-import echo.music.iad1tya.utils.clearWebAuthSession
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.constants.SpotifyAccessTokenExpiresAtKey
+import com.aria.music.constants.SpotifyAccessTokenKey
+import com.aria.music.constants.SpotifyAccountAvatarUrlKey
+import com.aria.music.constants.SpotifyAccountNameKey
+import com.aria.music.constants.SpotifySpDcKey
+import com.aria.music.constants.SpotifySpKeyKey
+import com.aria.music.spotify.models.SpotifySession
+import com.aria.music.utils.clearWebAuthSession
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.reportException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -30,7 +30,7 @@ import timber.log.Timber
 /**
  * Manages Spotify authentication session state, persistence, and token refreshes.
  *
- * Preserves Echo Music's individual DataStore preference keys so all downstream settings, library
+ * Preserves Aria's individual DataStore preference keys so all downstream settings, library
  * observers, and playback components continue working without disruption.
  */
 object SpotifySessionManager {
@@ -88,7 +88,7 @@ object SpotifySessionManager {
         prefs.remove(SpotifyAccountAvatarUrlKey)
       }
       Spotify.accessToken = null
-      runCatching { echo.music.iad1tya.spotify.SpotifyProfileCache.clearAllPersisted(context) }
+      runCatching { com.aria.music.spotify.SpotifyProfileCache.clearAllPersisted(context) }
       runCatching { clearWebAuthSession(context) }.onFailure(::reportException)
     }
 

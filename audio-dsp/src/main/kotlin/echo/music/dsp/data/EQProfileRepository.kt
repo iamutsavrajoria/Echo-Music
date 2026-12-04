@@ -1,10 +1,10 @@
-package echo.music.dsp.data
+package com.aria.dsp.data
 
 import android.content.Context
 import android.content.SharedPreferences
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.dsp.core.models.ParametricEQ
-import echo.music.dsp.core.models.SavedEQProfile
+import com.aria.dsp.core.models.ParametricEQ
+import com.aria.dsp.core.models.SavedEQProfile
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers

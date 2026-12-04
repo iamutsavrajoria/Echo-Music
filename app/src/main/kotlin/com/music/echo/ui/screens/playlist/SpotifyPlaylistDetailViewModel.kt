@@ -1,17 +1,17 @@
-package echo.music.iad1tya.ui.screens.playlist
+package com.aria.music.ui.screens.playlist
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.music.echo.spotify.SpotifyPlaybackResolver
-import com.music.echo.spotify.SpotifyQueue
+import com.aria.app.spotify.SpotifyPlaybackResolver
+import com.aria.app.spotify.SpotifyQueue
 import com.music.innertube.models.SongItem
 import dagger.hilt.android.lifecycle.HiltViewModel
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.spotify.Spotify
-import echo.music.iad1tya.spotify.models.SpotifyTrack
-import echo.music.iad1tya.spotifyimport.SpotifyImportRepository
-import echo.music.iad1tya.utils.reportException
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.spotify.Spotify
+import com.aria.music.spotify.models.SpotifyTrack
+import com.aria.music.spotifyimport.SpotifyImportRepository
+import com.aria.music.utils.reportException
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async

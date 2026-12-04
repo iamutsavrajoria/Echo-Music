@@ -1,37 +1,37 @@
-package echo.music.iad1tya.utils
+package com.aria.music.utils
 
 import android.content.Context
-import echo.music.iad1tya.BuildConfig
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.DiscordActivityButton1CustomUrlKey
-import echo.music.iad1tya.constants.DiscordActivityButton1EnabledKey
-import echo.music.iad1tya.constants.DiscordActivityButton1LabelKey
-import echo.music.iad1tya.constants.DiscordActivityButton1UrlSourceKey
-import echo.music.iad1tya.constants.DiscordActivityButton2CustomUrlKey
-import echo.music.iad1tya.constants.DiscordActivityButton2EnabledKey
-import echo.music.iad1tya.constants.DiscordActivityButton2LabelKey
-import echo.music.iad1tya.constants.DiscordActivityButton2UrlSourceKey
-import echo.music.iad1tya.constants.DiscordActivityDetailsKey
-import echo.music.iad1tya.constants.DiscordActivityNameKey
-import echo.music.iad1tya.constants.DiscordActivityPlatformKey
-import echo.music.iad1tya.constants.DiscordActivityStateKey
-import echo.music.iad1tya.constants.DiscordActivityTypeKey
-import echo.music.iad1tya.constants.DiscordLargeImageCustomUrlKey
-import echo.music.iad1tya.constants.DiscordLargeImageTypeKey
-import echo.music.iad1tya.constants.DiscordPresenceStatusKey
-import echo.music.iad1tya.constants.DiscordShowWhenPausedKey
-import echo.music.iad1tya.constants.DiscordSmallImageCustomUrlKey
-import echo.music.iad1tya.constants.DiscordSmallImageTypeKey
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.discord.DiscordActivityPlatform
-import echo.music.iad1tya.discord.DiscordActivityType
-import echo.music.iad1tya.discord.DiscordOnlineStatus
-import echo.music.iad1tya.discord.DiscordPresenceActivity
-import echo.music.iad1tya.discord.DiscordPresenceAssets
-import echo.music.iad1tya.discord.DiscordPresenceButton
-import echo.music.iad1tya.discord.DiscordPresenceTimestamps
-import echo.music.iad1tya.discord.DiscordSocialPresenceClient
-import echo.music.iad1tya.discord.DiscordStatusDisplayType
+import com.aria.music.BuildConfig
+import com.aria.music.R
+import com.aria.music.constants.DiscordActivityButton1CustomUrlKey
+import com.aria.music.constants.DiscordActivityButton1EnabledKey
+import com.aria.music.constants.DiscordActivityButton1LabelKey
+import com.aria.music.constants.DiscordActivityButton1UrlSourceKey
+import com.aria.music.constants.DiscordActivityButton2CustomUrlKey
+import com.aria.music.constants.DiscordActivityButton2EnabledKey
+import com.aria.music.constants.DiscordActivityButton2LabelKey
+import com.aria.music.constants.DiscordActivityButton2UrlSourceKey
+import com.aria.music.constants.DiscordActivityDetailsKey
+import com.aria.music.constants.DiscordActivityNameKey
+import com.aria.music.constants.DiscordActivityPlatformKey
+import com.aria.music.constants.DiscordActivityStateKey
+import com.aria.music.constants.DiscordActivityTypeKey
+import com.aria.music.constants.DiscordLargeImageCustomUrlKey
+import com.aria.music.constants.DiscordLargeImageTypeKey
+import com.aria.music.constants.DiscordPresenceStatusKey
+import com.aria.music.constants.DiscordShowWhenPausedKey
+import com.aria.music.constants.DiscordSmallImageCustomUrlKey
+import com.aria.music.constants.DiscordSmallImageTypeKey
+import com.aria.music.db.entities.Song
+import com.aria.music.discord.DiscordActivityPlatform
+import com.aria.music.discord.DiscordActivityType
+import com.aria.music.discord.DiscordOnlineStatus
+import com.aria.music.discord.DiscordPresenceActivity
+import com.aria.music.discord.DiscordPresenceAssets
+import com.aria.music.discord.DiscordPresenceButton
+import com.aria.music.discord.DiscordPresenceTimestamps
+import com.aria.music.discord.DiscordSocialPresenceClient
+import com.aria.music.discord.DiscordStatusDisplayType
 import timber.log.Timber
 
 class DiscordRPC(
@@ -275,14 +275,14 @@ class DiscordRPC(
     val button1Label =
       context.dataStore[DiscordActivityButton1LabelKey] ?: "Listen on YouTube Music"
     val button1Enabled = context.dataStore[DiscordActivityButton1EnabledKey] ?: true
-    val button2Label = context.dataStore[DiscordActivityButton2LabelKey] ?: "Go to Echo Music"
+    val button2Label = context.dataStore[DiscordActivityButton2LabelKey] ?: "Go to Aria"
     val button2Enabled = context.dataStore[DiscordActivityButton2EnabledKey] ?: true
     val button1UrlSource = context.dataStore[DiscordActivityButton1UrlSourceKey] ?: "songurl"
     val button1CustomUrl = context.dataStore[DiscordActivityButton1CustomUrlKey] ?: ""
     val button2UrlSource = context.dataStore[DiscordActivityButton2UrlSourceKey] ?: "custom"
     val button2CustomUrl =
       context.dataStore[DiscordActivityButton2CustomUrlKey]
-        ?: "https://github.com/EchoMusicApp/Echo-Music"
+        ?: "https://github.com/iamutsavrajoria/Echo-Music"
 
     return buildList {
         if (button1Enabled) {

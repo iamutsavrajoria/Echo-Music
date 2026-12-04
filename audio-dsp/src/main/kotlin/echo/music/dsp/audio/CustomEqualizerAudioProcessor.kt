@@ -1,11 +1,11 @@
-package echo.music.dsp.audio
+package com.aria.dsp.audio
 
 import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.util.UnstableApi
-import echo.music.dsp.core.BiquadFilter
-import echo.music.dsp.core.models.ParametricEQ
-import echo.music.dsp.core.models.ParametricEQBand
+import com.aria.dsp.core.BiquadFilter
+import com.aria.dsp.core.models.ParametricEQ
+import com.aria.dsp.core.models.ParametricEQBand
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.pow

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.player
+package com.aria.music.ui.player
 
 import android.graphics.Matrix
 import android.view.TextureView
@@ -30,7 +30,7 @@ import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import com.music.innertube.YouTube
-import echo.music.iad1tya.LocalPlayerConnection
+import com.aria.music.LocalPlayerConnection
 import okhttp3.OkHttpClient
 
 private fun updateTextureTransform(
@@ -103,8 +103,8 @@ fun CanvasArtworkPlayer(
 
         val url = request.url.toString()
         val extraHeaders =
-          echo.music.iad1tya.utils.InnerTubeXResolver.headersFor(url)
-            ?: echo.music.iad1tya.utils.PlayerClient.forStreamUrl(url).mediaHeaders()
+          com.aria.music.utils.InnerTubeXResolver.headersFor(url)
+            ?: com.aria.music.utils.PlayerClient.forStreamUrl(url).mediaHeaders()
 
         val builder = request.newBuilder()
         for ((k, v) in extraHeaders) {

@@ -1,4 +1,4 @@
-package echo.music.iad1tya
+package com.aria.music
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -130,107 +130,107 @@ import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import coil3.request.crossfade
 import coil3.toBitmap
-import com.music.echo.utils.HapticType
-import com.music.echo.utils.rememberHapticHelper
+import com.aria.app.utils.HapticType
+import com.aria.app.utils.rememberHapticHelper
 import com.music.innertube.YouTube
 import com.music.innertube.models.SongItem
 import com.music.innertube.models.WatchEndpoint
 import com.valentinilk.shimmer.LocalShimmerTheme
 import dagger.hilt.android.AndroidEntryPoint
-import echo.music.iad1tya.ai.AiRecommendationHelper
-import echo.music.iad1tya.constants.*
-import echo.music.iad1tya.constants.AiRecommendationsKey
-import echo.music.iad1tya.constants.AlbumArtThemeRecoloringKey
-import echo.music.iad1tya.constants.AppBarHeight
-import echo.music.iad1tya.constants.AppLanguageKey
-import echo.music.iad1tya.constants.DarkModeKey
-import echo.music.iad1tya.constants.DefaultOpenTabKey
-import echo.music.iad1tya.constants.DisableScreenshotKey
-import echo.music.iad1tya.constants.EnableHighRefreshRateKey
-import echo.music.iad1tya.constants.FloatingToolbarBottomPadding
-import echo.music.iad1tya.constants.FloatingToolbarHorizontalPadding
-import echo.music.iad1tya.constants.IsMonochromeThemeKey
-import echo.music.iad1tya.constants.LastAiRecommendationUpdateDayKey
-import echo.music.iad1tya.constants.LiquidGlassBlurRadiusKey
-import echo.music.iad1tya.constants.LiquidGlassChromaticAberrationKey
-import echo.music.iad1tya.constants.LiquidGlassDepthEffectKey
-import echo.music.iad1tya.constants.LiquidGlassGlobalEnabledKey
-import echo.music.iad1tya.constants.LiquidGlassLensAmountKey
-import echo.music.iad1tya.constants.LiquidGlassLensHeightKey
-import echo.music.iad1tya.constants.LiquidGlassMiniPlayerEnabledKey
-import echo.music.iad1tya.constants.LiquidGlassNavBarEnabledKey
-import echo.music.iad1tya.constants.LiquidGlassPlayerEnabledKey
-import echo.music.iad1tya.constants.LiquidGlassSurfaceOpacityKey
-import echo.music.iad1tya.constants.LiquidGlassSurfaceTintColorKey
-import echo.music.iad1tya.constants.LiquidGlassTextColorKey
-import echo.music.iad1tya.constants.LiquidGlassVibrancyKey
-import echo.music.iad1tya.constants.ListenTogetherInTopBarKey
-import echo.music.iad1tya.constants.ListenTogetherUsernameKey
-import echo.music.iad1tya.constants.MiniPlayerBottomSpacing
-import echo.music.iad1tya.constants.MiniPlayerHeight
-import echo.music.iad1tya.constants.MusicFlowEnabledKey
-import echo.music.iad1tya.constants.NavigationBarAnimationSpec
-import echo.music.iad1tya.constants.NavigationBarHeight
-import echo.music.iad1tya.constants.PauseListenHistoryKey
-import echo.music.iad1tya.constants.PauseSearchHistoryKey
-import echo.music.iad1tya.constants.PureBlackKey
-import echo.music.iad1tya.constants.SYSTEM_DEFAULT
-import echo.music.iad1tya.constants.SelectedThemeColorKey
-import echo.music.iad1tya.constants.StopMusicOnTaskClearKey
-import echo.music.iad1tya.constants.UseFloatingNavBarKey
-import echo.music.iad1tya.constants.UseNewMiniPlayerDesignKey
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.entities.SearchHistory
-import echo.music.iad1tya.echomusic.AudioDeviceBottomSheet
-import echo.music.iad1tya.echomusic.UpdateNotificationHelper
-import echo.music.iad1tya.echomusic.updater.checkForUpdate
-import echo.music.iad1tya.echomusic.updater.getAutoUpdateCheckSetting
-import echo.music.iad1tya.echomusic.updater.getUpdateNotificationsSetting
-import echo.music.iad1tya.echomusic.updater.saveUpdateAvailableState
-import echo.music.iad1tya.extensions.toEnum
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.playback.DownloadUtil
-import echo.music.iad1tya.playback.MusicService
-import echo.music.iad1tya.playback.MusicService.MusicBinder
-import echo.music.iad1tya.playback.PlayerConnection
-import echo.music.iad1tya.playback.queues.ListQueue
-import echo.music.iad1tya.playback.queues.YouTubeQueue
-import echo.music.iad1tya.ui.component.*
-import echo.music.iad1tya.ui.component.AppFloatingNavBar
-import echo.music.iad1tya.ui.component.GlassEffectConfig
-import echo.music.iad1tya.ui.component.LocalAppBackdrop
-import echo.music.iad1tya.ui.component.LocalGlassEffectConfig
-import echo.music.iad1tya.ui.component.RingtoneProgressDialog
-import echo.music.iad1tya.ui.component.RingtoneTrimmerDialog
-import echo.music.iad1tya.ui.component.backdrop.backdrops.layerBackdrop
-import echo.music.iad1tya.ui.component.backdrop.backdrops.rememberLayerBackdrop
-import echo.music.iad1tya.ui.component.floatingtabbar.rememberFloatingTabBarScrollConnection
-import echo.music.iad1tya.ui.component.shimmer.getShimmerTheme
-import echo.music.iad1tya.ui.menu.YouTubeSongMenu
-import echo.music.iad1tya.ui.player.BottomSheetPlayer
-import echo.music.iad1tya.ui.screens.Screens
-import echo.music.iad1tya.ui.screens.SettingDialoge
-import echo.music.iad1tya.ui.screens.WelcomeDialog
-import echo.music.iad1tya.ui.screens.navigationBuilder
-import echo.music.iad1tya.ui.screens.settings.DarkMode
-import echo.music.iad1tya.ui.screens.settings.NavigationTab
-import echo.music.iad1tya.ui.screens.settings.RingtoneViewModel
-import echo.music.iad1tya.ui.theme.ColorSaver
-import echo.music.iad1tya.ui.theme.DefaultThemeColor
-import echo.music.iad1tya.ui.theme.echomusicTheme
-import echo.music.iad1tya.ui.theme.extractThemeColor
-import echo.music.iad1tya.ui.utils.appBarScrollBehavior
-import echo.music.iad1tya.ui.utils.resetHeightOffset
-import echo.music.iad1tya.utils.SyncUtils
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.get
-import echo.music.iad1tya.utils.onlinePlaylistRoute
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.utils.rememberPreference
-import echo.music.iad1tya.utils.reportException
-import echo.music.iad1tya.utils.setAppLocale
-import echo.music.iad1tya.utils.validOnlinePlaylistId
-import echo.music.iad1tya.viewmodels.HomeViewModel
+import com.aria.music.ai.AiRecommendationHelper
+import com.aria.music.constants.*
+import com.aria.music.constants.AiRecommendationsKey
+import com.aria.music.constants.AlbumArtThemeRecoloringKey
+import com.aria.music.constants.AppBarHeight
+import com.aria.music.constants.AppLanguageKey
+import com.aria.music.constants.DarkModeKey
+import com.aria.music.constants.DefaultOpenTabKey
+import com.aria.music.constants.DisableScreenshotKey
+import com.aria.music.constants.EnableHighRefreshRateKey
+import com.aria.music.constants.FloatingToolbarBottomPadding
+import com.aria.music.constants.FloatingToolbarHorizontalPadding
+import com.aria.music.constants.IsMonochromeThemeKey
+import com.aria.music.constants.LastAiRecommendationUpdateDayKey
+import com.aria.music.constants.LiquidGlassBlurRadiusKey
+import com.aria.music.constants.LiquidGlassChromaticAberrationKey
+import com.aria.music.constants.LiquidGlassDepthEffectKey
+import com.aria.music.constants.LiquidGlassGlobalEnabledKey
+import com.aria.music.constants.LiquidGlassLensAmountKey
+import com.aria.music.constants.LiquidGlassLensHeightKey
+import com.aria.music.constants.LiquidGlassMiniPlayerEnabledKey
+import com.aria.music.constants.LiquidGlassNavBarEnabledKey
+import com.aria.music.constants.LiquidGlassPlayerEnabledKey
+import com.aria.music.constants.LiquidGlassSurfaceOpacityKey
+import com.aria.music.constants.LiquidGlassSurfaceTintColorKey
+import com.aria.music.constants.LiquidGlassTextColorKey
+import com.aria.music.constants.LiquidGlassVibrancyKey
+import com.aria.music.constants.ListenTogetherInTopBarKey
+import com.aria.music.constants.ListenTogetherUsernameKey
+import com.aria.music.constants.MiniPlayerBottomSpacing
+import com.aria.music.constants.MiniPlayerHeight
+import com.aria.music.constants.MusicFlowEnabledKey
+import com.aria.music.constants.NavigationBarAnimationSpec
+import com.aria.music.constants.NavigationBarHeight
+import com.aria.music.constants.PauseListenHistoryKey
+import com.aria.music.constants.PauseSearchHistoryKey
+import com.aria.music.constants.PureBlackKey
+import com.aria.music.constants.SYSTEM_DEFAULT
+import com.aria.music.constants.SelectedThemeColorKey
+import com.aria.music.constants.StopMusicOnTaskClearKey
+import com.aria.music.constants.UseFloatingNavBarKey
+import com.aria.music.constants.UseNewMiniPlayerDesignKey
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.entities.SearchHistory
+import com.aria.music.echomusic.AudioDeviceBottomSheet
+import com.aria.music.echomusic.UpdateNotificationHelper
+import com.aria.music.echomusic.updater.checkForUpdate
+import com.aria.music.echomusic.updater.getAutoUpdateCheckSetting
+import com.aria.music.echomusic.updater.getUpdateNotificationsSetting
+import com.aria.music.echomusic.updater.saveUpdateAvailableState
+import com.aria.music.extensions.toEnum
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.playback.DownloadUtil
+import com.aria.music.playback.MusicService
+import com.aria.music.playback.MusicService.MusicBinder
+import com.aria.music.playback.PlayerConnection
+import com.aria.music.playback.queues.ListQueue
+import com.aria.music.playback.queues.YouTubeQueue
+import com.aria.music.ui.component.*
+import com.aria.music.ui.component.AppFloatingNavBar
+import com.aria.music.ui.component.GlassEffectConfig
+import com.aria.music.ui.component.LocalAppBackdrop
+import com.aria.music.ui.component.LocalGlassEffectConfig
+import com.aria.music.ui.component.RingtoneProgressDialog
+import com.aria.music.ui.component.RingtoneTrimmerDialog
+import com.aria.music.ui.component.backdrop.backdrops.layerBackdrop
+import com.aria.music.ui.component.backdrop.backdrops.rememberLayerBackdrop
+import com.aria.music.ui.component.floatingtabbar.rememberFloatingTabBarScrollConnection
+import com.aria.music.ui.component.shimmer.getShimmerTheme
+import com.aria.music.ui.menu.YouTubeSongMenu
+import com.aria.music.ui.player.BottomSheetPlayer
+import com.aria.music.ui.screens.Screens
+import com.aria.music.ui.screens.SettingDialoge
+import com.aria.music.ui.screens.WelcomeDialog
+import com.aria.music.ui.screens.navigationBuilder
+import com.aria.music.ui.screens.settings.DarkMode
+import com.aria.music.ui.screens.settings.NavigationTab
+import com.aria.music.ui.screens.settings.RingtoneViewModel
+import com.aria.music.ui.theme.ColorSaver
+import com.aria.music.ui.theme.DefaultThemeColor
+import com.aria.music.ui.theme.echomusicTheme
+import com.aria.music.ui.theme.extractThemeColor
+import com.aria.music.ui.utils.appBarScrollBehavior
+import com.aria.music.ui.utils.resetHeightOffset
+import com.aria.music.utils.SyncUtils
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.get
+import com.aria.music.utils.onlinePlaylistRoute
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.utils.rememberPreference
+import com.aria.music.utils.reportException
+import com.aria.music.utils.setAppLocale
+import com.aria.music.utils.validOnlinePlaylistId
+import com.aria.music.viewmodels.HomeViewModel
 import java.net.URLDecoder
 import java.net.URLEncoder
 import java.util.Locale
@@ -259,29 +259,29 @@ val EmphasizedEasing = CubicBezierEasing(0.2f, 0.0f, 0.0f, 1.0f)
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
   companion object {
-    private const val EXTRA_VOICE_REQUEST_HANDLED = "echo.music.voice_request_handled"
-    const val ACTION_SEARCH = "echo.music.iad1tya.action.SEARCH"
-    const val ACTION_LIBRARY = "echo.music.iad1tya.action.LIBRARY"
-    const val ACTION_RECOGNITION = "echo.music.iad1tya.action.RECOGNITION"
-    const val ACTION_NOW_PLAYING = "echo.music.iad1tya.action.NOW_PLAYING"
-    const val ACTION_QUEUE = "echo.music.iad1tya.action.QUEUE"
-    const val ACTION_OUTPUT_SWITCHER = "echo.music.iad1tya.action.OUTPUT_SWITCHER"
-    const val ACTION_SONG_OPTIONS = "echo.music.iad1tya.action.SONG_OPTIONS"
-    const val ACTION_LYRICS = "echo.music.iad1tya.action.LYRICS"
+    private const val EXTRA_VOICE_REQUEST_HANDLED = "com.aria.voice_request_handled"
+    const val ACTION_SEARCH = "com.aria.music.action.SEARCH"
+    const val ACTION_LIBRARY = "com.aria.music.action.LIBRARY"
+    const val ACTION_RECOGNITION = "com.aria.music.action.RECOGNITION"
+    const val ACTION_NOW_PLAYING = "com.aria.music.action.NOW_PLAYING"
+    const val ACTION_QUEUE = "com.aria.music.action.QUEUE"
+    const val ACTION_OUTPUT_SWITCHER = "com.aria.music.action.OUTPUT_SWITCHER"
+    const val ACTION_SONG_OPTIONS = "com.aria.music.action.SONG_OPTIONS"
+    const val ACTION_LYRICS = "com.aria.music.action.LYRICS"
     const val ACTION_MEDIA_OUTPUT = "com.android.settings.panel.action.MEDIA_OUTPUT"
     const val EXTRA_MEDIA_OUTPUT_PACKAGE_NAME = "com.android.settings.panel.extra.PACKAGE_NAME"
     const val EXTRA_AUTO_START_RECOGNITION = "auto_start_recognition"
   }
 
   @Inject lateinit var database: MusicDatabase
-  @Inject lateinit var localTasteEngine: echo.music.iad1tya.generate.LocalTasteEngine
+  @Inject lateinit var localTasteEngine: com.aria.music.generate.LocalTasteEngine
 
   @Inject lateinit var downloadUtil: DownloadUtil
 
   @Inject lateinit var syncUtils: SyncUtils
 
   @Inject
-  lateinit var listenTogetherManager: echo.music.iad1tya.listentogether.ListenTogetherManager
+  lateinit var listenTogetherManager: com.aria.music.listentogether.ListenTogetherManager
   private lateinit var navController: NavHostController
   private var pendingIntent: Intent? = null
 
@@ -397,7 +397,7 @@ class MainActivity : ComponentActivity() {
     super.onCreate(savedInstanceState)
 
     try {
-      startService(Intent(this, echo.music.iad1tya.playback.MusicService::class.java))
+      startService(Intent(this, com.aria.music.playback.MusicService::class.java))
     } catch (e: Exception) {
       timber.log.Timber.e(e, "Failed to pre-start MusicService for warmup")
     }
@@ -418,9 +418,9 @@ class MainActivity : ComponentActivity() {
     if (java.io.File(filesDir, "clear_export_state").exists()) {
       lifecycleScope.launch {
         dataStore.edit { preferences ->
-          preferences.remove(echo.music.iad1tya.constants.ExportingSongIdsKey)
-          preferences.remove(echo.music.iad1tya.constants.ExportedSongIdsKey)
-          preferences.remove(echo.music.iad1tya.constants.ExportProgressKey)
+          preferences.remove(com.aria.music.constants.ExportingSongIdsKey)
+          preferences.remove(com.aria.music.constants.ExportedSongIdsKey)
+          preferences.remove(com.aria.music.constants.ExportProgressKey)
         }
         java.io.File(filesDir, "clear_export_state").delete()
       }
@@ -486,7 +486,7 @@ class MainActivity : ComponentActivity() {
             if (enabled) {
               val request =
                 androidx.work
-                  .PeriodicWorkRequestBuilder<echo.music.iad1tya.ai.AiRecommendationWorker>(
+                  .PeriodicWorkRequestBuilder<com.aria.music.ai.AiRecommendationWorker>(
                     1,
                     java.util.concurrent.TimeUnit.DAYS,
                   )
@@ -540,7 +540,7 @@ class MainActivity : ComponentActivity() {
     var availableUpdateVersion by remember { androidx.compose.runtime.mutableStateOf("") }
     var availableUpdateChangelog by remember {
       androidx.compose.runtime.mutableStateOf<
-        List<echo.music.iad1tya.echomusic.updater.ChangelogSection>,
+        List<com.aria.music.echomusic.updater.ChangelogSection>,
       >(
         emptyList(),
       )
@@ -549,7 +549,7 @@ class MainActivity : ComponentActivity() {
       androidx.compose.runtime.mutableStateOf<String?>(null)
     }
     var whatsNewInfo by remember {
-      androidx.compose.runtime.mutableStateOf<echo.music.iad1tya.echomusic.updater.WhatsNewInfo?>(
+      androidx.compose.runtime.mutableStateOf<com.aria.music.echomusic.updater.WhatsNewInfo?>(
         null,
       )
     }
@@ -557,25 +557,25 @@ class MainActivity : ComponentActivity() {
     LaunchedEffect(Unit) {
       val currentVersion = BuildConfig.VERSION_NAME
       val lastSeenVersion =
-        echo.music.iad1tya.echomusic.updater.getLastSeenChangelogVersion(context)
+        com.aria.music.echomusic.updater.getLastSeenChangelogVersion(context)
 
       if (lastSeenVersion.isEmpty() || lastSeenVersion != currentVersion) {
         // Run migrations for fresh installs and updates
         context.dataStore.edit { preferences ->
-          preferences[echo.music.iad1tya.constants.ForceOpusKey] = true
-          preferences[echo.music.iad1tya.constants.EnableCronetKey] = true
+          preferences[com.aria.music.constants.ForceOpusKey] = true
+          preferences[com.aria.music.constants.EnableCronetKey] = true
         }
       }
 
       if (lastSeenVersion.isEmpty()) {
         // Fresh install, not an update — nothing "new" to show, so mark this
         // version seen right away rather than waiting on a dialog dismissal.
-        echo.music.iad1tya.echomusic.updater.saveLastSeenChangelogVersion(context, currentVersion)
+        com.aria.music.echomusic.updater.saveLastSeenChangelogVersion(context, currentVersion)
       } else if (lastSeenVersion != currentVersion) {
         // Only mark the version seen once its changelog is actually shown (see
         // onDismiss below) — if the fetch fails here, retry on the next launch
         // instead of losing that version's release notes forever.
-        whatsNewInfo = echo.music.iad1tya.echomusic.updater.fetchChangelogForVersion(currentVersion)
+        whatsNewInfo = com.aria.music.echomusic.updater.fetchChangelogForVersion(currentVersion)
       }
     }
 
@@ -774,7 +774,7 @@ class MainActivity : ComponentActivity() {
       val hapticHelper = rememberHapticHelper()
 
       if (showUpdateDialog) {
-        echo.music.iad1tya.echomusic.component.UpdateAvailableDialog(
+        com.aria.music.echomusic.component.UpdateAvailableDialog(
           version = availableUpdateVersion,
           changelog = availableUpdateChangelog,
           description = availableUpdateDescription,
@@ -782,11 +782,11 @@ class MainActivity : ComponentActivity() {
         )
       } else {
         whatsNewInfo?.let { info ->
-          echo.music.iad1tya.echomusic.updater.WhatsNewDialog(
+          com.aria.music.echomusic.updater.WhatsNewDialog(
             version = BuildConfig.VERSION_NAME,
             info = info,
             onDismiss = {
-              echo.music.iad1tya.echomusic.updater.saveLastSeenChangelogVersion(
+              com.aria.music.echomusic.updater.saveLastSeenChangelogVersion(
                 context,
                 BuildConfig.VERSION_NAME,
               )
@@ -1147,7 +1147,7 @@ class MainActivity : ComponentActivity() {
 
         LaunchedEffect(Unit) {
           val prefs = context.dataStore.data.first()
-          val lastOpened = prefs[echo.music.iad1tya.constants.LastOpenedVersionCodeKey] ?: -1
+          val lastOpened = prefs[com.aria.music.constants.LastOpenedVersionCodeKey] ?: -1
           if (lastOpened < BuildConfig.VERSION_CODE) {
             showWelcomeDialog = true
           }
@@ -1201,7 +1201,7 @@ class MainActivity : ComponentActivity() {
 
         val currentTitle =
           when (navBackStackEntry?.destination?.route) {
-            Screens.Home.route -> "Echo Music"
+            Screens.Home.route -> "Aria"
             Screens.Search.route -> stringResource(R.string.search)
             Screens.Library.route -> stringResource(R.string.filter_library)
             Screens.ListenTogether.route -> stringResource(R.string.together)
@@ -1309,9 +1309,9 @@ class MainActivity : ComponentActivity() {
         val expandPlayer =
           remember(playerBottomSheetState) { { playerBottomSheetState.expandSoft() } }
         val (lanSyncEnabled) =
-          rememberPreference(echo.music.iad1tya.constants.LanSyncEnabledKey, defaultValue = true)
+          rememberPreference(com.aria.music.constants.LanSyncEnabledKey, defaultValue = true)
         val lanSyncManager =
-          remember(context) { echo.music.iad1tya.lansync.LanSyncManager.getInstance(context) }
+          remember(context) { com.aria.music.lansync.LanSyncManager.getInstance(context) }
         LaunchedEffect(playerConnection) {
           lanSyncManager.attachPlayerConnection(playerConnection)
         }
@@ -1889,7 +1889,7 @@ class MainActivity : ComponentActivity() {
                     androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
                 ) {
                   Text(
-                    "Enter the 6-digit Echo Connect code shown on ${pairReq.peer.name} to bind devices and sync.",
+                    "Enter the 6-digit Aria Connect code shown on ${pairReq.peer.name} to bind devices and sync.",
                   )
                   androidx.compose.material3.OutlinedTextField(
                     value = codeInput,
@@ -1998,7 +1998,7 @@ class MainActivity : ComponentActivity() {
                 showWelcomeDialog = false
                 coroutineScope.launch {
                   context.dataStore.edit {
-                    it[echo.music.iad1tya.constants.LastOpenedVersionCodeKey] =
+                    it[com.aria.music.constants.LastOpenedVersionCodeKey] =
                       BuildConfig.VERSION_CODE
                   }
                 }
@@ -2280,6 +2280,6 @@ val LocalPlayerAwareWindowInsets =
 val LocalDownloadUtil = staticCompositionLocalOf<DownloadUtil> { error("No DownloadUtil provided") }
 val LocalSyncUtils = staticCompositionLocalOf<SyncUtils> { error("No SyncUtils provided") }
 val LocalListenTogetherManager =
-  staticCompositionLocalOf<echo.music.iad1tya.listentogether.ListenTogetherManager?> { null }
+  staticCompositionLocalOf<com.aria.music.listentogether.ListenTogetherManager?> { null }
 val LocalIsPlayerExpanded = compositionLocalOf { false }
 val LocalExpandPlayer = staticCompositionLocalOf<() -> Unit> { {} }

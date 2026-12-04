@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import android.app.Activity
 import android.content.Context
@@ -61,84 +61,84 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import androidx.navigation.NavController
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.AlbumArtThemeRecoloringKey
-import echo.music.iad1tya.constants.AppFont
-import echo.music.iad1tya.constants.AppIconTypeKey
-import echo.music.iad1tya.constants.AppleMusicLyricsBlurKey
-import echo.music.iad1tya.constants.CanvasThumbnailAnimationKey
-import echo.music.iad1tya.constants.ChipSortTypeKey
-import echo.music.iad1tya.constants.CropAlbumArtKey
-import echo.music.iad1tya.constants.DefaultOpenTabKey
-import echo.music.iad1tya.constants.DensityScale
-import echo.music.iad1tya.constants.DensityScaleKey
-import echo.music.iad1tya.constants.EnableHighRefreshRateKey
-import echo.music.iad1tya.constants.EnableLyricsThumbnailPlayPauseKey
-import echo.music.iad1tya.constants.GridItemSize
-import echo.music.iad1tya.constants.GridItemsSizeKey
-import echo.music.iad1tya.constants.HidePlayerThumbnailKey
-import echo.music.iad1tya.constants.HideStatusBarOnFullscreenKey
-import echo.music.iad1tya.constants.LibraryFilter
-import echo.music.iad1tya.constants.ListenTogetherInTopBarKey
-import echo.music.iad1tya.constants.LyricsAnimationStyle
-import echo.music.iad1tya.constants.LyricsAnimationStyleKey
-import echo.music.iad1tya.constants.LyricsClickKey
-import echo.music.iad1tya.constants.LyricsGlowEffectKey
-import echo.music.iad1tya.constants.LyricsLineSpacingKey
-import echo.music.iad1tya.constants.LyricsScrollKey
-import echo.music.iad1tya.constants.LyricsStandardBlurKey
-import echo.music.iad1tya.constants.LyricsTextPositionKey
-import echo.music.iad1tya.constants.LyricsTextSizeKey
-import echo.music.iad1tya.constants.MiniPlayerBackgroundStyleKey
-import echo.music.iad1tya.constants.PlayerBackgroundStyle
-import echo.music.iad1tya.constants.PlayerBackgroundStyleKey
-import echo.music.iad1tya.constants.PlayerButtonsStyle
-import echo.music.iad1tya.constants.PlayerButtonsStyleKey
-import echo.music.iad1tya.constants.RotatingThumbnailKey
-import echo.music.iad1tya.constants.SelectedFontKey
-import echo.music.iad1tya.constants.SelectedThemeColorKey
-import echo.music.iad1tya.constants.ShowBottomPlaylistKey
-import echo.music.iad1tya.constants.ShowCachedPlaylistKey
-import echo.music.iad1tya.constants.ShowCommentButtonKey
-import echo.music.iad1tya.constants.ShowDownloadedPlaylistKey
-import echo.music.iad1tya.constants.ShowExportedPlaylistKey
-import echo.music.iad1tya.constants.ShowLikedPlaylistKey
-import echo.music.iad1tya.constants.ShowTopPlaylistKey
-import echo.music.iad1tya.constants.SliderStyle
-import echo.music.iad1tya.constants.SliderStyleKey
-import echo.music.iad1tya.constants.SquigglySliderKey
-import echo.music.iad1tya.constants.SwipeLyricsKey
-import echo.music.iad1tya.constants.SwipeSensitivityKey
-import echo.music.iad1tya.constants.SwipeThumbnailKey
-import echo.music.iad1tya.constants.SwipeToRemoveSongKey
-import echo.music.iad1tya.constants.SwipeToSongKey
-import echo.music.iad1tya.constants.ThumbnailCornerRadiusKey
-import echo.music.iad1tya.constants.UseNewPlayerDesignKey
-import echo.music.iad1tya.constants.WavyPlayPauseKey
-import echo.music.iad1tya.ui.component.DefaultDialog
-import echo.music.iad1tya.ui.component.EnumDialog
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.ui.component.MiniPlayerBackgroundStyleModal
-import echo.music.iad1tya.ui.component.PlayerBackgroundStyleModal
-import echo.music.iad1tya.ui.component.PlayerButtonsStyleModal
-import echo.music.iad1tya.ui.component.PlayerSliderTrack
-import echo.music.iad1tya.ui.component.SquigglySlider
-import echo.music.iad1tya.ui.component.ThumbnailCornerRadiusModal
-import echo.music.iad1tya.ui.component.WavySlider
-import echo.music.iad1tya.ui.theme.DefaultThemeColor
-import echo.music.iad1tya.ui.theme.GoogleSansFontFamily
-import echo.music.iad1tya.ui.theme.OutfitFontFamily
-import echo.music.iad1tya.ui.theme.PlayerSliderColors
-import echo.music.iad1tya.ui.theme.PlusJakartaSansFontFamily
-import echo.music.iad1tya.ui.theme.SansFlexFontFamily
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.utils.AppIconType
-import echo.music.iad1tya.utils.IconUtils
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.constants.AlbumArtThemeRecoloringKey
+import com.aria.music.constants.AppFont
+import com.aria.music.constants.AppIconTypeKey
+import com.aria.music.constants.AppleMusicLyricsBlurKey
+import com.aria.music.constants.CanvasThumbnailAnimationKey
+import com.aria.music.constants.ChipSortTypeKey
+import com.aria.music.constants.CropAlbumArtKey
+import com.aria.music.constants.DefaultOpenTabKey
+import com.aria.music.constants.DensityScale
+import com.aria.music.constants.DensityScaleKey
+import com.aria.music.constants.EnableHighRefreshRateKey
+import com.aria.music.constants.EnableLyricsThumbnailPlayPauseKey
+import com.aria.music.constants.GridItemSize
+import com.aria.music.constants.GridItemsSizeKey
+import com.aria.music.constants.HidePlayerThumbnailKey
+import com.aria.music.constants.HideStatusBarOnFullscreenKey
+import com.aria.music.constants.LibraryFilter
+import com.aria.music.constants.ListenTogetherInTopBarKey
+import com.aria.music.constants.LyricsAnimationStyle
+import com.aria.music.constants.LyricsAnimationStyleKey
+import com.aria.music.constants.LyricsClickKey
+import com.aria.music.constants.LyricsGlowEffectKey
+import com.aria.music.constants.LyricsLineSpacingKey
+import com.aria.music.constants.LyricsScrollKey
+import com.aria.music.constants.LyricsStandardBlurKey
+import com.aria.music.constants.LyricsTextPositionKey
+import com.aria.music.constants.LyricsTextSizeKey
+import com.aria.music.constants.MiniPlayerBackgroundStyleKey
+import com.aria.music.constants.PlayerBackgroundStyle
+import com.aria.music.constants.PlayerBackgroundStyleKey
+import com.aria.music.constants.PlayerButtonsStyle
+import com.aria.music.constants.PlayerButtonsStyleKey
+import com.aria.music.constants.RotatingThumbnailKey
+import com.aria.music.constants.SelectedFontKey
+import com.aria.music.constants.SelectedThemeColorKey
+import com.aria.music.constants.ShowBottomPlaylistKey
+import com.aria.music.constants.ShowCachedPlaylistKey
+import com.aria.music.constants.ShowCommentButtonKey
+import com.aria.music.constants.ShowDownloadedPlaylistKey
+import com.aria.music.constants.ShowExportedPlaylistKey
+import com.aria.music.constants.ShowLikedPlaylistKey
+import com.aria.music.constants.ShowTopPlaylistKey
+import com.aria.music.constants.SliderStyle
+import com.aria.music.constants.SliderStyleKey
+import com.aria.music.constants.SquigglySliderKey
+import com.aria.music.constants.SwipeLyricsKey
+import com.aria.music.constants.SwipeSensitivityKey
+import com.aria.music.constants.SwipeThumbnailKey
+import com.aria.music.constants.SwipeToRemoveSongKey
+import com.aria.music.constants.SwipeToSongKey
+import com.aria.music.constants.ThumbnailCornerRadiusKey
+import com.aria.music.constants.UseNewPlayerDesignKey
+import com.aria.music.constants.WavyPlayPauseKey
+import com.aria.music.ui.component.DefaultDialog
+import com.aria.music.ui.component.EnumDialog
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.ui.component.MiniPlayerBackgroundStyleModal
+import com.aria.music.ui.component.PlayerBackgroundStyleModal
+import com.aria.music.ui.component.PlayerButtonsStyleModal
+import com.aria.music.ui.component.PlayerSliderTrack
+import com.aria.music.ui.component.SquigglySlider
+import com.aria.music.ui.component.ThumbnailCornerRadiusModal
+import com.aria.music.ui.component.WavySlider
+import com.aria.music.ui.theme.DefaultThemeColor
+import com.aria.music.ui.theme.GoogleSansFontFamily
+import com.aria.music.ui.theme.OutfitFontFamily
+import com.aria.music.ui.theme.PlayerSliderColors
+import com.aria.music.ui.theme.PlusJakartaSansFontFamily
+import com.aria.music.ui.theme.SansFlexFontFamily
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.utils.AppIconType
+import com.aria.music.utils.IconUtils
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.utils.rememberPreference
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
@@ -155,7 +155,7 @@ fun AppearanceSettings(
 
   val (selectedFontValue) = rememberPreference(SelectedFontKey, defaultValue = AppFont.SYSTEM.value)
   val (customFontPathValue) =
-    rememberPreference(echo.music.iad1tya.constants.CustomFontPathKey, defaultValue = "")
+    rememberPreference(com.aria.music.constants.CustomFontPathKey, defaultValue = "")
 
   val activeFontFamily =
     remember(selectedFontValue, customFontPathValue) {
@@ -182,26 +182,26 @@ fun AppearanceSettings(
   val (albumArtThemeRecoloring, onAlbumArtThemeRecoloringChange) =
     rememberPreference(AlbumArtThemeRecoloringKey, defaultValue = false)
   val (enableLegacyIcon, onEnableLegacyIconChange) =
-    rememberPreference(echo.music.iad1tya.constants.EnableLegacyIconKey, defaultValue = false)
+    rememberPreference(com.aria.music.constants.EnableLegacyIconKey, defaultValue = false)
 
   val (appIconType, onAppIconTypeChange) =
     rememberEnumPreference(
-      echo.music.iad1tya.constants.AppIconTypeKey,
-      defaultValue = echo.music.iad1tya.utils.AppIconType.DEFAULT,
+      com.aria.music.constants.AppIconTypeKey,
+      defaultValue = com.aria.music.utils.AppIconType.DEFAULT,
     )
 
   var showAppIconDialog by rememberSaveable { mutableStateOf(false) }
   val (enableHighRefreshRate, onEnableHighRefreshRateChange) =
-    rememberPreference(echo.music.iad1tya.constants.EnableHighRefreshRateKey, defaultValue = true)
+    rememberPreference(com.aria.music.constants.EnableHighRefreshRateKey, defaultValue = true)
   val (liveBlurDensity, onLiveBlurDensityChange) =
-    rememberPreference(echo.music.iad1tya.constants.LiveBlurDensityKey, defaultValue = 50f)
+    rememberPreference(com.aria.music.constants.LiveBlurDensityKey, defaultValue = 50f)
   val (selectedThemeColorInt) =
     rememberPreference(SelectedThemeColorKey, defaultValue = DefaultThemeColor.toArgb())
 
   val isUsingCustomColor = selectedThemeColorInt != DefaultThemeColor.toArgb()
   val coroutineScope = rememberCoroutineScope()
 
-  fun handleIconChange(iconType: echo.music.iad1tya.utils.AppIconType) {
+  fun handleIconChange(iconType: com.aria.music.utils.AppIconType) {
     onAppIconTypeChange(iconType)
     IconUtils.setIcon(activity, iconType)
     coroutineScope.launch {
@@ -224,9 +224,9 @@ fun AppearanceSettings(
   val (useNewPlayerDesign, onUseNewPlayerDesignChange) =
     rememberPreference(UseNewPlayerDesignKey, defaultValue = true)
   val (showCodecOnPlayer, onShowCodecOnPlayerChange) =
-    rememberPreference(echo.music.iad1tya.constants.ShowCodecOnPlayerKey, defaultValue = false)
+    rememberPreference(com.aria.music.constants.ShowCodecOnPlayerKey, defaultValue = false)
   val (hidePlayerSlider, onHidePlayerSliderChange) =
-    rememberPreference(echo.music.iad1tya.constants.HidePlayerSliderKey, defaultValue = false)
+    rememberPreference(com.aria.music.constants.HidePlayerSliderKey, defaultValue = false)
   val (hidePlayerThumbnail, onHidePlayerThumbnailChange) =
     rememberPreference(HidePlayerThumbnailKey, defaultValue = false)
   val (cropAlbumArt, onCropAlbumArtChange) =
@@ -1128,19 +1128,19 @@ fun AppearanceSettings(
           )
           add(
             Material3SettingsItem(
-              icon = painterResource(echo.music.iad1tya.R.drawable.alphabet_cyrillic),
-              title = { Text(stringResource(echo.music.iad1tya.R.string.app_font)) },
+              icon = painterResource(com.aria.music.R.drawable.alphabet_cyrillic),
+              title = { Text(stringResource(com.aria.music.R.string.app_font)) },
               trailingContent = {
                 val fontLabel =
                   when (AppFont.fromValue(selectedFontValue)) {
-                    AppFont.SYSTEM -> stringResource(echo.music.iad1tya.R.string.font_system)
+                    AppFont.SYSTEM -> stringResource(com.aria.music.R.string.font_system)
                     AppFont.GOOGLE_SANS ->
-                      stringResource(echo.music.iad1tya.R.string.font_google_sans)
-                    AppFont.SANS_FLEX -> stringResource(echo.music.iad1tya.R.string.font_sans_flex)
-                    AppFont.OUTFIT -> stringResource(echo.music.iad1tya.R.string.font_outfit)
+                      stringResource(com.aria.music.R.string.font_google_sans)
+                    AppFont.SANS_FLEX -> stringResource(com.aria.music.R.string.font_sans_flex)
+                    AppFont.OUTFIT -> stringResource(com.aria.music.R.string.font_outfit)
                     AppFont.PLUS_JAKARTA_SANS ->
-                      stringResource(echo.music.iad1tya.R.string.font_plus_jakarta_sans)
-                    AppFont.CUSTOM -> stringResource(echo.music.iad1tya.R.string.font_custom)
+                      stringResource(com.aria.music.R.string.font_plus_jakarta_sans)
+                    AppFont.CUSTOM -> stringResource(com.aria.music.R.string.font_custom)
                   }
                 Text(fontLabel)
               },

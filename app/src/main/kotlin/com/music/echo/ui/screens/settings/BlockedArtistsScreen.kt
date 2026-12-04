@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,9 +26,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.edit
 import androidx.navigation.NavController
-import echo.music.iad1tya.constants.BlockedArtistsKey
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.constants.BlockedArtistsKey
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.rememberPreference
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)

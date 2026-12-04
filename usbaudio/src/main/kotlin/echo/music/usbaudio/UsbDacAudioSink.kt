@@ -1,4 +1,4 @@
-package echo.music.usbaudio
+package com.aria.usbaudio
 
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.AuxEffectInfo
@@ -7,7 +7,7 @@ import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.exoplayer.audio.AudioSink
-import echo.music.usbaudio.model.DacCapabilities
+import com.aria.usbaudio.model.DacCapabilities
 import java.nio.ByteBuffer
 
 /**

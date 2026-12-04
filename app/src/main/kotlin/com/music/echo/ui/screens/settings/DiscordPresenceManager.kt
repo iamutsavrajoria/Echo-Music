@@ -1,13 +1,13 @@
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import android.content.Context
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.ProcessLifecycleOwner
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.discord.DiscordOAuthRepository
-import echo.music.iad1tya.utils.DiscordImageResolver
-import echo.music.iad1tya.utils.DiscordRPC
+import com.aria.music.db.entities.Song
+import com.aria.music.discord.DiscordOAuthRepository
+import com.aria.music.utils.DiscordImageResolver
+import com.aria.music.utils.DiscordRPC
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.CancellationException

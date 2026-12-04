@@ -1,6 +1,6 @@
 @file:Suppress("DEPRECATION")
 
-package echo.music.iad1tya.playback
+package com.aria.music.playback
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -65,7 +65,7 @@ import androidx.media3.session.MediaLibraryService
 import androidx.media3.session.MediaSession
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.MoreExecutors
-import com.music.echo.spotify.SpotifyQueue
+import com.aria.app.spotify.SpotifyQueue
 import com.music.innertube.YouTube
 import com.music.innertube.models.IpVersion
 import com.music.innertube.models.SongItem
@@ -73,115 +73,115 @@ import com.music.innertube.models.WatchEndpoint
 import com.music.innertube.models.response.PlayerResponse
 import com.music.innertube.pages.PodcastPage
 import dagger.hilt.android.AndroidEntryPoint
-import echo.music.dsp.audio.AutomixDuckAudioProcessor
-import echo.music.dsp.audio.CustomEqualizerAudioProcessor
-import echo.music.dsp.audio.StereoWidenerAudioProcessor
-import echo.music.dsp.controller.DspController
-import echo.music.dsp.data.EQProfileRepository
-import echo.music.iad1tya.MainActivity
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.AudioNormalizationKey
-import echo.music.iad1tya.constants.AudioOffload
-import echo.music.iad1tya.constants.AudioQuality
-import echo.music.iad1tya.constants.AutoDownloadOnLikeKey
-import echo.music.iad1tya.constants.AutoLoadMoreKey
-import echo.music.iad1tya.constants.AutoSkipNextOnErrorKey
-import echo.music.iad1tya.constants.AutomixCrossfadeKey
-import echo.music.iad1tya.constants.CrossfadeDurationKey
-import echo.music.iad1tya.constants.CrossfadeEnabledKey
-import echo.music.iad1tya.constants.CrossfadeGaplessKey
-import echo.music.iad1tya.constants.DisableLoadMoreWhenRepeatAllKey
-import echo.music.iad1tya.constants.DiscordTokenKey
-import echo.music.iad1tya.constants.EnableBitPerfectUsbDacKey
-import echo.music.iad1tya.constants.EnableDiscordRPCKey
-import echo.music.iad1tya.constants.EnableLastFMScrobblingKey
-import echo.music.iad1tya.constants.ForceOpusKey
-import echo.music.iad1tya.constants.HideExplicitKey
-import echo.music.iad1tya.constants.HideVideoSongsKey
-import echo.music.iad1tya.constants.HistoryDuration
-import echo.music.iad1tya.constants.IpVersionKey
-import echo.music.iad1tya.constants.LastFMSessionKey
-import echo.music.iad1tya.constants.LastFMUseNowPlaying
-import echo.music.iad1tya.constants.LastFMUseSendLikes
-import echo.music.iad1tya.constants.MediaSessionConstants
-import echo.music.iad1tya.constants.MediaSessionConstants.CommandToggleLike
-import echo.music.iad1tya.constants.MediaSessionConstants.CommandToggleRepeatMode
-import echo.music.iad1tya.constants.MediaSessionConstants.CommandToggleShuffle
-import echo.music.iad1tya.constants.MediaSessionConstants.CommandToggleStartRadio
-import echo.music.iad1tya.constants.PauseListenHistoryKey
-import echo.music.iad1tya.constants.PauseOnMute
-import echo.music.iad1tya.constants.PersistentQueueKey
-import echo.music.iad1tya.constants.PersistentShuffleAcrossQueuesKey
-import echo.music.iad1tya.constants.PlayerVolumeKey
-import echo.music.iad1tya.constants.PreferExtensionAudioKey
-import echo.music.iad1tya.constants.PreferredAudioAddonIdKey
-import echo.music.iad1tya.constants.PreloadLyricsEnabledKey
-import echo.music.iad1tya.constants.PreloadNextSongEnabledKey
-import echo.music.iad1tya.constants.PreloadNextSongLimitKey
-import echo.music.iad1tya.constants.PreventDuplicateTracksInQueueKey
-import echo.music.iad1tya.constants.RememberShuffleAndRepeatKey
-import echo.music.iad1tya.constants.RepeatModeKey
-import echo.music.iad1tya.constants.ResumeOnBluetoothConnectKey
-import echo.music.iad1tya.constants.ShowLyricsKey
-import echo.music.iad1tya.constants.ShuffleModeKey
-import echo.music.iad1tya.constants.ShufflePlaylistFirstKey
-import echo.music.iad1tya.constants.SimilarContent
-import echo.music.iad1tya.constants.SkipSilenceInstantKey
-import echo.music.iad1tya.constants.SkipSilenceKey
-import echo.music.iad1tya.constants.SpatialAudioKey
-import echo.music.iad1tya.constants.StopMusicOnTaskClearKey
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.db.entities.BeatInfoEntity
-import echo.music.iad1tya.db.entities.Event
-import echo.music.iad1tya.db.entities.FormatEntity
-import echo.music.iad1tya.db.entities.LyricsEntity
-import echo.music.iad1tya.db.entities.RelatedSongMap
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.di.DownloadCache
-import echo.music.iad1tya.di.PlayerCache
-import echo.music.iad1tya.echomusic.updater.downloadmanager.EchoNotificationProvider
-import echo.music.iad1tya.extensions.SilentHandler
-import echo.music.iad1tya.extensions.collect
-import echo.music.iad1tya.extensions.collectLatest
-import echo.music.iad1tya.extensions.currentMetadata
-import echo.music.iad1tya.extensions.findNextMediaItemById
-import echo.music.iad1tya.extensions.mediaItems
-import echo.music.iad1tya.extensions.metadata
-import echo.music.iad1tya.extensions.setOffloadEnabled
-import echo.music.iad1tya.extensions.toEnum
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.generate.SongPlayStatsRepository
-import echo.music.iad1tya.lyrics.LyricsHelper
-import echo.music.iad1tya.models.PersistPlayerState
-import echo.music.iad1tya.models.PersistQueue
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.musicflow.MusicFlowQueue
-import echo.music.iad1tya.playback.audio.BeatAnalyzer
-import echo.music.iad1tya.playback.audio.SilenceDetectorAudioProcessor
-import echo.music.iad1tya.playback.queues.EmptyQueue
-import echo.music.iad1tya.playback.queues.ListQueue
-import echo.music.iad1tya.playback.queues.Queue
-import echo.music.iad1tya.playback.queues.YouTubePlaylistQueue
-import echo.music.iad1tya.playback.queues.YouTubeQueue
-import echo.music.iad1tya.playback.queues.filterExplicit
-import echo.music.iad1tya.playback.queues.filterVideoSongs
-import echo.music.iad1tya.ui.screens.settings.DiscordPresenceManager
-import echo.music.iad1tya.utils.CoilBitmapLoader
-import echo.music.iad1tya.utils.NetworkConnectivityObserver
-import echo.music.iad1tya.utils.PodcastProgress
-import echo.music.iad1tya.utils.ScrobbleManager
-import echo.music.iad1tya.utils.YTPlayerUtils
-import echo.music.iad1tya.utils.YTPlayerUtils.PlaybackData
-import echo.music.iad1tya.utils.dataStore
-import echo.music.iad1tya.utils.get
-import echo.music.iad1tya.utils.isLocalMediaId
-import echo.music.iad1tya.utils.reportException
-import echo.music.iad1tya.widget.EchoMusicWidgetManager
-import echo.music.iad1tya.widget.MusicWidgetReceiver
-import echo.music.iad1tya.widget.WidgetQueueItem
-import echo.music.usbaudio.UsbAudioDriver
-import echo.music.usbaudio.UsbDacAudioSink
-import echo.music.usbaudio.UsbDacManager
+import com.aria.dsp.audio.AutomixDuckAudioProcessor
+import com.aria.dsp.audio.CustomEqualizerAudioProcessor
+import com.aria.dsp.audio.StereoWidenerAudioProcessor
+import com.aria.dsp.controller.DspController
+import com.aria.dsp.data.EQProfileRepository
+import com.aria.music.MainActivity
+import com.aria.music.R
+import com.aria.music.constants.AudioNormalizationKey
+import com.aria.music.constants.AudioOffload
+import com.aria.music.constants.AudioQuality
+import com.aria.music.constants.AutoDownloadOnLikeKey
+import com.aria.music.constants.AutoLoadMoreKey
+import com.aria.music.constants.AutoSkipNextOnErrorKey
+import com.aria.music.constants.AutomixCrossfadeKey
+import com.aria.music.constants.CrossfadeDurationKey
+import com.aria.music.constants.CrossfadeEnabledKey
+import com.aria.music.constants.CrossfadeGaplessKey
+import com.aria.music.constants.DisableLoadMoreWhenRepeatAllKey
+import com.aria.music.constants.DiscordTokenKey
+import com.aria.music.constants.EnableBitPerfectUsbDacKey
+import com.aria.music.constants.EnableDiscordRPCKey
+import com.aria.music.constants.EnableLastFMScrobblingKey
+import com.aria.music.constants.ForceOpusKey
+import com.aria.music.constants.HideExplicitKey
+import com.aria.music.constants.HideVideoSongsKey
+import com.aria.music.constants.HistoryDuration
+import com.aria.music.constants.IpVersionKey
+import com.aria.music.constants.LastFMSessionKey
+import com.aria.music.constants.LastFMUseNowPlaying
+import com.aria.music.constants.LastFMUseSendLikes
+import com.aria.music.constants.MediaSessionConstants
+import com.aria.music.constants.MediaSessionConstants.CommandToggleLike
+import com.aria.music.constants.MediaSessionConstants.CommandToggleRepeatMode
+import com.aria.music.constants.MediaSessionConstants.CommandToggleShuffle
+import com.aria.music.constants.MediaSessionConstants.CommandToggleStartRadio
+import com.aria.music.constants.PauseListenHistoryKey
+import com.aria.music.constants.PauseOnMute
+import com.aria.music.constants.PersistentQueueKey
+import com.aria.music.constants.PersistentShuffleAcrossQueuesKey
+import com.aria.music.constants.PlayerVolumeKey
+import com.aria.music.constants.PreferExtensionAudioKey
+import com.aria.music.constants.PreferredAudioAddonIdKey
+import com.aria.music.constants.PreloadLyricsEnabledKey
+import com.aria.music.constants.PreloadNextSongEnabledKey
+import com.aria.music.constants.PreloadNextSongLimitKey
+import com.aria.music.constants.PreventDuplicateTracksInQueueKey
+import com.aria.music.constants.RememberShuffleAndRepeatKey
+import com.aria.music.constants.RepeatModeKey
+import com.aria.music.constants.ResumeOnBluetoothConnectKey
+import com.aria.music.constants.ShowLyricsKey
+import com.aria.music.constants.ShuffleModeKey
+import com.aria.music.constants.ShufflePlaylistFirstKey
+import com.aria.music.constants.SimilarContent
+import com.aria.music.constants.SkipSilenceInstantKey
+import com.aria.music.constants.SkipSilenceKey
+import com.aria.music.constants.SpatialAudioKey
+import com.aria.music.constants.StopMusicOnTaskClearKey
+import com.aria.music.db.MusicDatabase
+import com.aria.music.db.entities.BeatInfoEntity
+import com.aria.music.db.entities.Event
+import com.aria.music.db.entities.FormatEntity
+import com.aria.music.db.entities.LyricsEntity
+import com.aria.music.db.entities.RelatedSongMap
+import com.aria.music.db.entities.Song
+import com.aria.music.di.DownloadCache
+import com.aria.music.di.PlayerCache
+import com.aria.music.echomusic.updater.downloadmanager.AriaNotificationProvider
+import com.aria.music.extensions.SilentHandler
+import com.aria.music.extensions.collect
+import com.aria.music.extensions.collectLatest
+import com.aria.music.extensions.currentMetadata
+import com.aria.music.extensions.findNextMediaItemById
+import com.aria.music.extensions.mediaItems
+import com.aria.music.extensions.metadata
+import com.aria.music.extensions.setOffloadEnabled
+import com.aria.music.extensions.toEnum
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.generate.SongPlayStatsRepository
+import com.aria.music.lyrics.LyricsHelper
+import com.aria.music.models.PersistPlayerState
+import com.aria.music.models.PersistQueue
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.musicflow.MusicFlowQueue
+import com.aria.music.playback.audio.BeatAnalyzer
+import com.aria.music.playback.audio.SilenceDetectorAudioProcessor
+import com.aria.music.playback.queues.EmptyQueue
+import com.aria.music.playback.queues.ListQueue
+import com.aria.music.playback.queues.Queue
+import com.aria.music.playback.queues.YouTubePlaylistQueue
+import com.aria.music.playback.queues.YouTubeQueue
+import com.aria.music.playback.queues.filterExplicit
+import com.aria.music.playback.queues.filterVideoSongs
+import com.aria.music.ui.screens.settings.DiscordPresenceManager
+import com.aria.music.utils.CoilBitmapLoader
+import com.aria.music.utils.NetworkConnectivityObserver
+import com.aria.music.utils.PodcastProgress
+import com.aria.music.utils.ScrobbleManager
+import com.aria.music.utils.YTPlayerUtils
+import com.aria.music.utils.YTPlayerUtils.PlaybackData
+import com.aria.music.utils.dataStore
+import com.aria.music.utils.get
+import com.aria.music.utils.isLocalMediaId
+import com.aria.music.utils.reportException
+import com.aria.music.widget.AriaMusicWidgetManager
+import com.aria.music.widget.MusicWidgetReceiver
+import com.aria.music.widget.WidgetQueueItem
+import com.aria.usbaudio.UsbAudioDriver
+import com.aria.usbaudio.UsbDacAudioSink
+import com.aria.usbaudio.UsbDacManager
 import java.io.ObjectInputStream
 import java.io.ObjectOutputStream
 import java.net.Inet4Address
@@ -235,11 +235,11 @@ private const val INSTANT_SILENCE_SKIP_SETTLE_MS = 350L
 @AndroidEntryPoint
 class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListener.Callback {
   @Inject lateinit var database: MusicDatabase
-  @Inject lateinit var extensionManager: com.music.echo.extensions.ExtensionManager
+  @Inject lateinit var extensionManager: com.aria.app.extensions.ExtensionManager
 
-  @Inject lateinit var lyricsHelper: echo.music.iad1tya.lyrics.LyricsHelper
+  @Inject lateinit var lyricsHelper: com.aria.music.lyrics.LyricsHelper
 
-  @Inject lateinit var syncUtils: echo.music.iad1tya.utils.SyncUtils
+  @Inject lateinit var syncUtils: com.aria.music.utils.SyncUtils
 
   @Inject lateinit var mediaLibrarySessionCallback: MediaLibrarySessionCallback
 
@@ -247,16 +247,16 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
 
   @Inject lateinit var eqProfileRepository: EQProfileRepository
 
-  @Inject lateinit var widgetManager: echo.music.iad1tya.widget.EchoMusicWidgetManager
+  @Inject lateinit var widgetManager: com.aria.music.widget.AriaMusicWidgetManager
 
   @Inject
-  lateinit var listenTogetherManager: echo.music.iad1tya.listentogether.ListenTogetherManager
+  lateinit var listenTogetherManager: com.aria.music.listentogether.ListenTogetherManager
 
   @Inject lateinit var songPlayStatsRepository: SongPlayStatsRepository
 
-  @Inject lateinit var navidromeRepository: com.music.echo.cloud.NavidromeRepository
+  @Inject lateinit var navidromeRepository: com.aria.app.cloud.NavidromeRepository
 
-  @Inject lateinit var jellyfinRepository: com.music.echo.cloud.JellyfinRepository
+  @Inject lateinit var jellyfinRepository: com.aria.app.cloud.JellyfinRepository
 
   private var trackedMediaItem: MediaItem? = null
   private var trackedDurationMs: Long = 0L
@@ -300,7 +300,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
   private var crossfadeGapless = true
   private var crossfadeTriggerJob: Job? = null
   private val preArmManager by lazy {
-    echo.music.iad1tya.playback.crossfade.AdaptivePreArmManager()
+    com.aria.music.playback.crossfade.AdaptivePreArmManager()
   }
 
   private var automixEnabled = false
@@ -399,25 +399,25 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
   val waitingForNetworkConnection = MutableStateFlow(false)
   private val isNetworkConnected = MutableStateFlow(false)
 
-  private lateinit var audioQuality: echo.music.iad1tya.constants.AudioQuality
+  private lateinit var audioQuality: com.aria.music.constants.AudioQuality
   private lateinit var ipVersion: IpVersion
 
-  fun getEffectiveAudioQuality(): echo.music.iad1tya.constants.AudioQuality {
+  fun getEffectiveAudioQuality(): com.aria.music.constants.AudioQuality {
     val dataSaver = runCatching {
-      dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false)
+      dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false)
     }
       .getOrDefault(false)
-    if (dataSaver) return echo.music.iad1tya.constants.AudioQuality.LOW
+    if (dataSaver) return com.aria.music.constants.AudioQuality.LOW
 
     val isMetered = runCatching { connectivityManager.isActiveNetworkMetered }.getOrDefault(false)
     val wifiQuality =
       dataStore
-        .get(echo.music.iad1tya.constants.AudioQualityWifiKey)
-        .toEnum(echo.music.iad1tya.constants.AudioQuality.LOSSLESS)
+        .get(com.aria.music.constants.AudioQualityWifiKey)
+        .toEnum(com.aria.music.constants.AudioQuality.LOSSLESS)
     val cellularQuality =
       dataStore
-        .get(echo.music.iad1tya.constants.AudioQualityCellularKey)
-        .toEnum(echo.music.iad1tya.constants.AudioQuality.MEDIUM)
+        .get(com.aria.music.constants.AudioQualityCellularKey)
+        .toEnum(com.aria.music.constants.AudioQuality.MEDIUM)
 
     return if (isMetered) cellularQuality else wifiQuality
   }
@@ -452,7 +452,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
       else android.os.Handler(player.applicationLooper).post(update)
     }
 
-  val currentMediaMetadata = MutableStateFlow<echo.music.iad1tya.models.MediaMetadata?>(null)
+  val currentMediaMetadata = MutableStateFlow<com.aria.music.models.MediaMetadata?>(null)
   private val currentSong =
     currentMediaMetadata
       .flatMapLatest { mediaMetadata -> database.song(mediaMetadata?.id) }
@@ -646,21 +646,21 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     }
   }
 
-  private fun losslessFitsNetwork(quality: echo.music.iad1tya.constants.AudioQuality): Boolean {
-    if (quality == echo.music.iad1tya.constants.AudioQuality.LOSSLESS) return true
+  private fun losslessFitsNetwork(quality: com.aria.music.constants.AudioQuality): Boolean {
+    if (quality == com.aria.music.constants.AudioQuality.LOSSLESS) return true
     if (System.currentTimeMillis() - lastAddonStallAtMs < ADDON_STALL_COOLDOWN_MS) return false
     return bandwidthMeter.bitrateEstimate >= LOSSLESS_MIN_BITRATE
   }
 
   /** YouTube's quality for [quality] on the current connection: "Auto" drops on a slow one. */
   private fun youtubeQualityFor(
-    quality: echo.music.iad1tya.constants.AudioQuality,
-  ): echo.music.iad1tya.constants.AudioQuality =
+    quality: com.aria.music.constants.AudioQuality,
+  ): com.aria.music.constants.AudioQuality =
     if (
-      quality == echo.music.iad1tya.constants.AudioQuality.AUTO &&
+      quality == com.aria.music.constants.AudioQuality.AUTO &&
         bandwidthMeter.bitrateEstimate < YOUTUBE_HIGH_MIN_BITRATE
     ) {
-      echo.music.iad1tya.constants.AudioQuality.LOW
+      com.aria.music.constants.AudioQuality.LOW
     } else {
       quality
     }
@@ -842,7 +842,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
           })
         }
         .distinctUntilChanged()
-        .collect { sessionKey -> echo.music.iad1tya.utils.lastfm.LastFM.sessionKey = sessionKey }
+        .collect { sessionKey -> com.aria.music.utils.lastfm.LastFM.sessionKey = sessionKey }
     }
 
     try {
@@ -860,7 +860,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     }
 
     setMediaNotificationProvider(
-      EchoNotificationProvider(this, { NOTIFICATION_ID }, CHANNEL_ID, R.string.music_player).apply {
+      AriaNotificationProvider(this, { NOTIFICATION_ID }, CHANNEL_ID, R.string.music_player).apply {
         setSmallIcon(R.drawable.ic_launcher_nobg)
       },
     )
@@ -985,8 +985,8 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     scope.launch {
       dataStore.data
         .map {
-          val listenBrainz = it[echo.music.iad1tya.constants.ListenBrainzEnabledKey] ?: false
-          val dataSaver = it[echo.music.iad1tya.constants.DataSaverEnabledKey] ?: false
+          val listenBrainz = it[com.aria.music.constants.ListenBrainzEnabledKey] ?: false
+          val dataSaver = it[com.aria.music.constants.DataSaverEnabledKey] ?: false
           if (dataSaver) false else listenBrainz
         }
         .distinctUntilChanged()
@@ -995,7 +995,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
 
     scope.launch {
       dataStore.data
-        .map { it[echo.music.iad1tya.constants.ListenBrainzTokenKey] ?: "" }
+        .map { it[com.aria.music.constants.ListenBrainzTokenKey] ?: "" }
         .distinctUntilChanged()
         .collect { listenBrainzToken = it }
     }
@@ -1143,7 +1143,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
               } catch (e: Exception) {
                 null
               }) ?: false
-            val dataSaver = it[echo.music.iad1tya.constants.DataSaverEnabledKey] ?: false
+            val dataSaver = it[com.aria.music.constants.DataSaverEnabledKey] ?: false
             if (dataSaver) false else showLyrics
           }
           .distinctUntilChanged(),
@@ -1173,7 +1173,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
       .distinctUntilChangedBy { it?.id }
       .flatMapLatest { metadata ->
         if (metadata == null) {
-          flowOf<Pair<echo.music.iad1tya.models.MediaMetadata?, String?>>(null to null)
+          flowOf<Pair<com.aria.music.models.MediaMetadata?, String?>>(null to null)
         } else {
           database.lyrics(metadata.id).map { metadata to it?.lyrics }.distinctUntilChanged()
         }
@@ -1259,7 +1259,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
         dataStore.data
           .map {
             (try {
-              it[echo.music.iad1tya.constants.AudioLoudnessPresetKey]
+              it[com.aria.music.constants.AudioLoudnessPresetKey]
             } catch (e: Exception) {
               null
             })
@@ -1387,7 +1387,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
           } catch (e: Exception) {
             null
           }) ?: true
-        val dataSaver = it[echo.music.iad1tya.constants.DataSaverEnabledKey] ?: false
+        val dataSaver = it[com.aria.music.constants.DataSaverEnabledKey] ?: false
         if (dataSaver) false else preload
       }
       .distinctUntilChanged()
@@ -2424,7 +2424,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
           .filterExplicit(dataStore.get(HideExplicitKey, false))
           .filterVideoSongs(
             dataStore.get(HideVideoSongsKey, false) ||
-              dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false),
+              dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false),
           )
       }
     if (queue.preloadItem != null && player.playbackState == STATE_IDLE) return
@@ -2524,7 +2524,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
               .filterExplicit(dataStore.get(HideExplicitKey, false))
               .filterVideoSongs(
                 dataStore.get(HideVideoSongsKey, false) ||
-                  dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false),
+                  dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false),
               )
           }
 
@@ -2578,7 +2578,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
                   .filterExplicit(dataStore.get(HideExplicitKey, false))
                   .filterVideoSongs(
                     dataStore.get(HideVideoSongsKey, false) ||
-                      dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false),
+                      dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false),
                   )
 
               if (radioItems.isNotEmpty()) {
@@ -3025,7 +3025,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     scope.launch { toggleLike(database.song(songId).first()) }
   }
 
-  private suspend fun toggleLike(songToToggle: echo.music.iad1tya.db.entities.Song?) {
+  private suspend fun toggleLike(songToToggle: com.aria.music.db.entities.Song?) {
     songToToggle?.let {
       val song = it.song.toggleLike()
       database.query {
@@ -3087,11 +3087,11 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
             dataStore.data
               .map {
                 (try {
-                    it[echo.music.iad1tya.constants.AudioLoudnessPresetKey]
+                    it[com.aria.music.constants.AudioLoudnessPresetKey]
                   } catch (e: Exception) {
                     null
                   })
-                  .toEnum(echo.music.iad1tya.constants.AudioLoudnessPreset.NORMAL)
+                  .toEnum(com.aria.music.constants.AudioLoudnessPreset.NORMAL)
               }
               .first()
           }
@@ -3335,7 +3335,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
                 .filterExplicit(dataStore.get(HideExplicitKey, false))
                 .filterVideoSongs(
                   dataStore.get(HideVideoSongsKey, false) ||
-                    dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false),
+                    dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false),
                 )
             }
           if (
@@ -3394,7 +3394,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     if (!isCarConnected()) return
     val url = artworkUri?.toString()?.takeIf { it.startsWith("http") } ?: return
     scope.launch(Dispatchers.IO) {
-      echo.music.iad1tya.utils.AutomotiveArtwork.artworkFile(this@MusicService, url)
+      com.aria.music.utils.AutomotiveArtwork.artworkFile(this@MusicService, url)
     }
   }
 
@@ -3455,7 +3455,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
               .filterExplicit(dataStore.get(HideExplicitKey, false))
               .filterVideoSongs(
                 dataStore.get(HideVideoSongsKey, false) ||
-                  dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false),
+                  dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false),
               )
               .items
           }
@@ -4008,7 +4008,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
           if (cause is androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException) {
             val urlStr = cause.dataSpec.uri.toString()
             Timber.tag(TAG).d("Extracted 403 URL: $urlStr")
-            echo.music.iad1tya.utils.InnerTubeXResolver.onRefused(urlStr)
+            com.aria.music.utils.InnerTubeXResolver.onRefused(urlStr)
             break
           }
           cause = cause.cause
@@ -4348,10 +4348,10 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
           )
         } catch (e: Exception) {
           Timber.tag(TAG).e(e, "Failed to initialize Cronet, falling back to OkHttp")
-          com.music.echo.playback.ChunkedDataSource.Factory(createOkHttpFactory(), 1024 * 1024L)
+          com.aria.app.playback.ChunkedDataSource.Factory(createOkHttpFactory(), 1024 * 1024L)
         }
       } else {
-        com.music.echo.playback.ChunkedDataSource.Factory(createOkHttpFactory(), 1024 * 1024L)
+        com.aria.app.playback.ChunkedDataSource.Factory(createOkHttpFactory(), 1024 * 1024L)
       }
 
     return CacheDataSource.Factory()
@@ -4454,7 +4454,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     if (!listenBrainzEnabled || cleanToken.isBlank()) return
     scope.launch {
       if (isFinished) {
-        echo.music.iad1tya.ui.screens.settings.ListenBrainzManager.submitFinished(
+        com.aria.music.ui.screens.settings.ListenBrainzManager.submitFinished(
           context = this@MusicService,
           token = cleanToken,
           title = title,
@@ -4465,7 +4465,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
           endMs = endMs,
         )
       } else {
-        echo.music.iad1tya.ui.screens.settings.ListenBrainzManager.submitPlayingNow(
+        com.aria.music.ui.screens.settings.ListenBrainzManager.submitPlayingNow(
           context = this@MusicService,
           token = cleanToken,
           title = title,
@@ -4587,7 +4587,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
       }
         .getOrDefault(true)
       val isDataSaver = runCatching {
-        dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false)
+        dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false)
       }
         .getOrDefault(false)
       val canUseAddon =
@@ -5034,7 +5034,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
             UsbDacAudioSink(
               driver = usbAudioDriver,
               dacConnectionProvider = {
-                usbDacManager.activeDacFlow.value as? echo.music.usbaudio.DacDeviceState.Connected
+                usbDacManager.activeDacFlow.value as? com.aria.usbaudio.DacDeviceState.Connected
               },
             )
 
@@ -5043,7 +5043,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
             usbDacAudioSink = usbSink,
             isBitPerfectActive = {
               val dacConnected =
-                usbDacManager.activeDacFlow.value is echo.music.usbaudio.DacDeviceState.Connected
+                usbDacManager.activeDacFlow.value is com.aria.usbaudio.DacDeviceState.Connected
               isBitPerfectEnabled && dacConnected
             },
           )
@@ -5274,7 +5274,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     }
     if (
       !shouldStopPlaybackOnTaskRemoval(
-        dataStore.get(echo.music.iad1tya.constants.StopMusicOnTaskClearKey, false),
+        dataStore.get(com.aria.music.constants.StopMusicOnTaskClearKey, false),
         player.playWhenReady,
         player.playbackState,
       )
@@ -5347,7 +5347,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
       MusicWidgetReceiver.ACTION_UPDATE_WIDGET -> {
         updateWidgetUI(player.isPlaying)
       }
-      "echo.music.iad1tya.ACTION_CLEAR_SONG_CACHE" -> {
+      "com.aria.music.ACTION_CLEAR_SONG_CACHE" -> {
         val songId = intent.getStringExtra("songId")
         if (songId != null) {
           songUrlCache.keys
@@ -5457,7 +5457,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     val shareIntent =
       Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
-        putExtra(Intent.EXTRA_TEXT, "https://share.echomusic.fun/watch?v=$songId")
+        putExtra(Intent.EXTRA_TEXT, "https://music.youtube.com/watch?v=$songId")
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
       }
     startActivity(
@@ -5484,7 +5484,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
         }
           .getOrDefault(true)
         val isDataSaver = runCatching {
-          dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false)
+          dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false)
         }
           .getOrDefault(false)
         val canUseAddon = !isDataSaver && (preferExtensionAudio || audioQuality.permitsAddons())
@@ -5521,7 +5521,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     }
 
   private fun initializeCast() {
-    if (dataStore.get(echo.music.iad1tya.constants.EnableGoogleCastKey, true)) {
+    if (dataStore.get(com.aria.music.constants.EnableGoogleCastKey, true)) {
       try {
         castConnectionHandler = CastConnectionHandler(this, scope, this)
         if (castConnectionHandler?.initialize() != true) {
@@ -6031,7 +6031,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     val savedShuffleEnabled = player.shuffleModeEnabled
     if (
       isBitPerfectEnabled &&
-        usbDacManager.activeDacFlow.value is echo.music.usbaudio.DacDeviceState.Connected
+        usbDacManager.activeDacFlow.value is com.aria.usbaudio.DacDeviceState.Connected
     ) {
       return
     }
@@ -6088,7 +6088,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
     if (isCrossfading.value) return
     if (
       isBitPerfectEnabled &&
-        usbDacManager.activeDacFlow.value is echo.music.usbaudio.DacDeviceState.Connected
+        usbDacManager.activeDacFlow.value is com.aria.usbaudio.DacDeviceState.Connected
     ) {
       return
     }
@@ -6301,11 +6301,11 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
       // Equal-power curve: delegate to EqualPowerCurve for constant acoustic power
       fun equalPowerIn(edge0: Float, edge1: Float, x: Float): Float {
         val t = ((x - edge0) / (edge1 - edge0)).coerceIn(0f, 1f)
-        return echo.music.iad1tya.playback.crossfade.EqualPowerCurve.calculateGains(t).incomingGain
+        return com.aria.music.playback.crossfade.EqualPowerCurve.calculateGains(t).incomingGain
       }
       fun equalPowerOut(edge0: Float, edge1: Float, x: Float): Float {
         val t = ((x - edge0) / (edge1 - edge0)).coerceIn(0f, 1f)
-        return echo.music.iad1tya.playback.crossfade.EqualPowerCurve.calculateGains(t).outgoingGain
+        return com.aria.music.playback.crossfade.EqualPowerCurve.calculateGains(t).outgoingGain
       }
 
       try {
@@ -6331,7 +6331,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
           }
 
           val progress = (i / steps.toFloat()).coerceIn(0f, 1f)
-          val gains = echo.music.iad1tya.playback.crossfade.EqualPowerCurve.calculateGains(progress)
+          val gains = com.aria.music.playback.crossfade.EqualPowerCurve.calculateGains(progress)
 
           try {
             player.volume = startVolume * gains.incomingGain
@@ -6588,7 +6588,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
               }
                 .getOrDefault(true)
               val isDataSaver = runCatching {
-                dataStore.get(echo.music.iad1tya.constants.DataSaverEnabledKey, false)
+                dataStore.get(com.aria.music.constants.DataSaverEnabledKey, false)
               }
                 .getOrDefault(false)
               val canUseAddon =
@@ -6599,7 +6599,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
               val hasEnabledAddons = extensionManager.hasEnabledAddons()
 
               // Try extension first
-              var extStream: com.music.echo.extensions.AddonStreamResponse? = null
+              var extStream: com.aria.app.extensions.AddonStreamResponse? = null
               if (canUseAddon && hasEnabledAddons) {
                 val queueItem = runCatching {
                   kotlinx.coroutines.withContext(Dispatchers.Main) {
@@ -6707,7 +6707,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
                   ?.replace(" - Topic", "")
 
               val playbackData =
-                echo.music.iad1tya.utils.YTPlayerUtils.playerResponseForPlayback(
+                com.aria.music.utils.YTPlayerUtils.playerResponseForPlayback(
                   videoId = mediaId,
                   audioQuality = youtubeQualityFor(effectivePreloadQuality),
                   connectivityManager = connectivityManager,
@@ -6768,12 +6768,12 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
               if (dbSong != null) {
                 kotlin.runCatching {
                   val metadata =
-                    echo.music.iad1tya.models.MediaMetadata(
+                    com.aria.music.models.MediaMetadata(
                       id = dbSong.song.id,
                       title = dbSong.song.title,
                       artists =
                         dbSong.artists.map { artist ->
-                          echo.music.iad1tya.models.MediaMetadata.Artist(artist.id, artist.name)
+                          com.aria.music.models.MediaMetadata.Artist(artist.id, artist.name)
                         },
                       duration = dbSong.song.duration,
                       thumbnailUrl = dbSong.thumbnailUrl,
@@ -6781,7 +6781,7 @@ class MusicService : MediaLibraryService(), Player.Listener, PlaybackStatsListen
                   val lyricsResult = lyricsHelper.getLyrics(metadata)
                   database.query {
                     upsert(
-                      echo.music.iad1tya.db.entities.LyricsEntity(
+                      com.aria.music.db.entities.LyricsEntity(
                         id = mediaId,
                         lyrics = lyricsResult.lyrics ?: "",
                       ),

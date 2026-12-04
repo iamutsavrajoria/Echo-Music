@@ -1,4 +1,4 @@
-package echo.music.dsp.audio
+package com.aria.dsp.audio
 
 import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.theme
+package com.aria.music.ui.theme
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -31,13 +31,13 @@ object PlayerColorExtractor {
           val bestColor = Color(bestSwatch.rgb)
 
           if (isColorVibrant(bestColor)) {
-            enhanceColorEchodness(bestColor, 1.3f)
+            enhanceColorAriadness(bestColor, 1.3f)
           } else {
 
-            enhanceColorEchodness(fallbackDominant, 1.1f)
+            enhanceColorAriadness(fallbackDominant, 1.1f)
           }
         } else {
-          enhanceColorEchodness(fallbackDominant, 1.1f)
+          enhanceColorAriadness(fallbackDominant, 1.1f)
         }
 
       listOf(
@@ -61,7 +61,7 @@ object PlayerColorExtractor {
     return saturation > 0.25f && brightness > 0.2f && brightness < 0.9f
   }
 
-  private fun enhanceColorEchodness(color: Color, saturationFactor: Float = 1.4f): Color {
+  private fun enhanceColorAriadness(color: Color, saturationFactor: Float = 1.4f): Color {
     val argb = color.toArgb()
     val hsv = FloatArray(3)
     android.graphics.Color.colorToHSV(argb, hsv)

@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.menu
+package com.aria.music.ui.menu
 
 import android.content.Intent
 import android.content.res.Configuration
@@ -53,25 +53,25 @@ import androidx.media3.exoplayer.offline.DownloadService
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.music.innertube.YouTube
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalDownloadUtil
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.LocalSyncUtils
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.ListItemHeight
-import echo.music.iad1tya.constants.ListThumbnailSize
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.playback.ExoDownloadService
-import echo.music.iad1tya.playback.queues.YouTubeQueue
-import echo.music.iad1tya.ui.component.BottomSheetState
-import echo.music.iad1tya.ui.component.ListDialog
-import echo.music.iad1tya.ui.component.Material3MenuGroup
-import echo.music.iad1tya.ui.component.Material3MenuItemData
-import echo.music.iad1tya.ui.component.MediaMetadataListItem
-import echo.music.iad1tya.ui.component.NewAction
-import echo.music.iad1tya.ui.component.NewActionGrid
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalDownloadUtil
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.LocalSyncUtils
+import com.aria.music.R
+import com.aria.music.constants.ListItemHeight
+import com.aria.music.constants.ListThumbnailSize
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.models.MediaMetadata
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.playback.ExoDownloadService
+import com.aria.music.playback.queues.YouTubeQueue
+import com.aria.music.ui.component.BottomSheetState
+import com.aria.music.ui.component.ListDialog
+import com.aria.music.ui.component.Material3MenuGroup
+import com.aria.music.ui.component.Material3MenuItemData
+import com.aria.music.ui.component.MediaMetadataListItem
+import com.aria.music.ui.component.NewAction
+import com.aria.music.ui.component.NewActionGrid
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
@@ -126,11 +126,11 @@ fun QueueMenu(
   if (showWhyDialog) {
     androidx.compose.material3.AlertDialog(
       onDismissRequest = { showWhyDialog = false },
-      title = { androidx.compose.material3.Text(text = "Echo Brain Recommendation") },
+      title = { androidx.compose.material3.Text(text = "Aria Brain Recommendation") },
       text = {
         androidx.compose.material3.Text(
           text =
-            "This song was dynamically added by Echo Brain based on your listening patterns, the current song's genre, and your library's vibes.",
+            "This song was dynamically added by Aria Brain based on your listening patterns, the current song's genre, and your library's vibes.",
         )
       },
       confirmButton = {
@@ -283,7 +283,7 @@ fun QueueMenu(
                     type = "text/plain"
                     putExtra(
                       Intent.EXTRA_TEXT,
-                      "https://share.echomusic.fun/watch?v=${mediaMetadata.id}",
+                      "https://music.youtube.com/watch?v=${mediaMetadata.id}",
                     )
                   }
                 context.startActivity(Intent.createChooser(intent, null))
@@ -495,15 +495,15 @@ fun QueueMenu(
                   refetchIconDegree -= 360
                   androidx.media3.exoplayer.offline.DownloadService.sendRemoveDownload(
                     context,
-                    echo.music.iad1tya.playback.ExoDownloadService::class.java,
+                    com.aria.music.playback.ExoDownloadService::class.java,
                     mediaMetadata.id,
                     false,
                   )
                   val intent =
                     android.content
-                      .Intent(context, echo.music.iad1tya.playback.MusicService::class.java)
+                      .Intent(context, com.aria.music.playback.MusicService::class.java)
                       .apply {
-                        action = "echo.music.iad1tya.ACTION_CLEAR_SONG_CACHE"
+                        action = "com.aria.music.ACTION_CLEAR_SONG_CACHE"
                         putExtra("songId", mediaMetadata.id)
                       }
                   context.startService(intent)

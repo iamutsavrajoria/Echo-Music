@@ -1,7 +1,7 @@
-package echo.music.iad1tya.models
+package com.aria.music.models
 
 import com.music.innertube.models.YTItem
-import echo.music.iad1tya.db.entities.LocalItem
+import com.aria.music.db.entities.LocalItem
 
 data class SimilarRecommendation(
   val title: LocalItem,

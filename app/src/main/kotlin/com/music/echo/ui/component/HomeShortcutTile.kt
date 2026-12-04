@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.component
+package com.aria.music.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -24,8 +24,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.music.innertube.models.YTItem
-import echo.music.iad1tya.R
-import echo.music.iad1tya.ui.utils.resize
+import com.aria.music.R
+import com.aria.music.ui.utils.resize
 
 /** Compact tile for the shortcut grid at the top of Home: cover on the left, title on the right. */
 @Composable

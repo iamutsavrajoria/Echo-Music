@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.player
+package com.aria.music.ui.player
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
@@ -72,32 +72,32 @@ import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import com.music.innertube.models.PODCAST_BROWSE_PREFIX
 import com.music.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_PODCAST_EPISODE
-import echo.music.iad1tya.LocalListenTogetherManager
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.applecanvas.AppleMusicCanvasProvider
-import echo.music.iad1tya.canvas.CanvasArtwork
-import echo.music.iad1tya.canvas.TidalCanvasProvider
-import echo.music.iad1tya.constants.CanvasThumbnailAnimationKey
-import echo.music.iad1tya.constants.CropAlbumArtKey
-import echo.music.iad1tya.constants.DataSaverEnabledKey
-import echo.music.iad1tya.constants.HidePlayerThumbnailKey
-import echo.music.iad1tya.constants.PlayerBackgroundStyle
-import echo.music.iad1tya.constants.PlayerBackgroundStyleKey
-import echo.music.iad1tya.constants.PlayerHorizontalPadding
-import echo.music.iad1tya.constants.RotatingThumbnailKey
-import echo.music.iad1tya.constants.SwipeThumbnailKey
-import echo.music.iad1tya.constants.ThumbnailCornerRadius
-import echo.music.iad1tya.constants.ThumbnailCornerRadiusKey
-import echo.music.iad1tya.extensions.metadata
-import echo.music.iad1tya.listentogether.RoomRole
-import echo.music.iad1tya.spotify.Spotify
-import echo.music.iad1tya.ui.utils.resize
-import echo.music.iad1tya.ui.utils.ytimgFallbackUrl
-import echo.music.iad1tya.utils.PodcastProgress
-import echo.music.iad1tya.utils.isLocalMediaId
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalListenTogetherManager
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.applecanvas.AppleMusicCanvasProvider
+import com.aria.music.canvas.CanvasArtwork
+import com.aria.music.canvas.TidalCanvasProvider
+import com.aria.music.constants.CanvasThumbnailAnimationKey
+import com.aria.music.constants.CropAlbumArtKey
+import com.aria.music.constants.DataSaverEnabledKey
+import com.aria.music.constants.HidePlayerThumbnailKey
+import com.aria.music.constants.PlayerBackgroundStyle
+import com.aria.music.constants.PlayerBackgroundStyleKey
+import com.aria.music.constants.PlayerHorizontalPadding
+import com.aria.music.constants.RotatingThumbnailKey
+import com.aria.music.constants.SwipeThumbnailKey
+import com.aria.music.constants.ThumbnailCornerRadius
+import com.aria.music.constants.ThumbnailCornerRadiusKey
+import com.aria.music.extensions.metadata
+import com.aria.music.listentogether.RoomRole
+import com.aria.music.spotify.Spotify
+import com.aria.music.ui.utils.resize
+import com.aria.music.ui.utils.ytimgFallbackUrl
+import com.aria.music.utils.PodcastProgress
+import com.aria.music.utils.isLocalMediaId
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.utils.rememberPreference
 import java.io.File
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
@@ -538,7 +538,7 @@ private fun ThumbnailItem(
   textBackgroundColor: Color,
   layoutDirection: LayoutDirection,
   onSeek: (String, Boolean) -> Unit,
-  playerConnection: echo.music.iad1tya.playback.PlayerConnection,
+  playerConnection: com.aria.music.playback.PlayerConnection,
   context: android.content.Context,
   lazyGridState: androidx.compose.foundation.lazy.grid.LazyGridState,
   isLandscape: Boolean = false,

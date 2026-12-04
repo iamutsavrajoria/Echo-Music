@@ -1,4 +1,4 @@
-package com.music.echo.metadata.models
+package com.aria.app.metadata.models
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

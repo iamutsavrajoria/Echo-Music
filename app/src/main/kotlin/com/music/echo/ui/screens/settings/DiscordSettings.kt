@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
 
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -34,25 +34,25 @@ import coil3.imageLoader
 import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import coil3.toBitmap
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.R
-import echo.music.iad1tya.constants.*
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.discord.DiscordOAuthRepository
-import echo.music.iad1tya.ui.component.EditTextPreference
-import echo.music.iad1tya.ui.component.EnumListPreference
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.ListPreference
-import echo.music.iad1tya.ui.component.PreferenceEntry
-import echo.music.iad1tya.ui.component.SwitchPreference
-import echo.music.iad1tya.ui.theme.PlayerColorExtractor
-import echo.music.iad1tya.ui.theme.extractThemeColor
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.ui.utils.safeOpenUri
-import echo.music.iad1tya.utils.makeTimeString
-import echo.music.iad1tya.utils.rememberEnumPreference
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.R
+import com.aria.music.constants.*
+import com.aria.music.db.entities.Song
+import com.aria.music.discord.DiscordOAuthRepository
+import com.aria.music.ui.component.EditTextPreference
+import com.aria.music.ui.component.EnumListPreference
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.ListPreference
+import com.aria.music.ui.component.PreferenceEntry
+import com.aria.music.ui.component.SwitchPreference
+import com.aria.music.ui.theme.PlayerColorExtractor
+import com.aria.music.ui.theme.extractThemeColor
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.ui.utils.safeOpenUri
+import com.aria.music.utils.makeTimeString
+import com.aria.music.utils.rememberEnumPreference
+import com.aria.music.utils.rememberPreference
 import kotlinx.coroutines.*
 import timber.log.Timber
 
@@ -272,7 +272,7 @@ fun DiscordSettings(
   val (button2Label) =
     rememberPreference(
       key = DiscordActivityButton2LabelKey,
-      defaultValue = "Go to Echo Music",
+      defaultValue = "Go to Aria",
     )
   val (button2Enabled) =
     rememberPreference(
@@ -297,7 +297,7 @@ fun DiscordSettings(
   val (button2CustomUrl) =
     rememberPreference(
       key = DiscordActivityButton2CustomUrlKey,
-      defaultValue = "https://github.com/EchoMusicApp/Echo-Music",
+      defaultValue = "https://github.com/iamutsavrajoria/Echo-Music",
     )
 
   val (activityType, onActivityTypeChange) =
@@ -1283,10 +1283,10 @@ fun RichPresence(
   button1Enabled: Boolean = true,
   button1UrlSource: String = "songurl",
   button1CustomUrl: String = "",
-  button2Label: String = "Go to Echo Music",
+  button2Label: String = "Go to Aria",
   button2Enabled: Boolean = true,
   button2UrlSource: String = "custom",
-  button2CustomUrl: String = "https://github.com/EchoMusicApp/Echo-Music",
+  button2CustomUrl: String = "https://github.com/iamutsavrajoria/Echo-Music",
   isPlaying: Boolean = false,
 ) {
   val context = LocalContext.current

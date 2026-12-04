@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.menu
+package com.aria.music.ui.menu
 
 import android.annotation.SuppressLint
 import android.content.res.Configuration
@@ -39,24 +39,24 @@ import androidx.media3.exoplayer.offline.Download
 import androidx.media3.exoplayer.offline.DownloadRequest
 import androidx.media3.exoplayer.offline.DownloadService
 import com.music.innertube.YouTube
-import echo.music.iad1tya.LocalDatabase
-import echo.music.iad1tya.LocalDownloadUtil
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.LocalSyncUtils
-import echo.music.iad1tya.R
-import echo.music.iad1tya.db.entities.PlaylistSongMap
-import echo.music.iad1tya.db.entities.Song
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.models.MediaMetadata
-import echo.music.iad1tya.models.toMediaMetadata
-import echo.music.iad1tya.models.toSongEntity
-import echo.music.iad1tya.playback.ExoDownloadService
-import echo.music.iad1tya.playback.queues.ListQueue
-import echo.music.iad1tya.ui.component.DefaultDialog
-import echo.music.iad1tya.ui.component.Material3MenuGroup
-import echo.music.iad1tya.ui.component.Material3MenuItemData
-import echo.music.iad1tya.ui.component.NewAction
-import echo.music.iad1tya.ui.component.NewActionGrid
+import com.aria.music.LocalDatabase
+import com.aria.music.LocalDownloadUtil
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.LocalSyncUtils
+import com.aria.music.R
+import com.aria.music.db.entities.PlaylistSongMap
+import com.aria.music.db.entities.Song
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.models.MediaMetadata
+import com.aria.music.models.toMediaMetadata
+import com.aria.music.models.toSongEntity
+import com.aria.music.playback.ExoDownloadService
+import com.aria.music.playback.queues.ListQueue
+import com.aria.music.ui.component.DefaultDialog
+import com.aria.music.ui.component.Material3MenuGroup
+import com.aria.music.ui.component.Material3MenuItemData
+import com.aria.music.ui.component.NewAction
+import com.aria.music.ui.component.NewActionGrid
 import java.time.LocalDateTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -77,7 +77,7 @@ fun SelectionSongMenu(
   val coroutineScope = rememberCoroutineScope()
   val playerConnection = LocalPlayerConnection.current ?: return
   val syncUtils = LocalSyncUtils.current
-  val listenTogetherManager = echo.music.iad1tya.LocalListenTogetherManager.current
+  val listenTogetherManager = com.aria.music.LocalListenTogetherManager.current
   val isGuest = listenTogetherManager?.isGuestPlaybackRestricted == true
 
   val allInLibrary by remember {
@@ -499,7 +499,7 @@ fun SelectionMediaMetadataMenu(
   val downloadUtil = LocalDownloadUtil.current
   val coroutineScope = rememberCoroutineScope()
   val playerConnection = LocalPlayerConnection.current ?: return
-  val listenTogetherManager = echo.music.iad1tya.LocalListenTogetherManager.current
+  val listenTogetherManager = com.aria.music.LocalListenTogetherManager.current
   val isGuest = listenTogetherManager?.isGuestPlaybackRestricted == true
 
   val allLiked by

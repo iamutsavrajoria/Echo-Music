@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.settings
+package com.aria.music.ui.screens.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -31,23 +31,23 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import echo.music.iad1tya.BuildConfig
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.echomusic.component.UpdateInfoDialog
-import echo.music.iad1tya.echomusic.updater.autoClearOldApks
-import echo.music.iad1tya.echomusic.updater.getAutoUpdateCheckSetting
-import echo.music.iad1tya.echomusic.updater.getBetaUpdatesSetting
-import echo.music.iad1tya.echomusic.updater.getDownloadedApkCount
-import echo.music.iad1tya.echomusic.updater.getUpdateAvailableState
-import echo.music.iad1tya.echomusic.updater.getUpdateNotificationsSetting
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.ui.utils.backToMain
-import echo.music.iad1tya.ui.utils.parseMarkdownToSections
-import echo.music.iad1tya.ui.utils.parseSimpleMarkdown
-import echo.music.iad1tya.ui.utils.safeOpenUri
+import com.aria.music.BuildConfig
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.echomusic.component.UpdateInfoDialog
+import com.aria.music.echomusic.updater.autoClearOldApks
+import com.aria.music.echomusic.updater.getAutoUpdateCheckSetting
+import com.aria.music.echomusic.updater.getBetaUpdatesSetting
+import com.aria.music.echomusic.updater.getDownloadedApkCount
+import com.aria.music.echomusic.updater.getUpdateAvailableState
+import com.aria.music.echomusic.updater.getUpdateNotificationsSetting
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.ui.utils.backToMain
+import com.aria.music.ui.utils.parseMarkdownToSections
+import com.aria.music.ui.utils.parseSimpleMarkdown
+import com.aria.music.ui.utils.safeOpenUri
 import org.json.JSONObject
 
 /**
@@ -149,7 +149,7 @@ fun UpdateSettings(
     )
 
     releaseNotes?.let { notes ->
-      echo.music.iad1tya.ui.component.PreferenceGroupTitle(title = "What's New")
+      com.aria.music.ui.component.PreferenceGroupTitle(title = "What's New")
       androidx.compose.material3.Card(
         modifier = Modifier.fillMaxWidth(),
         shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),

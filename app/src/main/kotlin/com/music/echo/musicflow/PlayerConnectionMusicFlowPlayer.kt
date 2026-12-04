@@ -1,10 +1,10 @@
-package echo.music.iad1tya.musicflow
+package com.aria.music.musicflow
 
 import androidx.media3.common.Player
-import echo.music.iad1tya.extensions.toMediaItem
-import echo.music.iad1tya.playback.MusicService
-import echo.music.iad1tya.playback.PlayerConnection
-import echo.music.iad1tya.playback.queues.Queue
+import com.aria.music.extensions.toMediaItem
+import com.aria.music.playback.MusicService
+import com.aria.music.playback.PlayerConnection
+import com.aria.music.playback.queues.Queue
 
 class PlayerConnectionMusicFlowPlayer(
   private val connection: PlayerConnection,

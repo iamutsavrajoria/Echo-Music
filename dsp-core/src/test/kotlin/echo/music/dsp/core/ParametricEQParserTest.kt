@@ -1,7 +1,7 @@
-package echo.music.dsp.core
+package com.aria.dsp.core
 
-import echo.music.dsp.core.models.FilterType
-import echo.music.dsp.core.parser.ParametricEQParser
+import com.aria.dsp.core.models.FilterType
+import com.aria.dsp.core.parser.ParametricEQParser
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

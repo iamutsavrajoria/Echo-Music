@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.component
+package com.aria.music.ui.component
 
 import android.graphics.BlurMaskFilter
 import androidx.compose.animation.core.animateFloatAsState
@@ -46,12 +46,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.constants.LyricsAnimationStyle
-import echo.music.iad1tya.constants.LyricsRomanizeAsMainKey
-import echo.music.iad1tya.lyrics.LyricsEntry
-import echo.music.iad1tya.ui.screens.settings.LyricsPosition
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.constants.LyricsAnimationStyle
+import com.aria.music.constants.LyricsRomanizeAsMainKey
+import com.aria.music.lyrics.LyricsEntry
+import com.aria.music.ui.screens.settings.LyricsPosition
+import com.aria.music.utils.rememberPreference
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.exp

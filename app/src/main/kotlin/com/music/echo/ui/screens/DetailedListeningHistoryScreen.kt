@@ -1,5 +1,5 @@
 /** vivimusic Project (C) 2026 Licensed under GPL-3.0 | See git history for contributors */
-package echo.music.iad1tya.ui.screens
+package com.aria.music.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -15,16 +15,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
-import echo.music.iad1tya.R
-import echo.music.iad1tya.ui.component.IconButton
-import echo.music.iad1tya.ui.component.LocalAlbumsGrid
-import echo.music.iad1tya.ui.component.LocalArtistsGrid
-import echo.music.iad1tya.ui.component.LocalSongsGrid
-import echo.music.iad1tya.ui.component.NavigationTitle
-import echo.music.iad1tya.ui.utils.resize
-import echo.music.iad1tya.utils.joinByBullet
-import echo.music.iad1tya.utils.makeTimeString
-import echo.music.iad1tya.viewmodels.DetailedListeningHistoryViewModel
+import com.aria.music.R
+import com.aria.music.ui.component.IconButton
+import com.aria.music.ui.component.LocalAlbumsGrid
+import com.aria.music.ui.component.LocalArtistsGrid
+import com.aria.music.ui.component.LocalSongsGrid
+import com.aria.music.ui.component.NavigationTitle
+import com.aria.music.ui.utils.resize
+import com.aria.music.utils.joinByBullet
+import com.aria.music.utils.makeTimeString
+import com.aria.music.viewmodels.DetailedListeningHistoryViewModel
 import java.time.Instant
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter

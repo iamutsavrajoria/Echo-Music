@@ -1,4 +1,4 @@
-package echo.music.iad1tya.discord
+package com.aria.music.discord
 
 import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.Mutex
@@ -109,7 +109,7 @@ object DiscordSocialPresenceClient {
 
     val activityJson = JSONObject()
 
-    activityJson.put("name", activity.name ?: "Echo Music")
+    activityJson.put("name", activity.name ?: "Aria")
     activityJson.put("type", activity.type.nativeValue)
 
     activity.details?.let { activityJson.put("details", it) }

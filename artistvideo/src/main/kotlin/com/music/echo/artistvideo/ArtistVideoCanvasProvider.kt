@@ -1,4 +1,4 @@
-package echo.music.iad1tya.artistvideo
+package com.aria.music.artistvideo
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body

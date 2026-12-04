@@ -1,4 +1,4 @@
-package echo.music.iad1tya.recognition
+package com.aria.music.recognition
 
 import android.Manifest
 import android.annotation.SuppressLint

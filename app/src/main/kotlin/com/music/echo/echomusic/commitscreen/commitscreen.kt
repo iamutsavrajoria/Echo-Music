@@ -1,4 +1,4 @@
-package echo.music.iad1tya.echomusic.commitscreen
+package com.aria.music.echomusic.commitscreen
 
 import android.util.Log
 import androidx.compose.animation.core.LinearOutSlowInEasing
@@ -53,11 +53,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
-import echo.music.iad1tya.LocalPlayerAwareWindowInsets
-import echo.music.iad1tya.R
-import echo.music.iad1tya.ui.component.Material3SettingsGroup
-import echo.music.iad1tya.ui.component.Material3SettingsItem
-import echo.music.iad1tya.ui.utils.safeOpenUri
+import com.aria.music.LocalPlayerAwareWindowInsets
+import com.aria.music.R
+import com.aria.music.ui.component.Material3SettingsGroup
+import com.aria.music.ui.component.Material3SettingsItem
+import com.aria.music.ui.utils.safeOpenUri
 import java.net.URL
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter

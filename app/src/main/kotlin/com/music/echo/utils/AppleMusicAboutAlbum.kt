@@ -1,4 +1,4 @@
-package echo.music.iad1tya.utils
+package com.aria.music.utils
 
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -49,7 +49,7 @@ object AppleMusicAboutAlbum {
         }
 
       val searchUrl = "$AMP_BASE_URL/v1/catalog/$storefront/search"
-      val token = echo.music.iad1tya.canvas.AppleMusicTokenProvider.getToken()
+      val token = com.aria.music.canvas.AppleMusicTokenProvider.getToken()
       val searchResponse =
         client.get(searchUrl) {
           header("Authorization", "Bearer $token")

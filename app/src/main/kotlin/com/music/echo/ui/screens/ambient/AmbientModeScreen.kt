@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.screens.ambient
+package com.aria.music.ui.screens.ambient
 
 import android.app.Activity
 import android.content.pm.ActivityInfo
@@ -50,11 +50,11 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
-import echo.music.iad1tya.LocalPlayerConnection
-import echo.music.iad1tya.constants.*
-import echo.music.iad1tya.extensions.togglePlayPause
-import echo.music.iad1tya.ui.player.InlineLyricsView
-import echo.music.iad1tya.utils.rememberPreference
+import com.aria.music.LocalPlayerConnection
+import com.aria.music.constants.*
+import com.aria.music.extensions.togglePlayPause
+import com.aria.music.ui.player.InlineLyricsView
+import com.aria.music.utils.rememberPreference
 import kotlin.math.abs
 
 @Composable
@@ -300,7 +300,7 @@ fun AmbientModeScreen(navController: NavController) {
             shape = RoundedCornerShape(24.dp),
             tonalElevation = 3.dp,
           ) {
-            echo.music.iad1tya.ui.screens.settings.AmbientSettingsContent(
+            com.aria.music.ui.screens.settings.AmbientSettingsContent(
               modifier = Modifier.padding(8.dp),
             )
           }

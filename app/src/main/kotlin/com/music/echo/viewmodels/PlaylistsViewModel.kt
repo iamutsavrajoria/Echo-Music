@@ -1,19 +1,19 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package echo.music.iad1tya.viewmodels
+package com.aria.music.viewmodels
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import echo.music.iad1tya.constants.AddToPlaylistSortDescendingKey
-import echo.music.iad1tya.constants.AddToPlaylistSortTypeKey
-import echo.music.iad1tya.constants.PlaylistSortType
-import echo.music.iad1tya.db.MusicDatabase
-import echo.music.iad1tya.extensions.toEnum
-import echo.music.iad1tya.utils.SyncUtils
-import echo.music.iad1tya.utils.dataStore
+import com.aria.music.constants.AddToPlaylistSortDescendingKey
+import com.aria.music.constants.AddToPlaylistSortTypeKey
+import com.aria.music.constants.PlaylistSortType
+import com.aria.music.db.MusicDatabase
+import com.aria.music.extensions.toEnum
+import com.aria.music.utils.SyncUtils
+import com.aria.music.utils.dataStore
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted

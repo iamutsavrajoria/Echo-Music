@@ -1,5 +1,5 @@
 /** Metrolist Project (C) 2026 Licensed under GPL-3.0 | See git history for contributors */
-package echo.music.iad1tya.widget
+package com.aria.music.widget
 
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -7,7 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import echo.music.iad1tya.playback.MusicService
+import com.aria.music.playback.MusicService
 
 open class MusicWidgetReceiver : AppWidgetProvider() {
 
@@ -80,15 +80,15 @@ open class MusicWidgetReceiver : AppWidgetProvider() {
   }
 
   companion object {
-    const val ACTION_PLAY_PAUSE = "com.music.echo.widget.PLAY_PAUSE"
-    const val ACTION_LIKE = "com.music.echo.widget.LIKE"
-    const val ACTION_NEXT = "com.music.echo.widget.NEXT"
-    const val ACTION_PREVIOUS = "com.music.echo.widget.PREVIOUS"
-    const val ACTION_SHUFFLE = "com.music.echo.widget.SHUFFLE"
-    const val ACTION_REPEAT = "com.music.echo.widget.REPEAT"
-    const val ACTION_MUTE = "com.music.echo.widget.MUTE"
-    const val ACTION_SKIP_TO_QUEUE_ITEM = "com.music.echo.widget.SKIP_TO_QUEUE_ITEM"
-    const val ACTION_UPDATE_WIDGET = "com.music.echo.widget.UPDATE_WIDGET"
+    const val ACTION_PLAY_PAUSE = "com.aria.app.widget.PLAY_PAUSE"
+    const val ACTION_LIKE = "com.aria.app.widget.LIKE"
+    const val ACTION_NEXT = "com.aria.app.widget.NEXT"
+    const val ACTION_PREVIOUS = "com.aria.app.widget.PREVIOUS"
+    const val ACTION_SHUFFLE = "com.aria.app.widget.SHUFFLE"
+    const val ACTION_REPEAT = "com.aria.app.widget.REPEAT"
+    const val ACTION_MUTE = "com.aria.app.widget.MUTE"
+    const val ACTION_SKIP_TO_QUEUE_ITEM = "com.aria.app.widget.SKIP_TO_QUEUE_ITEM"
+    const val ACTION_UPDATE_WIDGET = "com.aria.app.widget.UPDATE_WIDGET"
     const val EXTRA_QUEUE_INDEX = "extra_queue_index"
   }
 }

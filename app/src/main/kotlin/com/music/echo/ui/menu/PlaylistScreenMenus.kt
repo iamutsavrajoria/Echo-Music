@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.menu
+package com.aria.music.ui.menu
 
 import android.content.Context
 import android.content.Intent
@@ -12,12 +12,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.media3.exoplayer.offline.Download
-import echo.music.iad1tya.LocalListenTogetherManager
-import echo.music.iad1tya.R
-import echo.music.iad1tya.db.entities.Playlist
-import echo.music.iad1tya.db.entities.PlaylistSong
-import echo.music.iad1tya.ui.component.Material3MenuGroup
-import echo.music.iad1tya.ui.component.Material3MenuItemData
+import com.aria.music.LocalListenTogetherManager
+import com.aria.music.R
+import com.aria.music.db.entities.Playlist
+import com.aria.music.db.entities.PlaylistSong
+import com.aria.music.ui.component.Material3MenuGroup
+import com.aria.music.ui.component.Material3MenuItemData
 
 @Composable
 fun LocalPlaylistMenu(
@@ -162,7 +162,7 @@ fun LocalPlaylistMenu(
         onClick = {
           val shareText =
             if (isYouTubePlaylist) {
-              "https://share.echomusic.fun/playlist?list=${playlist.playlist.browseId}"
+              "https://music.youtube.com/playlist?list=${playlist.playlist.browseId}"
             } else {
               songs.joinToString("\n") { it.song.song.title }
             }

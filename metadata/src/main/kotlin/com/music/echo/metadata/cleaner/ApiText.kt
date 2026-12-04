@@ -1,4 +1,4 @@
-package com.music.echo.metadata.cleaner
+package com.aria.app.metadata.cleaner
 
 /**
  * Cleans short display text (artist names, titles) coming from the YouTube Music API.

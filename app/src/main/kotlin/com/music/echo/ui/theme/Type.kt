@@ -1,4 +1,4 @@
-package echo.music.iad1tya.ui.theme
+package com.aria.music.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.ExperimentalTextApi
@@ -8,7 +8,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import echo.music.iad1tya.R
+import com.aria.music.R
 
 @OptIn(ExperimentalTextApi::class)
 val GoogleSansFontFamily =

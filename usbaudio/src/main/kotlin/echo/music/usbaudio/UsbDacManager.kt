@@ -1,4 +1,4 @@
-package echo.music.usbaudio
+package com.aria.usbaudio
 
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -9,7 +9,7 @@ import android.hardware.usb.UsbDevice
 import android.hardware.usb.UsbDeviceConnection
 import android.hardware.usb.UsbManager
 import android.os.Build
-import echo.music.usbaudio.model.DacCapabilities
+import com.aria.usbaudio.model.DacCapabilities
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -38,7 +38,7 @@ class UsbDacManager(
   private val detector: UsbDeviceDetector = UsbDeviceDetector(),
 ) {
   companion object {
-    const val ACTION_USB_PERMISSION = "echo.music.usbaudio.USB_PERMISSION"
+    const val ACTION_USB_PERMISSION = "com.aria.usbaudio.USB_PERMISSION"
   }
 
   private val usbManager = context.getSystemService(Context.USB_SERVICE) as? UsbManager
