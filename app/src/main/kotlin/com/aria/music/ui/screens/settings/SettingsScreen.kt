@@ -133,13 +133,13 @@ fun SettingsScreen(
       modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, bottom = 16.dp),
     )
 
-    val itemsList = buildList {
+    val taggedItems = buildList<Pair<String, Material3SettingsItem>> {
       if (
         accountText.lowercase().contains(searchLower) ||
           accountDesc.lowercase().contains(searchLower)
       ) {
         add(
-          Material3SettingsItem(
+          "Your music" to Material3SettingsItem(
             isHighlighted = (highlightKey == accountText),
             icon = painterResource(R.drawable.account),
             title = { Text(accountText) },
@@ -149,28 +149,13 @@ fun SettingsScreen(
         )
       }
 
-      if (
-        "aria connect".contains(searchLower) ||
-          "sync".contains(searchLower) ||
-          "desktop".contains(searchLower)
-      ) {
-        add(
-          Material3SettingsItem(
-            isHighlighted = (highlightKey == "Aria Connect"),
-            icon = painterResource(R.drawable.ic_aria_connect),
-            title = { Text("Aria Connect") },
-            description = { Text("Pair with Desktop, sync account, playlists & playback") },
-            onClick = { navController.navigate("settings/aria_connect") },
-          ),
-        )
-      }
 
       if (
         aiLyricsText.lowercase().contains(searchLower) ||
           aiLyricsDesc.lowercase().contains(searchLower)
       ) {
         add(
-          Material3SettingsItem(
+          "Your music" to Material3SettingsItem(
             isHighlighted = (highlightKey == aiLyricsText),
             customIcon = {
               Text(
@@ -191,7 +176,7 @@ fun SettingsScreen(
 
       if ("listening summary".contains(searchLower)) {
         add(
-          Material3SettingsItem(
+          "Your music" to Material3SettingsItem(
             icon = painterResource(com.aria.music.R.drawable.history),
             title = { Text(stringResource(com.aria.music.R.string.listening_summary)) },
             description = {
@@ -208,7 +193,7 @@ fun SettingsScreen(
           "replay".contains(searchLower)
       ) {
         add(
-          Material3SettingsItem(
+          "Your music" to Material3SettingsItem(
             icon = painterResource(com.aria.music.R.drawable.ic_aria_wrapped),
             title = { Text("Aria Wrapped") },
             description = { Text("Your year in sound & personal music recap") },
@@ -222,7 +207,7 @@ fun SettingsScreen(
           appearanceDesc.lowercase().contains(searchLower)
       ) {
         add(
-          Material3SettingsItem(
+          "Look & feel" to Material3SettingsItem(
             isHighlighted = (highlightKey == appearanceText),
             icon = painterResource(R.drawable.palette),
             title = { Text(appearanceText) },
@@ -235,7 +220,7 @@ fun SettingsScreen(
         playerText.lowercase().contains(searchLower) || playerDesc.lowercase().contains(searchLower)
       ) {
         add(
-          Material3SettingsItem(
+          "Playback" to Material3SettingsItem(
             isHighlighted = (highlightKey == playerText),
             icon = painterResource(R.drawable.play),
             title = { Text(playerText) },
@@ -251,7 +236,7 @@ fun SettingsScreen(
           musicFlowDesc.lowercase().contains(searchLower)
       ) {
         add(
-          Material3SettingsItem(
+          "Playback" to Material3SettingsItem(
             isHighlighted = (highlightKey == musicFlowText),
             icon = painterResource(R.drawable.swipe_vertical),
             title = { Text(musicFlowText) },
@@ -265,7 +250,7 @@ fun SettingsScreen(
           listenTogetherDesc.lowercase().contains(searchLower)
       ) {
         add(
-          Material3SettingsItem(
+          "Playback" to Material3SettingsItem(
             isHighlighted = (highlightKey == listenTogetherText),
             icon = painterResource(R.drawable.group),
             title = { Text(listenTogetherText) },
@@ -279,7 +264,7 @@ fun SettingsScreen(
           contentDesc.lowercase().contains(searchLower)
       ) {
         add(
-          Material3SettingsItem(
+          "Your music" to Material3SettingsItem(
             isHighlighted = (highlightKey == contentText),
             icon = painterResource(R.drawable.language),
             title = { Text(contentText) },
@@ -294,7 +279,7 @@ fun SettingsScreen(
           privacyDesc.lowercase().contains(searchLower)
       ) {
         add(
-          Material3SettingsItem(
+          "Data" to Material3SettingsItem(
             isHighlighted = (highlightKey == privacyText),
             icon = painterResource(R.drawable.security),
             title = { Text(privacyText) },
@@ -308,7 +293,7 @@ fun SettingsScreen(
           storageDesc.lowercase().contains(searchLower)
       ) {
         add(
-          Material3SettingsItem(
+          "Data" to Material3SettingsItem(
             isHighlighted = (highlightKey == storageText),
             icon = painterResource(R.drawable.storage),
             title = { Text(storageText) },
@@ -322,7 +307,7 @@ fun SettingsScreen(
         backupText.lowercase().contains(searchLower) || backupDesc.lowercase().contains(searchLower)
       ) {
         add(
-          Material3SettingsItem(
+          "Data" to Material3SettingsItem(
             isHighlighted = (highlightKey == backupText),
             icon = painterResource(R.drawable.restore),
             title = { Text(backupText) },
@@ -337,7 +322,7 @@ fun SettingsScreen(
             systemUpdateDesc.lowercase().contains(searchLower))
       ) {
         add(
-          Material3SettingsItem(
+          "App" to Material3SettingsItem(
             isHighlighted = (highlightKey == systemUpdateText),
             icon =
               painterResource(
@@ -362,7 +347,7 @@ fun SettingsScreen(
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         if ("supported links".contains(searchLower)) {
           add(
-            Material3SettingsItem(
+            "App" to Material3SettingsItem(
               isHighlighted = (highlightKey == "supported links"),
               icon = painterResource(R.drawable.link),
               title = { Text("Supported Links") },
@@ -396,7 +381,7 @@ fun SettingsScreen(
         aboutText.lowercase().contains(searchLower) || aboutDesc.lowercase().contains(searchLower)
       ) {
         add(
-          Material3SettingsItem(
+          "App" to Material3SettingsItem(
             isHighlighted = (highlightKey == aboutText),
             icon = painterResource(R.drawable.info),
             title = { Text(aboutText) },
@@ -406,6 +391,8 @@ fun SettingsScreen(
         )
       }
     }
+
+    val itemsList = taggedItems.map { it.second }
 
     val finalItemsList =
       if (searchQuery.isNotEmpty()) {
@@ -458,31 +445,13 @@ fun SettingsScreen(
     } else {
       Spacer(modifier = Modifier.height(16.dp))
 
-      // Let's just create groups manually using itemsList which preserves order
-      val accountGroup = itemsList.take(3) // Account, Aria Connect, AI
-      val listeningSummaryGroup = itemsList.drop(3).take(2) // Listening Summary, Aria Wrapped
-      val playerGroup = itemsList.drop(5).take(4) // Appearance, Player, Music Flow, Listen Together
-      val dataGroup = itemsList.drop(9).take(4) // Content, Privacy, Storage, Backup
-      val systemGroup = itemsList.drop(13) // Update, Links, About
-
-      if (accountGroup.isNotEmpty()) {
-        Material3SettingsGroup(scrollState = scrollState, items = accountGroup)
-        Spacer(modifier = Modifier.height(16.dp))
-      }
-      if (listeningSummaryGroup.isNotEmpty()) {
-        Material3SettingsGroup(scrollState = scrollState, items = listeningSummaryGroup)
-        Spacer(modifier = Modifier.height(16.dp))
-      }
-      if (playerGroup.isNotEmpty()) {
-        Material3SettingsGroup(scrollState = scrollState, items = playerGroup)
-        Spacer(modifier = Modifier.height(16.dp))
-      }
-      if (dataGroup.isNotEmpty()) {
-        Material3SettingsGroup(scrollState = scrollState, items = dataGroup)
-        Spacer(modifier = Modifier.height(16.dp))
-      }
-      if (systemGroup.isNotEmpty()) {
-        Material3SettingsGroup(scrollState = scrollState, items = systemGroup)
+      val order = listOf("Your music", "Look & feel", "Playback", "Data", "App")
+      order.forEach { group ->
+        val items = taggedItems.filter { it.first == group }.map { it.second }
+        if (items.isNotEmpty()) {
+          Material3SettingsGroup(title = group, scrollState = scrollState, items = items)
+          Spacer(modifier = Modifier.height(16.dp))
+        }
       }
     }
 

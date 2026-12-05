@@ -196,7 +196,7 @@ fun AppearanceSettings(
   val (liveBlurDensity, onLiveBlurDensityChange) =
     rememberPreference(com.aria.music.constants.LiveBlurDensityKey, defaultValue = 50f)
   val (selectedThemeColorInt) =
-    rememberPreference(SelectedThemeColorKey, defaultValue = DefaultThemeColor.toArgb())
+    rememberPreference(SelectedThemeColorKey, defaultValue = com.aria.music.ui.theme.AriaThemeColor.toArgb())
 
   val isUsingCustomColor = selectedThemeColorInt != DefaultThemeColor.toArgb()
   val coroutineScope = rememberCoroutineScope()
@@ -232,7 +232,7 @@ fun AppearanceSettings(
   val (cropAlbumArt, onCropAlbumArtChange) =
     rememberPreference(CropAlbumArtKey, defaultValue = false)
   val (playerBackground, onPlayerBackgroundChange) =
-    rememberEnumPreference(PlayerBackgroundStyleKey, defaultValue = PlayerBackgroundStyle.GRADIENT)
+    rememberEnumPreference(PlayerBackgroundStyleKey, defaultValue = PlayerBackgroundStyle.BLUR)
   val (miniPlayerBackground, onMiniPlayerBackgroundChange) =
     rememberEnumPreference(
       MiniPlayerBackgroundStyleKey,
@@ -242,7 +242,7 @@ fun AppearanceSettings(
   val (defaultOpenTab, onDefaultOpenTabChange) =
     rememberEnumPreference(DefaultOpenTabKey, defaultValue = NavigationTab.HOME)
   val (playerButtonsStyle, onPlayerButtonsStyleChange) =
-    rememberEnumPreference(PlayerButtonsStyleKey, defaultValue = PlayerButtonsStyle.DEFAULT)
+    rememberEnumPreference(PlayerButtonsStyleKey, defaultValue = PlayerButtonsStyle.PRIMARY)
   val (lyricsPosition, onLyricsPositionChange) =
     rememberEnumPreference(LyricsTextPositionKey, defaultValue = LyricsPosition.LEFT)
   val (lyricsClick, onLyricsClickChange) = rememberPreference(LyricsClickKey, defaultValue = true)
@@ -267,7 +267,7 @@ fun AppearanceSettings(
     rememberPreference(HideStatusBarOnFullscreenKey, defaultValue = false)
 
   val (sliderStyle, onSliderStyleChange) =
-    rememberEnumPreference(SliderStyleKey, defaultValue = SliderStyle.SLIM)
+    rememberEnumPreference(SliderStyleKey, defaultValue = SliderStyle.WAVY)
   val (squigglySlider, onSquigglySliderChange) =
     rememberPreference(SquigglySliderKey, defaultValue = false)
   val (wavyPlayPause, onWavyPlayPauseChange) =

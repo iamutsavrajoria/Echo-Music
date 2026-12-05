@@ -94,7 +94,7 @@ fun ThemeScreen(navController: NavController, highlightKey: String? = null) {
     onPureBlackMiniPlayerChange(enabled)
   }
   val (selectedThemeColorInt, onSelectedThemeColorChange) =
-    rememberPreference(SelectedThemeColorKey, DefaultThemeColor.toArgb())
+    rememberPreference(SelectedThemeColorKey, com.aria.music.ui.theme.AriaThemeColor.toArgb())
 
   val selectedThemeColor = Color(selectedThemeColorInt)
 
@@ -271,7 +271,7 @@ fun ThemeScreen(navController: NavController, highlightKey: String? = null) {
                     if (!isDynamic) {
                       handleColorSelection(DefaultThemeColor)
                     } else {
-                      handleColorSelection(Color(0xFF1E88E5))
+                      handleColorSelection(com.aria.music.ui.theme.AriaThemeColor)
                     }
                   }
                   .padding(8.dp),
@@ -309,7 +309,7 @@ fun ThemeScreen(navController: NavController, highlightKey: String? = null) {
                   if (checked) {
                     handleColorSelection(DefaultThemeColor)
                   } else {
-                    handleColorSelection(Color(0xFF1E88E5))
+                    handleColorSelection(com.aria.music.ui.theme.AriaThemeColor)
                   }
                 },
               )
@@ -318,7 +318,7 @@ fun ThemeScreen(navController: NavController, highlightKey: String? = null) {
             AnimatedVisibility(visible = !isDynamic) {
               HsvColorPicker(
                 initialColor =
-                  if (selectedThemeColor == DefaultThemeColor) Color(0xFF1E88E5)
+                  if (selectedThemeColor == DefaultThemeColor) com.aria.music.ui.theme.AriaThemeColor
                   else selectedThemeColor,
                 onColorCommit = { handleColorSelection(it) },
               )

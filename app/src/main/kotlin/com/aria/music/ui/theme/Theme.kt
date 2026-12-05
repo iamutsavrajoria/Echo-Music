@@ -27,7 +27,11 @@ import com.aria.music.constants.AppFont
 import com.aria.music.constants.SelectedFontKey
 import com.aria.music.utils.rememberPreference
 
+/** Sentinel meaning "use the wallpaper colors" (Material You). */
 val DefaultThemeColor = Color(0xFFED5564)
+
+/** Aria's brand purple, taken from the app icon. This is the out-of-the-box theme. */
+val AriaThemeColor = Color(0xFF7C4DDB)
 
 @Composable
 fun ariaTheme(

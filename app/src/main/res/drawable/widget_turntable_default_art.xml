@@ -18,7 +18,7 @@
         android:height="140dp"
         android:gravity="center">
         <shape android:shape="oval">
-            <solid android:color="#EA3829" />
+            <solid android:color="#7C4DDB" />
         </shape>
     </item>
     <!-- Centered app icon -->

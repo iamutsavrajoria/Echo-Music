@@ -716,7 +716,7 @@ class MainActivity : ComponentActivity() {
     val isMonochrome by rememberPreference(IsMonochromeThemeKey, defaultValue = false)
 
     val (selectedThemeColorInt) =
-      rememberPreference(SelectedThemeColorKey, defaultValue = DefaultThemeColor.toArgb())
+      rememberPreference(SelectedThemeColorKey, defaultValue = com.aria.music.ui.theme.AriaThemeColor.toArgb())
     val selectedThemeColor = Color(selectedThemeColorInt)
 
     var themeColor by
@@ -1199,9 +1199,25 @@ class MainActivity : ComponentActivity() {
           onDispose { removeOnNewIntentListener(listener) }
         }
 
+        val (ytAccountName) = rememberPreference(com.aria.music.constants.AccountNameKey, "")
+        val (spotifyAccountName) =
+          rememberPreference(com.aria.music.constants.SpotifyAccountNameKey, "")
+        val homeGreeting = run {
+          val hour = java.time.LocalTime.now().hour
+          val partOfDay =
+            when (hour) {
+              in 5..11 -> "Good morning"
+              in 12..16 -> "Good afternoon"
+              in 17..21 -> "Good evening"
+              else -> "Good night"
+            }
+          val firstName =
+            spotifyAccountName.ifBlank { ytAccountName }.trim().substringBefore(' ')
+          if (firstName.isNotEmpty()) "$partOfDay, $firstName" else partOfDay
+        }
         val currentTitle =
           when (navBackStackEntry?.destination?.route) {
-            Screens.Home.route -> "Aria"
+            Screens.Home.route -> homeGreeting
             Screens.Search.route -> stringResource(R.string.search)
             Screens.Library.route -> stringResource(R.string.filter_library)
             Screens.ListenTogether.route -> stringResource(R.string.together)
